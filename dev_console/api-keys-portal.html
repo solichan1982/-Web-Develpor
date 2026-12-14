@@ -65,14 +65,14 @@
         <span>API Quickstart</span>
       </button>
 
-      <a href="#billing" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-        <span>Free Tier Aktif</span>
-      </a>
+      <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 bg-slate-100 border border-slate-200">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+        <span>Belum Terhubung</span>
+      </span>
 
-      <div class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold grid place-items-center cursor-pointer" title="Developer Account">
-        DV
-      </div>
+      <button type="button" data-account-toggle class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold grid place-items-center cursor-pointer shrink-0" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka informasi akun" title="Akun">
+        <span data-account-avatar>?</span>
+      </button>
     </div>
   </header>
 
@@ -128,13 +128,13 @@
       <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
         <div class="flex items-center justify-between text-xs">
           <span class="font-semibold text-slate-700">Kuota Harian</span>
-          <span id="quotaText" class="font-mono-code text-slate-500">1.240 / 15.000</span>
+          <span id="quotaText" class="font-mono-code text-slate-500">Belum tersedia</span>
         </div>
         <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-          <div class="h-full bg-blue-600 rounded-full" style="width: 14%"></div>
+          <div class="h-full bg-blue-600 rounded-full" style="width: 0%"></div>
         </div>
         <p class="text-[11px] text-slate-500 leading-relaxed">
-          Reset otomatis setiap pukul 00:00 WIB.
+          Kuota menunggu koneksi ke server penerbit API.
         </p>
       </div>
     </aside>
@@ -154,13 +154,29 @@
         <button
           id="openCreateModalBtn"
           type="button"
-          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+          disabled
+          title="Backend penerbit telah dibangun di Platform Admin, tetapi penerbitan masih nonaktif menunggu keputusan CEO dan penerapan skema database"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 opacity-50 text-white text-sm font-semibold shadow-sm transition cursor-not-allowed shrink-0"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
-          <span>Create API key</span>
+          <span>Create API key — Belum Tersedia</span>
         </button>
+      </div>
+
+      <!-- Banner Status: backend penerbit belum terhubung -->
+      <div class="rounded-2xl bg-amber-50 border border-amber-300 p-4 sm:p-5">
+        <p class="font-semibold text-slate-900 text-sm">Backend penerbit siap di server, penerbitan masih nonaktif</p>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">
+          Halaman ini <strong>tidak</strong> membuat atau menerbitkan API Key. Backend penerbit telah dibangun
+          di Platform Admin (penerbitan, daftar, pencabutan, dan validasi dengan pemeriksaan identitas,
+          aplikasi, hak akses, serta langganan di server; hanya hash dari API Key yang disimpan), tetapi
+          penerbitan masih <strong>nonaktif</strong> dan menunggu keputusan CEO tentang format, masa berlaku,
+          rotasi, pencabutan, dan cakupan akses API Key, penerapan skema database oleh CEO, serta login akun
+          yang sah. Sampai semuanya disahkan dan diaktifkan, API Key yang valid belum dapat diperoleh dari
+          halaman ini.
+        </p>
       </div>
 
       <!-- Banner Peringatan Keamanan (Mirip Info Box Google AI Studio) -->
@@ -188,7 +204,7 @@
         <div class="p-4 sm:px-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-2">
             <span class="text-sm font-semibold text-slate-900">Daftar API Key Aktif</span>
-            <span id="keyCountBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">3</span>
+            <span id="keyCountBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">0</span>
           </div>
 
           <div class="flex items-center gap-2">
@@ -230,7 +246,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-bold text-slate-900">Uji Coba Cepat dengan cURL & SDK</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Gunakan header <code class="font-mono-code text-slate-700">x-ans-api-key</code> untuk mengirim permintaan ke endpoint REST API.</p>
+            <p class="text-xs sm:text-sm text-slate-500">Gunakan header <code class="font-mono-code text-slate-700">x-ans-api-key</code> untuk mengirim permintaan ke endpoint REST API. Catatan: contoh ini menggunakan domain eksternal dari template asal (ANS) dan bukan backend Venture Coast — base URL dan header resmi menunggu keputusan CEO.</p>
           </div>
 
           <div class="inline-flex p-1 rounded-xl bg-slate-100 self-start">
@@ -346,37 +362,10 @@
     <span id="toastAlertText">API key berhasil disalin ke clipboard</span>
   </div>
 
+  <script src="devconsole-api.js"></script>
   <script>
     // Data awal API Keys
-    let apiKeysList = [
-      {
-        id: "key-1",
-        project: "ANS HRIS Production",
-        scope: "Full Access (Production)",
-        key: "ANSzaSyD9x8K2mPqL7vR4wN1tY6cB3fH8jQ0",
-        created: "10 Des 2026",
-        tier: "Free Tier",
-        revealed: false
-      },
-      {
-        id: "key-2",
-        project: "Mobile Android App v4.2",
-        scope: "Full Access (Production)",
-        key: "ANSzaSyB4p7W1nKxM9zT2vC5qL8rD6gJ3sF1",
-        created: "12 Des 2026",
-        tier: "Free Tier",
-        revealed: false
-      },
-      {
-        id: "key-3",
-        project: "Staging Sandbox Testing",
-        scope: "Staging / Sandbox Testing",
-        key: "ANSzaSyH6m3Q9rVxP2wK8nL4tB7cJ1dF5yG9",
-        created: "14 Des 2026",
-        tier: "Sandbox",
-        revealed: false
-      }
-    ];
+    let apiKeysList = []; // Backend penerbit belum terhubung: tidak ada API Key yang diterbitkan dari browser.
 
     let keyPendingDeleteId = null;
     let activeSnippetLang = "curl";
@@ -427,7 +416,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="5" class="py-10 px-6 text-center text-sm text-slate-500">
-              Tidak ada API key yang cocok. Klik <strong>Create API key</strong> untuk membuat kunci baru.
+              Belum ada API Key terdaftar. Penerbitan API Key melalui server belum tersedia — lihat pemberitahuan status di bagian atas halaman ini.
             </td>
           </tr>
         `;
@@ -491,6 +480,10 @@
 
     function toggleRevealKey(id) {
       const target = apiKeysList.find((k) => k.id === id);
+      if (target && target.serverManaged) {
+        showToast("API Key utuh hanya tampil sekali saat diterbitkan server dan tidak dapat ditampilkan kembali.");
+        return;
+      }
       if (target) {
         target.revealed = !target.revealed;
         renderKeysTable(document.getElementById("searchKeyInput").value);
@@ -499,22 +492,18 @@
 
     function copyKeyById(id) {
       const target = apiKeysList.find((k) => k.id === id);
+      if (target && target.serverManaged) {
+        showToast("API Key utuh hanya tampil sekali saat diterbitkan server dan tidak dapat disalin kembali dari daftar.");
+        return;
+      }
       if (target) {
         copyToClipboard(target.key, `API key "${target.project}" disalin!`);
       }
     }
 
-    function generateRandomApiKey() {
-      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-      let suffix = "";
-      for (let i = 0; i < 31; i++) {
-        suffix += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      return `ANSzaSy${suffix}`;
-    }
-
+    
     function updateCodeSnippet() {
-      const sampleKey = apiKeysList.length > 0 ? apiKeysList[0].key : "ANSzaSyYOUR_API_KEY_HERE";
+      const sampleKey = "API_KEY_DARI_PORTAL";
       const snippets = {
         curl: `curl "https://api.anstechnologygroup.co.id/v2/workspace/status" \\
   -H "Content-Type: application/json" \\
@@ -543,6 +532,26 @@ print(response.json())`
       document.getElementById("codeSnippetContent").textContent = snippets[activeSnippetLang];
     }
 
+    // Wiring endpoint Platform Admin (DISIAPKAN, belum aktif).
+    // Diaktifkan hanya setelah: (1) migration api_keys diterapkan oleh CEO,
+    // (2) developer.api_keys.issuance_enabled bernilai true di system_settings,
+    // (3) login Dev Console terhubung ke POST /api/v1/auth/login Platform Admin.
+    const DEV_API_BASE_URL = ""; // isi origin Platform Admin saat diaktifkan
+    const DEV_API_KEYS_ENABLED = false;
+
+    async function issueApiKeyViaServer(appId) {
+      const token = sessionStorage.getItem("platform_access_token");
+      const response = await fetch(`${DEV_API_BASE_URL}/api/v1/developer/api-keys`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ app_id: appId }),
+      });
+      return response.json();
+    }
+
     // Modal Create Key
     const createModal = document.getElementById("createKeyModal");
     const generatedModal = document.getElementById("generatedKeyModal");
@@ -557,33 +566,13 @@ print(response.json())`
       document.getElementById(id).addEventListener("click", () => createModal.classList.add("hidden"));
     });
 
-    document.getElementById("confirmCreateBtn").addEventListener("click", () => {
-      const rawName = document.getElementById("projectNameInput").value.trim();
-      const projectName = rawName || `ANS Project #${apiKeysList.length + 1}`;
-      const scope = document.getElementById("projectScopeSelect").value;
-      const newKeyStr = generateRandomApiKey();
-
-      const today = new Date().toLocaleDateString("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
-
-      apiKeysList.unshift({
-        id: `key-${Date.now()}`,
-        project: projectName,
-        scope,
-        key: newKeyStr,
-        created: today,
-        tier: scope.includes("Staging") ? "Sandbox" : "Free Tier",
-        revealed: false
-      });
-
-      createModal.classList.add("hidden");
-      renderKeysTable(document.getElementById("searchKeyInput").value);
-
-      document.getElementById("newlyGeneratedKeyText").textContent = newKeyStr;
-      generatedModal.classList.remove("hidden");
+    document.getElementById("confirmCreateBtn").addEventListener("click", async () => {
+      // Penerbitan hanya dilakukan server setelah backend diaktifkan oleh kebijakan CEO.
+      if (!DEV_API_KEYS_ENABLED) {
+        showToast("Penerbitan API Key belum tersedia — backend server belum diaktifkan oleh kebijakan CEO");
+        return;
+      }
+      // Alur aktif (setelah aktivasi): const result = await issueApiKeyViaServer(appId);
     });
 
     document.getElementById("copyNewKeyBtn").addEventListener("click", () => {
@@ -611,8 +600,18 @@ print(response.json())`
       keyPendingDeleteId = null;
     });
 
-    document.getElementById("confirmDeleteBtn").addEventListener("click", () => {
+    document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
       if (keyPendingDeleteId) {
+        const target = apiKeysList.find((k) => k.id === keyPendingDeleteId);
+        if (target && target.serverManaged && window.DevConsoleAPI) {
+          const revoked = await DevConsoleAPI.revokeApiKey(keyPendingDeleteId);
+          if (!revoked) {
+            showToast("Gagal mencabut API Key di server");
+            deleteModal.classList.add("hidden");
+            keyPendingDeleteId = null;
+            return;
+          }
+        }
         apiKeysList = apiKeysList.filter((k) => k.id !== keyPendingDeleteId);
         renderKeysTable(document.getElementById("searchKeyInput").value);
         showToast("API key telah dicabut");
@@ -657,6 +656,18 @@ print(response.json())`
 
     // Render awal
     renderKeysTable();
+
+    // Muat API Key milik akun dari server bila sesi dan konfigurasi tersedia.
+    if (window.DevConsoleAPI) {
+      DevConsoleAPI.loadApiKeys()
+        .then((keys) => {
+          if (keys) {
+            apiKeysList = keys;
+            renderKeysTable(document.getElementById("searchKeyInput").value || "");
+          }
+        })
+        .catch(() => {});
+    }
   </script>
 </body>
 </html>

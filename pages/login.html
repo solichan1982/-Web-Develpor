@@ -347,10 +347,11 @@
 <body>
   <script>
     (function() {
-      const user = JSON.parse(localStorage.getItem("vc_user") || localStorage.getItem("ans_user") || "null");
-      if (user) {
-        window.location.href = "account.html";
-      }
+      try {
+        if (window.sessionStorage.getItem("platform_access_token")) {
+          window.location.href = "account.html";
+        }
+      } catch (e) {}
     })();
   </script>
 
@@ -508,7 +509,8 @@
               </label>
               <a href="../pages/contact.html">Lupa kata sandi?</a>
             </div>
-            <button type="submit" class="login-btn">Masuk</button>
+            <button type="submit" class="login-btn" id="loginSubmitBtn">Masuk</button>
+            <div id="loginError" role="alert" style="display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff1f2;border:1px solid #fecdd3;color:#be123c;font-size:13px;line-height:1.55;"></div>
           </form>
           <div class="login-divider">Atau</div>
           <a href="../pages/contact.html" class="btn btn-text" style="width:100%;justify-content:center;">
@@ -585,23 +587,64 @@
     </div>
   </footer>
 
+  <script src="../js/serverkit-api.js"></script>
   <script src="../js/navigation.js"></script>
   <script src="../js/anti-copy.js"></script>
   <script>
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
-      if (!email || !password) {
-        alert("Mohon isi alamat email dan kata sandi.");
-        return;
+    (function () {
+      var form = document.getElementById("loginForm");
+      var submitBtn = document.getElementById("loginSubmitBtn");
+      var errorBox = document.getElementById("loginError");
+
+      function showError(message) {
+        if (!errorBox) return;
+        errorBox.textContent = message;
+        errorBox.style.display = "block";
       }
-      const user = { name: email.split("@")[0], email, company: "", avatar: null };
-      localStorage.setItem("vc_user", JSON.stringify(user));
-      localStorage.setItem("ans_user", JSON.stringify(user));
-      alert("Login berhasil. Selamat datang, " + user.name + "!");
-      window.location.href = "account.html";
-    });
+
+      function hideError() {
+        if (errorBox) errorBox.style.display = "none";
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        hideError();
+        var email = document.getElementById("email").value.trim();
+        var password = document.getElementById("password").value;
+        if (!email || !password) {
+          showError("Mohon isi alamat email dan kata sandi.");
+          return;
+        }
+        if (!window.ServerKitAPI) {
+          showError("Layanan login server tidak termuat. Muat ulang halaman, lalu coba lagi.");
+          return;
+        }
+        submitBtn.disabled = true;
+        var originalLabel = submitBtn.textContent;
+        submitBtn.textContent = "Memproses…";
+        window.ServerKitAPI.login(email, password)
+          .then(function (result) {
+            if (result.state === "ok") {
+              window.location.href = "account.html";
+              return;
+            }
+            if (result.state === "belum-terhubung") {
+              showError(
+                "Login server belum terhubung: alamat ServerKit (window.SERVERKIT_API_BASE_URL) belum dikonfigurasi, sehingga masuk dinonaktifkan. Tidak ada sesi palsu yang dibuat."
+              );
+              return;
+            }
+            showError(result.message || "Login gagal. Silakan coba lagi.");
+          })
+          .catch(function () {
+            showError("Login gagal. Silakan coba lagi.");
+          })
+          .then(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+          });
+      });
+    })();
   </script>
 </body>
 </html>

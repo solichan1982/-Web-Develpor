@@ -464,7 +464,7 @@
                     <div>
                       <div class="mega-group-title">Sektor Komersial</div>
                       <div class="mega-list">
-                        <a href="../pages/industri.html#retail" class="mega-link">
+                        <a href="../pages/industri.html#fnb" class="mega-link">
                           <span class="mega-icon icon-purple">🏬</span>
                           <div><strong>Retail &amp; F&amp;B</strong><span>Aplikasi kasir terpusat untuk ratusan gerai.</span></div>
                         </a>
@@ -535,17 +535,17 @@
           📷
           <input type="file" class="avatar-file" id="avatarFile" accept="image/*" />
         </label>
-        <div class="profile-name" id="profileName">Pengguna</div>
-        <div class="profile-email" id="profileEmail">email@contoh.com</div>
+        <div class="profile-name" id="profileName">Memuat profil…</div>
+        <div class="profile-email" id="profileEmail">Memuat dari server…</div>
         <div class="profile-company" id="profileCompany">-</div>
-        <div class="badge-active"><span></span> Akun Aktif</div>
+        <div class="badge-active" id="accountStatusBadge" style="display:none;"><span></span> <span id="accountStatusBadgeText">Status belum tersedia</span></div>
       </div>
 
       <div class="nav-group-title">Navigasi</div>
       <a href="#" class="nav-item-simple active">👤 Profil &amp; Pengaturan</a>
-      <a href="#" class="nav-item-simple">🔐 Keamanan Akun</a>
-      <a href="#" class="nav-item-simple">📊 Tagihan &amp Langganan</a>
-      <a href="#" class="nav-item-simple">🚪 Keluar</a>
+      <a href="#accountSecurity" class="nav-item-simple" id="navSecurity">🔐 Keamanan Akun</a>
+      <a href="#" class="nav-item-simple" id="navBilling">📊 Tagihan &amp; Langganan</a>
+      <a href="#" class="nav-item-simple" id="navLogout">🚪 Keluar</a>
     </aside>
 
     <div class="account-content">
@@ -557,6 +557,7 @@
       </div>
 
       <div class="success-msg" id="successMsg">Perubahan berhasil disimpan.</div>
+      <div id="accountStatusMsg" role="status" style="display:none;margin-bottom:16px;padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.55;"></div>
 
       <!-- Form Informasi Pribadi -->
       <div class="form-section">
@@ -587,7 +588,7 @@
       </div>
 
       <!-- Keamanan & Pintasan -->
-      <div class="security-card">
+      <div class="security-card" id="accountSecurity">
         <h3>🔐 Keamanan &amp; Pintasan Cepat</h3>
         <div class="form-group">
           <label class="form-label">Kata Sandi Baru</label>
@@ -612,85 +613,188 @@
     </div>
   </div>
 
+  <script src="../js/serverkit-api.js"></script>
   <script src="../js/navigation.js"></script>
   <script src="../js/anti-copy.js"></script>
   <script>
-    // Proteksi guard: redirect ke login jika belum login
-    (function() {
-      const user = JSON.parse(localStorage.getItem("vc_user") || localStorage.getItem("ans_user") || "null");
-      if (!user) {
-        window.location.href = "login.html";
+    (function () {
+      var statusEl = document.getElementById("accountStatusMsg");
+
+      function showStatus(message, kind) {
+        if (!statusEl) return;
+        statusEl.textContent = message;
+        statusEl.style.display = "block";
+        if (kind === "error") {
+          statusEl.style.background = "#fff1f2";
+          statusEl.style.border = "1px solid #fecdd3";
+          statusEl.style.color = "#be123c";
+        } else if (kind === "warn") {
+          statusEl.style.background = "#fffbeb";
+          statusEl.style.border = "1px solid #fde68a";
+          statusEl.style.color = "#92400e";
+        } else {
+          statusEl.style.background = "#ecfdf5";
+          statusEl.style.border = "1px solid #a7f3d0";
+          statusEl.style.color = "#065f46";
+        }
       }
+
+      function setBadge(text) {
+        var badge = document.getElementById("accountStatusBadge");
+        var badgeText = document.getElementById("accountStatusBadgeText");
+        if (!badge || !badgeText) return;
+        if (!text) {
+          badge.style.display = "none";
+          return;
+        }
+        badgeText.textContent = text;
+        badge.style.display = "";
+      }
+
+      function setFormDisabled(disabled) {
+        [
+          "inputName",
+          "inputEmail",
+          "inputPhone",
+          "inputCompany",
+          "inputPosition",
+          "btnSaveProfile",
+          "btnSavePassword",
+        ].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.disabled = disabled;
+        });
+      }
+
+      function fillProfile(profile) {
+        var displayName = window.ServerKitAPI.displayNameOf(profile);
+        document.getElementById("avatarInitials").textContent =
+          window.ServerKitAPI.initialsOf(displayName);
+        document.getElementById("avatarInitials").style.display = "";
+        document.getElementById("avatarImg").style.display = "none";
+        document.getElementById("profileName").textContent = displayName || "-";
+        document.getElementById("profileEmail").textContent = profile.email || "-";
+        document.getElementById("profileCompany").textContent = "-";
+
+        if (profile.is_active === true) setBadge("Akun Aktif");
+        else if (profile.is_active === false) setBadge("Akun Nonaktif");
+        else setBadge(null);
+
+        var inputName = document.getElementById("inputName");
+        var inputEmail = document.getElementById("inputEmail");
+        inputName.value = profile.full_name || "";
+        inputEmail.value = profile.email || "";
+        inputEmail.readOnly = true;
+
+        var inputPhone = document.getElementById("inputPhone");
+        var inputCompany = document.getElementById("inputCompany");
+        var inputPosition = document.getElementById("inputPosition");
+        inputPhone.disabled = true;
+        inputCompany.disabled = true;
+        inputCompany.placeholder = "Belum tersedia dari server";
+        inputPosition.disabled = true;
+        inputPosition.placeholder = "Belum tersedia dari server";
+      }
+
+      document.getElementById("navLogout").addEventListener("click", function (e) {
+        e.preventDefault();
+        if (window.ServerKitAPI) {
+          window.ServerKitAPI.logout().then(function () {
+            window.location.href = "login.html";
+          });
+        } else {
+          window.location.href = "login.html";
+        }
+      });
+
+      document.getElementById("navBilling").addEventListener("click", function (e) {
+        e.preventDefault();
+        showStatus(
+          "Tagihan dan langganan belum tersedia untuk akun ini. Halaman billing memerlukan endpoint ServerKit khusus (mandat backend terpisah); tidak ada status langganan contoh yang ditampilkan.",
+          "warn"
+        );
+      });
+
+      document.getElementById("avatarFile").addEventListener("change", function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = document.getElementById("avatarImg");
+          img.src = ev.target.result;
+          img.style.display = "block";
+          document.getElementById("avatarInitials").style.display = "none";
+        };
+        reader.readAsDataURL(file);
+        showStatus(
+          "Pratinjau lokal saja: foto profil belum dapat diunggah karena endpoint unggah foto belum tersedia di server.",
+          "warn"
+        );
+      });
+
+      document.getElementById("btnSaveProfile").addEventListener("click", function () {
+        showStatus(
+          "Penyimpanan profil belum tersedia: ServerKit belum menyediakan endpoint perubahan profil untuk pengguna sendiri. Perubahan isian tidak disimpan ke mana pun.",
+          "warn"
+        );
+      });
+
+      document.getElementById("btnSavePassword").addEventListener("click", function () {
+        var pw = document.getElementById("inputNewPassword").value;
+        var cpw = document.getElementById("inputConfirmPassword").value;
+        if (!pw || !cpw) {
+          showStatus("Mohon isi kata sandi baru dan konfirmasi.", "error");
+          return;
+        }
+        if (pw !== cpw) {
+          showStatus("Konfirmasi kata sandi tidak cocok.", "error");
+          return;
+        }
+        showStatus(
+          "Penggantian kata sandi belum tersedia: endpoint ubah kata sandi belum disediakan server. Jangan anggap kata sandi telah berubah.",
+          "warn"
+        );
+      });
+
+      function initAccount() {
+        if (!window.ServerKitAPI || !window.ServerKitAPI.isConfigured()) {
+          setFormDisabled(true);
+          setBadge(null);
+          document.getElementById("profileName").textContent = "Server belum terhubung";
+          document.getElementById("profileEmail").textContent =
+            "Konfigurasi ServerKit belum diatur.";
+          showStatus(
+            "Login server (ServerKit) belum terhubung pada halaman ini: alamat server belum dikonfigurasi (window.SERVERKIT_API_BASE_URL), sehingga profil akun tidak dapat dimuat. Tidak ada data contoh yang ditampilkan.",
+            "warn"
+          );
+          return;
+        }
+        if (!window.ServerKitAPI.getToken()) {
+          window.location.href = "login.html";
+          return;
+        }
+        window.ServerKitAPI.fetchProfile().then(function (result) {
+          if (result.state === "ok" && result.profile) {
+            fillProfile(result.profile);
+            return;
+          }
+          if (result.state === "anonymous") {
+            window.location.href = "login.html";
+            return;
+          }
+          setFormDisabled(true);
+          setBadge(null);
+          document.getElementById("profileName").textContent = "Gagal memuat profil";
+          document.getElementById("profileEmail").textContent = "Server tidak merespons.";
+          showStatus(
+            "Profil gagal dimuat dari server. Periksa koneksi dan alamat ServerKit, lalu muat ulang halaman. Tidak ada data contoh yang ditampilkan.",
+            "error"
+          );
+        });
+      }
+
+      initAccount();
     })();
-
-    // Muat data user ke halaman
-    function loadUser() {
-      const user = JSON.parse(localStorage.getItem("vc_user") || localStorage.getItem("ans_user") || "null");
-      if (!user) return;
-
-      document.getElementById("avatarInitials").textContent = (user.name || "?").split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2);
-      document.getElementById("avatarImg").style.display = user.avatar ? "block" : "none";
-      document.getElementById("avatarImg").src = user.avatar;
-      document.getElementById("profileName").textContent = user.name || "-";
-      document.getElementById("profileEmail").textContent = user.email || "-";
-      document.getElementById("profileCompany").textContent = user.company || "-";
-
-      document.getElementById("inputName").value = user.name || "";
-      document.getElementById("inputEmail").value = user.email || "";
-      document.getElementById("inputCompany").value = user.company || "";
-    }
-
-    // Ganti avatar
-    document.getElementById("avatarFile").addEventListener("change", function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        document.getElementById("avatarImg").src = ev.target.result;
-        document.getElementById("avatarImg").style.display = "block";
-        document.getElementById("avatarInitials").style.display = "none";
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Simpan profil
-    document.getElementById("btnSaveProfile").addEventListener("click", function() {
-      const user = JSON.parse(localStorage.getItem("vc_user") || "null");
-      if (!user) return;
-
-      user.name = document.getElementById("inputName").value;
-      user.email = document.getElementById("inputEmail").value;
-      user.company = document.getElementById("inputCompany").value;
-      user.position = document.getElementById("inputPosition").value;
-      user.avatar = document.getElementById("avatarImg").src || null;
-
-      localStorage.setItem("vc_user", JSON.stringify(user));
-      localStorage.setItem("ans_user", JSON.stringify(user));
-
-      loadUser();
-      const msg = document.getElementById("successMsg");
-      msg.style.display = "block";
-      setTimeout(() => { msg.style.display = "none"; }, 3000);
-    });
-
-    // Simpan kata sandi
-    document.getElementById("btnSavePassword").addEventListener("click", function() {
-      const pw = document.getElementById("inputNewPassword").value;
-      const cpw = document.getElementById("inputConfirmPassword").value;
-      if (!pw || !cpw) {
-        alert("Mohon isi kata sandi baru dan konfirmasi.");
-        return;
-      }
-      if (pw !== cpw) {
-        alert("Konfirmasi kata sandi tidak cocok.");
-        return;
-      }
-      alert("Kata sandi berhasil diubah.");
-      document.getElementById("inputNewPassword").value = "";
-      document.getElementById("inputConfirmPassword").value = "";
-    });
-
-    loadUser();
   </script>
 </body>
 </html>

@@ -72,6 +72,10 @@
         <span>Get Code</span>
       </button>
 
+      <button type="button" data-account-toggle class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold grid place-items-center cursor-pointer shrink-0" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka informasi akun" title="Akun">
+        <span data-account-avatar>?</span>
+      </button>
+
       <button id="rightSidebarToggle" type="button" class="xl:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer" title="Pengaturan Model">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
@@ -189,7 +193,8 @@
           </div>
           <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Mulai Uji Coba API di Playground</h1>
           <p class="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
-            Ketik perintah atau query di bawah ini untuk menguji respons endpoint <strong>ANS AI & Cloud API</strong> secara real-time, atur parameter di panel kanan, lalu ekspor kodenya.
+            Ketik perintah atau query di bawah ini untuk menguji respons endpoint <strong>ANS AI & Cloud API</strong>, atur parameter di panel kanan, lalu ekspor kodenya.
+            <strong>Catatan status:</strong> Playground belum terhubung ke server — permintaan tidak dikirim ke mana pun dan tidak ada respons yang dihasilkan sampai backend API Venture Coast ditetapkan.
           </p>
           <div class="flex flex-wrap justify-center gap-2 pt-2">
             <button type="button" data-preset="hris" class="preset-btn px-3.5 py-2 rounded-full border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 text-xs font-medium text-slate-700 transition cursor-pointer">
@@ -355,6 +360,7 @@
     <span id="toastBannerText">Kode berhasil disalin!</span>
   </div>
 
+  <script src="devconsole-api.js"></script>
   <script>
     const promptInput = document.getElementById("promptInput");
     const messagesList = document.getElementById("messagesList");
@@ -449,34 +455,17 @@
       });
     });
 
-    function buildSimulatedResponse(userText) {
-      const isJson = jsonModeToggle.checked;
-      const selectedModel = modelSelect.value;
+    function buildBackendNotConnectedResponse() {
+      return "Playground belum terhubung ke server.\n\nBackend API publik Venture Coast belum ditetapkan, sehingga permintaan ini tidak dikirim ke mana pun dan tidak ada respons yang dihasilkan. Panel pada halaman ini hanya menampilkan contoh tampilan request.";
+    }
 
-      if (isJson || userText.toLowerCase().includes("json")) {
-        return JSON.stringify(
-          {
-            status: "success",
-            model: selectedModel,
-            timestamp: new Date().toISOString(),
-            extracted_data: {
-              invoice_number: "INV-2026-889",
-              client_name: "PT Mandala Retail",
-              amount_idr: 14500000,
-              payment_status: "PAID",
-              synced_module: "ANS_ERP_ACCOUNTING"
-            }
-          },
-          null,
-          2
-        );
-      }
-
-      if (userText.toLowerCase().includes("absensi") || userText.toLowerCase().includes("hris")) {
-        return `Ringkasan Analisis ANS HRIS (${selectedModel}):\n\n1. Tingkat Kehadiran Tepat Waktu: 94,2% (113 dari 120 karyawan).\n2. Total Akumulasi Lembur: 148 jam (terkonsentrasi pada shift malam gudang).\n3. Rekomendasi Optimasi:\n   • Terapkan rotasi 3-shift berimbang untuk menekan biaya lembur hingga 22%.\n   • Aktifkan notifikasi otomatis geofencing 15 menit sebelum jam masuk.`;
-      }
-
-      return `Respons API dari ${selectedModel}:\n\nPermintaan "${userText}" berhasil diproses melalui ANS Cloud Gateway.\n• Status Integrasi: Terhubung ke modul ANS Core Hub\n• Validasi Keamanan: Terverifikasi (SHA-256)\n• Rekomendasi Langkah Berikutnya: Anda dapat menyalin konfigurasi request ini melalui tombol "Get Code" di pojok kanan atas untuk diintegrasikan ke backend aplikasi Anda.`;
+    function escapePlaygroundHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function appendTurnMessage(role, content, isCode = false) {
@@ -505,8 +494,8 @@
         </div>
         ${
           isCode
-            ? `<pre class="font-mono-code text-xs sm:text-[13px] bg-slate-900 text-emerald-300 p-4 rounded-xl overflow-x-auto leading-relaxed">${content}</pre>`
-            : `<div class="text-sm text-slate-800 whitespace-pre-line leading-relaxed">${content}</div>`
+            ? `<pre class="font-mono-code text-xs sm:text-[13px] bg-slate-900 text-emerald-300 p-4 rounded-xl overflow-x-auto leading-relaxed">${escapePlaygroundHtml(content)}</pre>`
+            : `<div class="text-sm text-slate-800 whitespace-pre-line leading-relaxed">${escapePlaygroundHtml(content)}</div>`
         }
       `;
 
@@ -516,6 +505,7 @@
 
       messagesList.appendChild(wrapper);
       chatStreamContainer.scrollTop = chatStreamContainer.scrollHeight;
+      return wrapper;
     }
 
     function executePlaygroundRun() {
@@ -530,24 +520,65 @@
       promptInput.value = "";
       document.getElementById("tokenCounterBadge").textContent = "~0 tokens";
 
-      const startTime = performance.now();
       const runBtn = document.getElementById("runPromptBtn");
       runBtn.disabled = true;
       runBtn.classList.add("opacity-60");
 
-      setTimeout(() => {
-        const reply = buildSimulatedResponse(text);
-        const isJsonOut = jsonModeToggle.checked || text.toLowerCase().includes("json");
-        appendTurnMessage("model", reply, isJsonOut);
+      const pending = appendTurnMessage("model", "Memproses pertanyaan di server...", false);
 
-        const elapsedMs = Math.round(performance.now() - startTime + 180);
-        const totalTok = Math.ceil((text.length + reply.length) / 3.8);
-        document.getElementById("lastLatency").textContent = `${elapsedMs} ms`;
-        document.getElementById("lastTotalTokens").textContent = `${totalTok} tokens`;
+      const finish = (reply) => {
+        if (pending) pending.remove();
+        appendTurnMessage("model", reply, false);
+
+        document.getElementById("lastLatency").textContent = "—";
+        document.getElementById("lastTotalTokens").textContent = "—";
 
         runBtn.disabled = false;
         runBtn.classList.remove("opacity-60");
-      }, 380);
+      };
+
+      const model = modelSelect ? modelSelect.value : undefined;
+      const ask =
+        window.DevConsoleAPI && typeof window.DevConsoleAPI.runPlayground === "function"
+          ? window.DevConsoleAPI.runPlayground(text, model)
+          : Promise.resolve({ state: "belum-terhubung" });
+
+      Promise.resolve(ask)
+        .then((result) => {
+          if (!result || result.state === "belum-terhubung") {
+            finish(buildBackendNotConnectedResponse());
+            return;
+          }
+          if (result.state === "belum-login") {
+            finish(
+              "Sesi login berakhir atau Anda belum masuk.\n\nMasuk kembali untuk menggunakan Playground agar pertanyaan diproses sesuai hak akses akun Anda."
+            );
+            return;
+          }
+          if (result.state === "ok") {
+            let reply =
+              result.answer && result.answer.trim()
+                ? result.answer
+                : "Server tidak mengembalikan jawaban atas pertanyaan tersebut.";
+            if (result.references && result.references.length) {
+              reply +=
+                "\n\nReferensi:\n" +
+                result.references
+                  .map((r) => "- " + (r.title || r.path || "Dokumentasi API"))
+                  .join("\n");
+            }
+            finish(reply);
+            return;
+          }
+          finish(
+            "Permintaan ke server gagal diproses.\n\nPeriksa koneksi dan konfigurasi ServerKit, lalu coba lagi. Tidak ada respons contoh yang ditampilkan."
+          );
+        })
+        .catch(() => {
+          finish(
+            "Permintaan ke server gagal diproses.\n\nPeriksa koneksi dan konfigurasi ServerKit, lalu coba lagi. Tidak ada respons contoh yang ditampilkan."
+          );
+        });
     }
 
     document.getElementById("runPromptBtn").addEventListener("click", executePlaygroundRun);

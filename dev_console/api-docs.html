@@ -61,9 +61,9 @@
         <span>▶ Uji di Playground</span>
       </a>
 
-      <div class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold grid place-items-center" title="Developer Account">
-        DV
-      </div>
+      <button type="button" data-account-toggle class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold grid place-items-center cursor-pointer shrink-0" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka informasi akun" title="Akun">
+        <span data-account-avatar>?</span>
+      </button>
     </div>
   </header>
 
@@ -142,6 +142,17 @@
 
     <!-- MAIN CONTENT: REST API DOCUMENTATION -->
     <main class="flex-1 p-4 sm:p-8 lg:p-10 max-w-5xl mx-auto w-full space-y-8">
+
+      <!-- Banner Status: dokumentasi menunjuk API contoh eksternal -->
+      <div class="rounded-2xl bg-amber-50 border border-amber-300 p-4 sm:p-5">
+        <p class="font-semibold text-slate-900 text-sm">Dokumentasi ini merujuk API contoh eksternal (template ANS)</p>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">
+          Base URL, nama header, dan contoh endpoint pada halaman ini berasal dari template eksternal dan
+          <strong>bukan</strong> backend Venture Coast. Base URL dan mekanisme autentikasi resmi Venture Coast
+          belum ditetapkan dan menunggu keputusan CEO. Jangan mengirim API Key Venture Coast ke domain pada
+          contoh di halaman ini.
+        </p>
+      </div>
 
       <!-- Header Dokumentasi -->
       <div class="border-b border-slate-200 pb-6">
@@ -375,6 +386,7 @@
     <span id="docToastText">Berhasil disalin!</span>
   </div>
 
+  <script src="devconsole-api.js"></script>
   <script>
     let currentDocLang = "curl";
 

@@ -58,9 +58,9 @@
         <span>⚡ Upgrade ke Pay-as-you-go</span>
       </button>
 
-      <div class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold grid place-items-center" title="Developer Account">
-        DV
-      </div>
+      <button type="button" data-account-toggle class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold grid place-items-center cursor-pointer shrink-0" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka informasi akun" title="Akun">
+        <span data-account-avatar>?</span>
+      </button>
     </div>
   </header>
 
@@ -160,37 +160,37 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <span class="text-xs font-medium text-slate-500">Total Requests</span>
           <div class="mt-2 flex items-baseline justify-between">
-            <strong id="statRequests" class="text-2xl font-bold text-slate-900">18.420</strong>
-            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">+12,4%</span>
+            <strong id="statRequests" class="text-2xl font-bold text-slate-900">—</strong>
+            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Belum tersedia</span>
           </div>
-          <p class="text-[11px] text-slate-400 mt-2">99,94% status HTTP 200 OK</p>
+          <p class="text-[11px] text-slate-400 mt-2">Data pemakaian belum terhubung ke server</p>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <span class="text-xs font-medium text-slate-500">Total Tokens Diproses</span>
           <div class="mt-2 flex items-baseline justify-between">
-            <strong id="statTokens" class="text-2xl font-bold text-slate-900">4,82 Juta</strong>
+            <strong id="statTokens" class="text-2xl font-bold text-slate-900">—</strong>
             <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Input + Output</span>
           </div>
-          <p class="text-[11px] text-slate-400 mt-2">Rata-rata 261 tokens / request</p>
+          <p class="text-[11px] text-slate-400 mt-2">Belum ada data pemakaian</p>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <span class="text-xs font-medium text-slate-500">Rata-rata Latency (P50)</span>
           <div class="mt-2 flex items-baseline justify-between">
-            <strong id="statLatency" class="text-2xl font-bold text-slate-900">214 ms</strong>
-            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Optimal</span>
+            <strong id="statLatency" class="text-2xl font-bold text-slate-900">—</strong>
+            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Belum tersedia</span>
           </div>
-          <p class="text-[11px] text-slate-400 mt-2">Region Gateway: Jakarta (ap-southeast-3)</p>
+          <p class="text-[11px] text-slate-400 mt-2">Belum terhubung ke server</p>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <span class="text-xs font-medium text-slate-500">Rate Limit Error (429)</span>
           <div class="mt-2 flex items-baseline justify-between">
-            <strong id="statErrors" class="text-2xl font-bold text-slate-900">0,02%</strong>
-            <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">3 Blocked</span>
+            <strong id="statErrors" class="text-2xl font-bold text-slate-900">—</strong>
+            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Belum tersedia</span>
           </div>
-          <p class="text-[11px] text-slate-400 mt-2">Dalam batas aman RPM saat ini</p>
+          <p class="text-[11px] text-slate-400 mt-2">Belum terhubung ke server</p>
         </div>
       </div>
 
@@ -199,7 +199,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-slate-900">Volume Permintaan API Harian</h2>
-            <p class="text-xs text-slate-500">Arahkan kursor ke batang grafik untuk melihat rincian request & token per hari.</p>
+            <p class="text-xs text-slate-500">Arahkan kursor ke batang grafik untuk melihat rincian request & token per hari. Data pada halaman ini adalah contoh tampilan (statis) dan belum terhubung ke server.</p>
           </div>
           <div class="flex items-center gap-4 text-xs">
             <span class="inline-flex items-center gap-1.5 text-slate-600">
@@ -229,7 +229,7 @@
 
           <div class="inline-flex p-1 rounded-xl bg-slate-100 self-start">
             <button type="button" data-tier="free" class="tier-switch px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs cursor-pointer">
-              Free Tier (Aktif)
+              Standar
             </button>
             <button type="button" data-tier="payg" class="tier-switch px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer">
               Pay-as-you-go
@@ -266,66 +266,41 @@
         <button id="closeUpgradeModalBtn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold cursor-pointer">✕</button>
       </div>
       <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-        Aktifkan penagihan proyek untuk menaikkan batas <strong>RPM hingga 2.000/menit</strong>, menghapus batas RPD harian, dan mendapatkan prioritas SLA 99,95%.
+        Aktifkan penagihan proyek untuk menaikkan batas <strong>RPM</strong> dan menghapus batas RPD harian. Paket Pay-as-you-go <strong>belum tersedia</strong> — backend penagihan dan batas pemakaian akan tampil di sini setelah terhubung ke server.
       </p>
       <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1">
-        <div>✓ <strong>ANS Pro 2.5:</strong> hingga 1.000 RPM & 4.000.000 TPM</div>
-        <div>✓ <strong>ANS Flash 2.5:</strong> hingga 2.000 RPM & 8.000.000 TPM</div>
+        <div>Belum ada paket yang dapat diaktifkan saat ini.</div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button id="cancelUpgradeBtn" type="button" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Tutup</button>
-        <button id="simulateUpgradeBtn" type="button" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Simulasikan Pay-as-you-go</button>
+        <button id="simulateUpgradeBtn" type="button" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Belum Tersedia</button>
       </div>
     </div>
   </div>
 
+  <script src="devconsole-api.js"></script>
   <script>
+    // Data pemakaian kosong sampai endpoint usage server terhubung (DevConsoleAPI.getUsage).
     const chartDatasets = {
-      "7d": [
-        { label: "Sen", req: 2150, limited: 0, pct: 55 },
-        { label: "Sel", req: 2890, limited: 1, pct: 74 },
-        { label: "Rab", req: 3420, limited: 0, pct: 88 },
-        { label: "Kam", req: 2610, limited: 0, pct: 67 },
-        { label: "Jum", req: 3890, limited: 2, pct: 100 },
-        { label: "Sab", req: 1840, limited: 0, pct: 47 },
-        { label: "Min", req: 1620, limited: 0, pct: 42 }
-      ],
-      "24h": [
-        { label: "00:00", req: 140, limited: 0, pct: 25 },
-        { label: "04:00", req: 95, limited: 0, pct: 18 },
-        { label: "08:00", req: 520, limited: 0, pct: 86 },
-        { label: "12:00", req: 610, limited: 1, pct: 100 },
-        { label: "16:00", req: 490, limited: 0, pct: 80 },
-        { label: "20:00", req: 310, limited: 0, pct: 52 },
-        { label: "23:59", req: 190, limited: 0, pct: 32 }
-      ],
-      "30d": [
-        { label: "Mgg 1", req: 14200, limited: 1, pct: 68 },
-        { label: "Mgg 2", req: 17800, limited: 2, pct: 85 },
-        { label: "Mgg 3", req: 20900, limited: 4, pct: 100 },
-        { label: "Mgg 4", req: 18420, limited: 3, pct: 88 }
-      ]
+      "7d": [],
+      "24h": [],
+      "30d": []
     };
 
     const rateLimitsData = {
-      free: [
-        { model: "ans-pro-2.5", badge: "Reasoning", rpm: "15 RPM", tpm: "250.000 TPM", rpd: "1.500 RPD", usedPct: 24, usedLabel: "360 / 1.500" },
-        { model: "ans-flash-2.5", badge: "High Speed", rpm: "60 RPM", tpm: "1.000.000 TPM", rpd: "15.000 RPD", usedPct: 8, usedLabel: "1.240 / 15.000" },
-        { model: "ans-hris-analyst", badge: "HRIS & Payroll", rpm: "30 RPM", tpm: "500.000 TPM", rpd: "5.000 RPD", usedPct: 16, usedLabel: "810 / 5.000" },
-        { model: "ans-erp-forecaster", badge: "ERP Supply Chain", rpm: "20 RPM", tpm: "400.000 TPM", rpd: "2.500 RPD", usedPct: 11, usedLabel: "275 / 2.500" }
-      ],
-      payg: [
-        { model: "ans-pro-2.5", badge: "Reasoning", rpm: "1.000 RPM", tpm: "4.000.000 TPM", rpd: "Unlimited", usedPct: 4, usedLabel: "360 / Unlimited" },
-        { model: "ans-flash-2.5", badge: "High Speed", rpm: "2.000 RPM", tpm: "8.000.000 TPM", rpd: "Unlimited", usedPct: 2, usedLabel: "1.240 / Unlimited" },
-        { model: "ans-hris-analyst", badge: "HRIS & Payroll", rpm: "1.500 RPM", tpm: "5.000.000 TPM", rpd: "Unlimited", usedPct: 3, usedLabel: "810 / Unlimited" },
-        { model: "ans-erp-forecaster", badge: "ERP Supply Chain", rpm: "1.000 RPM", tpm: "4.000.000 TPM", rpd: "Unlimited", usedPct: 2, usedLabel: "275 / Unlimited" }
-      ]
+      free: [],
+      payg: []
     };
 
     function renderBarChart(period = "7d") {
       const container = document.getElementById("usageBarChart");
       const items = chartDatasets[period] || chartDatasets["7d"];
       container.innerHTML = "";
+
+      if (!items || items.length === 0) {
+        container.innerHTML = `<div class="w-full self-center text-center text-sm text-slate-400 py-10">Data pemakaian belum tersedia — halaman ini belum terhubung ke server.</div>`;
+        return;
+      }
 
       items.forEach((d) => {
         const col = document.createElement("div");
@@ -347,6 +322,11 @@
       const tbody = document.getElementById("rateLimitsTableBody");
       const rows = rateLimitsData[tier] || rateLimitsData.free;
       tbody.innerHTML = "";
+
+      if (!rows || rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 px-6 text-center text-sm text-slate-500">Data batas pemakaian belum tersedia — halaman ini belum terhubung ke server.</td></tr>`;
+        return;
+      }
 
       rows.forEach((r) => {
         const tr = document.createElement("tr");
