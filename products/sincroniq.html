@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SincronIQ | Sistem Operasional F&B &amp; Pos | Venture Coast</title>
+  <meta name="description" content="SincronIQ — Sistem operasional outlet F&B yang lengkap: POS offline-first, manajemen persediaan, pemesanan online, dan tracking penjualan. Terintegrasi dengan ekosistem Venture Coast OPEX-CAPEX.">
+  <link rel="stylesheet" href="../css/theme-system.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --text-dark: #111827;
+      --text-muted: #4b5563;
+      --border-color: #e5e7eb;
+      --bg-hover: #f9fafb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-dark); background-color: #ffffff; overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .navbar-container {
+      width: 100%; max-width: 100%; padding: 0 48px;
+      height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+
+    .navbar-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 800; font-size: 17px;
+      letter-spacing: -0.02em; color: var(--text-dark); flex-shrink: 0;
+    }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      color: #ffffff; display: grid; place-items: center;
+      font-size: 16px; font-weight: 900;
+    }
+    .brand-text-stack { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-text-stack small {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--primary);
+    }
+    .navbar-menu {
+      display: flex; align-items: center; gap: 4px;
+      list-style: none; height: 100%;
+    }
+    .nav-item { height: 100%; display: flex; align-items: center; }
+    .nav-trigger {
+      background: transparent; border: none; font-family: inherit;
+      font-size: 14px; font-weight: 500; color: var(--text-dark);
+      padding: 10px 14px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; transition: background-color 0.2s, color 0.2s;
+    }
+    @media (min-width: 1025px) {
+      .nav-item:hover .nav-trigger {
+        color: var(--primary); background-color: #f3e8ff;
+      }
+      .nav-item:hover .chevron { transform: rotate(180deg); }
+      .nav-item:hover .mega-menu {
+        opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+      }
+    }
+    .chevron { font-size: 12px; transition: transform 0.2s ease; }
+    .mega-menu {
+      position: absolute; top: 100%; left: 0; right: 0; width: 100vw;
+      background: #ffffff; border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 24px 48px rgba(17, 24, 39, 0.12);
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+      overflow: hidden;
+    }
+    .mega-menu::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 14px;
+      background: linear-gradient(180deg, #a855f7 0%, #7c3aed 55%, #c084fc 100%);
+    }
+    .mega-inner {
+      max-width: 1560px; margin: 0 auto; display: grid;
+      grid-template-columns: 1fr 380px; width: 100%; padding: 0 48px;
+    }
+    .mega-main {
+      padding: 32px 36px 24px 44px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mega-columns {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 28px; margin-bottom: 28px;
+    }
+    .mega-group-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #6b7280; margin-bottom: 16px;
+    }
+    .mega-list { display: flex; flex-direction: column; gap: 14px; }
+    .mega-link {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 8px; margin: -8px; border-radius: 10px;
+      text-decoration: none; transition: background-color 0.15s;
+    }
+    .mega-link:hover { background-color: var(--bg-hover); }
+    .mega-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      display: grid; place-items: center; font-size: 14px;
+      font-weight: 700; flex-shrink: 0; margin-top: 2px;
+    }
+    .icon-blue { background: #dbeafe; color: #1d4ed8; }
+    .icon-green { background: #dcfce7; color: #16a34a; }
+    .icon-red { background: #ffe4e6; color: #e11d48; }
+    .icon-purple { background: #f3e8ff; color: #7c3aed; }
+    .mega-link strong {
+      display: block; font-size: 14px; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 3px;
+    }
+    .mega-link:hover strong { color: var(--primary); }
+    .mega-link span {
+      display: block; font-size: 12.5px; color: var(--text-muted); line-height: 1.45;
+    }
+    .mega-footer {
+      border-top: 1px solid var(--border-color); padding-top: 16px;
+      font-size: 12.5px; color: var(--text-muted);
+    }
+    .mega-footer p { margin-bottom: 4px; }
+    .mega-footer a {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--text-dark); font-weight: 700; font-size: 13.5px;
+      text-decoration: none;
+    }
+    .mega-footer a span { color: var(--primary); }
+    .mega-featured {
+      background-color: #f9fafb; border-left: 1px solid var(--border-color);
+      padding: 32px 28px; display: flex; flex-direction: column;
+    }
+    .featured-card {
+      border-radius: 14px; overflow: hidden;
+      background: radial-gradient(circle at top right, #5b21b6, #4c1d95 55%, #1e1b4b 100%);
+      color: #ffffff; padding: 20px; display: flex;
+      flex-direction: column; justify-content: space-between; min-height: 310px;
+      box-shadow: 0 12px 24px rgba(17, 24, 39, 0.16);
+    }
+    .featured-badge {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #c4b5fd; margin-bottom: 8px;
+    }
+    .featured-card h4 {
+      font-size: 15px; font-weight: 600; line-height: 1.45;
+      margin-bottom: 12px; color: #f8fafc;
+    }
+    .featured-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #ffffff; font-size: 13px; font-weight: 600;
+      text-decoration: underline; text-underline-offset: 4px; margin-bottom: 18px;
+    }
+    .featured-preview {
+      width: 100%; height: 135px; object-fit: cover; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .navbar-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .lang-picker {
+      border: none; background: transparent; padding: 7px 6px;
+      font-size: 13px; font-weight: 600; color: var(--text-dark); cursor: pointer;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-size: 14px;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: all 0.2s; border: none;
+    }
+    .btn-text { color: var(--text-dark); padding: 10px 12px; }
+    .btn-text:hover { color: var(--primary); }
+    .btn-dark { background: #231f20; color: #ffffff; }
+    .btn-dark:hover { background: #374151; }
+    .btn-primary-purple { background: var(--primary); color: #ffffff; }
+    .btn-primary-purple:hover { background: var(--primary-hover); }
+    .btn-outline { background: #ffffff; color: var(--text-dark); border: 1px solid var(--border-color); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .mobile-toggle {
+      display: none; background: none; border: 1px solid var(--border-color);
+      border-radius: 8px; padding: 8px 12px; font-size: 18px; cursor: pointer;
+    }
+    @media (min-width: 1025px) {
+      .navbar-collapse {
+        display: flex; align-items: center; justify-content: space-between;
+        flex: 1; height: 100%;
+      }
+    }
+    @media (max-width: 1024px) {
+      .mobile-toggle { display: inline-flex; }
+      .navbar-collapse {
+        display: none; position: absolute; top: 76px; left: 0; right: 0;
+        background: #ffffff; border-bottom: 1px solid var(--border-color);
+        padding: 16px 24px 24px; flex-direction: column; gap: 16px;
+        max-height: calc(100vh - 76px); overflow-y: auto;
+      }
+      .navbar-collapse.open { display: flex; }
+      .navbar-menu { flex-direction: column; align-items: stretch; width: 100%; height: auto; }
+      .nav-item { flex-direction: column; align-items: stretch; height: auto; }
+      .nav-trigger { width: 100%; justify-content: space-between; }
+      .mega-menu {
+        position: static; opacity: 1; visibility: visible; transform: none;
+        pointer-events: auto; display: none; box-shadow: none; border: none;
+        background: var(--bg-hover); border-radius: 10px; margin-top: 6px;
+      }
+      .mega-menu::before { display: none; }
+      .nav-item.active .mega-menu { display: block; }
+      .mega-inner, .mega-columns { grid-template-columns: 1fr; }
+      .mega-main, .mega-featured { padding: 16px; }
+      .mega-featured { border-left: none; border-top: 1px solid var(--border-color); }
+      .navbar-actions { flex-direction: column; align-items: stretch; border-top: 1px solid var(--border-color); padding-top: 16px; }
+      .navbar-container { padding: 0 24px; }
+    }
+
+    /* PRODUCT HERO */
+    .product-hero {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 55%, #ede9fe 100%);
+      padding: 80px 48px 72px; border-bottom: 1px solid #f3f4f6;
+    }
+    .product-hero-grid {
+      max-width: 100%; margin: 0 auto; padding: 0 48px; width: 100%;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 64px;
+    }
+    .product-badge {
+      display: inline-block; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary);
+      background: #ede9fe; padding: 7px 14px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .product-hero h1 {
+      font-size: clamp(34px, 4vw, 52px); font-weight: 800; line-height: 1.15;
+      color: #111827; margin-bottom: 22px;
+    }
+    .product-tagline {
+      font-size: 16px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5;
+    }
+    .product-desc {
+      font-size: 15.5px; color: #374151; line-height: 1.65; margin-bottom: 30px;
+    }
+    .product-meta {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px;
+    }
+    .product-meta span {
+      background: #ffffff; border: 1px solid var(--border-color);
+      padding: 7px 14px; border-radius: 8px; font-size: 13px;
+      font-weight: 600; color: var(--text-dark);
+    }
+    .product-visual { position: relative; }
+    .product-image {
+      width: 100%; height: 480px; object-fit: cover; border-radius: 24px;
+      box-shadow: 0 24px 48px rgba(17, 24, 39, 0.12);
+    }
+    .floating-card {
+      position: absolute; bottom: -22px; left: -22px;
+      background: #ffffff; padding: 18px 22px; border-radius: 16px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1); border: 1px solid #f3f4f6;
+      display: flex; align-items: center; gap: 14px;
+    }
+
+    /* SECTION LAYOUT */
+    .section { padding: 64px 48px; background: #ffffff; }
+    .container {
+      max-width: 100%; margin: 0 auto; padding: 0 48px; width: 100%;
+    }
+    .section-head {
+      max-width: 900px; margin: 0 auto 56px; text-align: center;
+    }
+    .section-head h2 {
+      font-size: clamp(30px, 3.8vw, 44px); font-weight: 800;
+      margin-bottom: 16px; line-height: 1.25;
+    }
+    .section-head p {
+      color: var(--text-muted); font-size: 17px; line-height: 1.7;
+    }
+
+    /* WHAT IS */
+    .what-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .what-content h3 {
+      font-size: 22px; font-weight: 800; margin-bottom: 16px; color: var(--text-dark);
+    }
+    .what-content p {
+      font-size: 16px; color: #374151; line-height: 1.75; margin-bottom: 16px;
+    }
+    .what-content ul {
+      list-style: none; margin-bottom: 24px;
+    }
+    .what-content ul li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px; color: #374151; line-height: 1.6; margin-bottom: 12px;
+    }
+    .what-content ul li span {
+      color: var(--primary); font-weight: 700; flex-shrink: 0;
+    }
+    .what-visual {
+      background: #faf9fe; border: 1px solid var(--border-color);
+      border-radius: 24px; padding: 40px; display: flex;
+      align-items: center; justify-content: center; min-height: 420px;
+    }
+
+    /* PROBLEMS */
+    .problem-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .problem-card {
+      background: #ffffff; border: 1px solid #fde6e7;
+      border-radius: 20px; padding: 30px; display: flex;
+      flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .problem-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(225, 29, 72, 0.08);
+    }
+    .problem-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: #fff1f2; color: #e11d48; font-size: 24px;
+      display: grid; place-items: center; margin-bottom: 18px;
+    }
+    .problem-card h4 {
+      font-size: 19px; font-weight: 700; margin-bottom: 12px;
+    }
+    .problem-card p {
+      font-size: 14.5px; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* FEATURES */
+    .features-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .feature-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 30px; display: flex;
+      flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(124, 58, 237, 0.08);
+    }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: #f5f3ff; color: var(--primary); font-size: 24px;
+      display: grid; place-items: center; margin-bottom: 18px;
+    }
+    .feature-card h4 {
+      font-size: 19px; font-weight: 700; margin-bottom: 12px;
+    }
+    .feature-card p {
+      font-size: 14.5px; color: var(--text-muted); line-height: 1.6;
+    }
+    .feature-card ul {
+      margin-top: 16px; list-style: none;
+    }
+    .feature-card ul li {
+      font-size: 13.5px; color: #374151; line-height: 1.5;
+      margin-bottom: 6px; padding-left: 20px; position: relative;
+    }
+    .feature-card ul li::before {
+      content: "▹"; position: absolute; left: 0; color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* BENEFITS */
+    .benefits-section { background: #faf9fe; }
+    .benefit-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .benefit-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 30px; text-align: center;
+    }
+    .benefit-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: #ede9fe; color: var(--primary); font-size: 26px;
+      display: grid; place-items: center; margin: 0 auto 20px;
+    }
+    .benefit-card h4 {
+      font-size: 19px; font-weight: 700; margin-bottom: 12px;
+    }
+    .benefit-card p {
+      font-size: 14.5px; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* HOW IT WORKS */
+    .flow-section { background: #ffffff; }
+    .flow-steps {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .flow-step {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 30px; display: flex; gap: 18px; align-items: flex-start;
+    }
+    .flow-step-number {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--primary); color: #ffffff;
+      font-size: 20px; font-weight: 800; display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .flow-step-content h4 {
+      font-size: 18px; font-weight: 700; margin-bottom: 8px;
+    }
+    .flow-step-content p {
+      font-size: 14.5px; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* USERS */
+    .users-section {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+    }
+    .users-section h3 {
+      font-size: 22px; font-weight: 800; margin-bottom: 16px;
+    }
+    .users-grid {
+      display: flex; flex-wrap: wrap; gap: 12px;
+    }
+    .user-chip {
+      background: #f5f3ff; color: var(--primary);
+      padding: 12px 20px; border-radius: 12px; font-size: 15px;
+      font-weight: 600; border: 1px solid #ede9fe;
+    }
+
+    /* INTEGRATION */
+    .integration-section { background: #faf9fe; }
+    .integration-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .integration-content h3 {
+      font-size: 22px; font-weight: 800; margin-bottom: 16px;
+    }
+    .integration-content p {
+      font-size: 16px; color: #374151; line-height: 1.75; margin-bottom: 20px;
+    }
+    .integration-content ul {
+      list-style: none; margin-bottom: 24px;
+    }
+    .integration-content ul li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px; color: #374151; line-height: 1.6; margin-bottom: 12px;
+    }
+    .integration-content ul li span {
+      color: var(--primary); font-weight: 700; flex-shrink: 0;
+    }
+    .integration-visual {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 24px; padding: 40px; min-height: 420px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* STATUS */
+    .status-note {
+      max-width: 1560px; margin: 0 auto 32px; padding: 0 48px;
+      background: #fef3c7; border: 1px solid #fcd34d;
+      border-radius: 12px; padding: 20px 26px; font-size: 14px;
+      color: #92400e;
+    }
+    .status-note strong { color: #b45309; }
+    .status-note code { background: #fbbf24; color: #78350f; padding: 2px 6px; border-radius: 4px; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(120deg, #5b21b6, #7c3aed);
+      color: #ffffff; padding: 72px 48px;
+    }
+    .cta-container {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      background: rgba(255,255,255,0.05); border-radius: 24px;
+      padding: 48px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 32px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .cta-content h2 {
+      font-size: clamp(26px, 3vw, 34px); font-weight: 800;
+      margin-bottom: 10px; line-height: 1.25;
+    }
+    .cta-content p {
+      color: #e0e7ff; font-size: 15px; margin-bottom: 24px; line-height: 1.6;
+    }
+    .cta-actions { display: flex; gap: 14px; }
+
+    /* FOOTER */
+    .footer {
+      background: #111827; border-top: 1px solid #1f2937;
+      color: #9ca3af; padding: 64px 48px 36px; font-size: 13px;
+    }
+    .footer-grid {
+      max-width: 1560px; margin: 0 auto 36px; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+    }
+    .footer-grid h4 {
+      color: #ffffff; font-size: 13px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px;
+    }
+    .footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-grid a { color: #9ca3af; text-decoration: none; }
+    .footer-grid a:hover { color: #ffffff; }
+    .footer-bottom {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      border-top: 1px solid #1f2937; padding-top: 20px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* FLOATING WIDGETS */
+    .floating-widgets {
+      position: fixed; right: 24px; bottom: 24px;
+      display: flex; flex-direction: column; gap: 12px; z-index: 900;
+    }
+    .float-btn {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: grid; place-items: center; color: #ffffff;
+      text-decoration: none; font-size: 22px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 960px) {
+      .product-hero-grid, .what-grid, .integration-grid,
+      .problem-grid, .features-grid, .benefit-grid,
+      .flow-steps, .footer-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 24px; }
+      .product-hero { padding: 52px 24px 44px; }
+      .section { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <span class="brand-badge">VC</span>
+        <span class="brand-text-stack">
+          <span>Venture<span style="color:var(--primary);">Coast</span></span>
+          <small>APLIKASI DIGITAL BISNIS</small>
+        </span>
+      </a>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Buka navigasi">☰</button>
+      <div class="navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-menu">
+          <li class="nav-item" data-dropdown>
+            <a href="../pages/products.html" class="nav-trigger">
+              <span>Produk Aplikasi</span>
+              <span class="chevron">⌄</span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-inner">
+                <div class="mega-main">
+                  <div class="mega-columns">
+                    <div>
+                      <div class="mega-group-title">Aplikasi Unggulan</div>
+                      <div class="mega-list">
+                        <a href="../products/vortex-field.html" class="mega-link">
+                          <span class="mega-icon icon-blue">🏗</span>
+                          <div><strong>Vortex Field</strong><span>Pengelolaan proyek dan pekerjaan lapangan end-to-end.</span></div>
+                        </a>
+                        <a href="../products/sincroniq.html" class="mega-link">
+                          <span class="mega-icon icon-purple">🍽</span>
+                          <div><strong>SincronIQ</strong><span>Sistem operasional outlet F&B: POS, persediaan, penjualan.</span></div>
+                        </a>
+                        <a href="../products/venture-attendance.html" class="mega-link">
+                          <span class="mega-icon icon-blue">🏢</span>
+                          <div><strong>Venture Attendance</strong><span>Absensi karyawan kantor terpusat dengan biometrik dan GPS.</span></div>
+                        </a>
+                        <a href="../products/venture-finance.html" class="mega-link">
+                          <span class="mega-icon icon-blue">💰</span>
+                          <div><strong>Venture Finance</strong><span>Manajemen OPEX dan CAPEX terpadu untuk konsolidasi keuangan.</span></div>
+                        </a>
+                        <a href="../pages/sincroniq-pos.html" class="mega-link">
+                          <span class="mega-icon icon-blue">💳</span>
+                          <div><strong>SincronIQ POS</strong><span>Sistem kasir offline-first untuk outlet F&B.</span></div>
+                        </a>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="mega-group-title">Solusi Bisnis</div>
+                      <div class="mega-list">
+                        <a href="../pages/solutions.html#konstruksi" class="mega-link">
+                          <span class="mega-icon icon-red">🏗</span>
+                          <div><strong>Konstruksi &amp; Pekerjaan Lapangan</strong><span>Manajemen proyek, QC/HSE, material, tenaga kerja, progres.</span></div>
+                        </a>
+                        <a href="../pages/solutions.html#fnb" class="mega-link">
+                          <span class="mega-icon icon-red">🍽</span>
+                          <div><strong>Operasional Food &amp; Beverage</strong><span>POS offline-first, persediaan, penjualan, pembelian.</span></div>
+                        </a>
+                        <a href="../pages/solutions.html#absensi" class="mega-link">
+                          <span class="mega-icon icon-red">🏢</span>
+                          <div><strong>Absensi Karyawan Kantor</strong><span>Check-in/out, izin, cuti, lembur, rekapitulasi.</span></div>
+                        </a>
+                        <a href="../pages/solutions.html#finance" class="mega-link">
+                          <span class="mega-icon icon-green">💰</span>
+                          <div><strong>Manajemen Keuangan OPEX-CAPEX</strong><span>Pencatatan biaya operasional dan modal, konsolidasi keuangan.</span></div>
+                        </a>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="mega-group-title">Integrasi</div>
+                      <div class="mega-list">
+                        <a href="../pages/solutions.html" class="mega-link">
+                          <span class="mega-icon icon-green">⚙</span>
+                          <div><strong>Ekosistem Terpadu</strong><span>Venture Coast sebagai pusat integrasi data dan keuangan.</span></div>
+                        </a>
+                        <a href="../pages/about.html" class="mega-link">
+                          <span class="mega-icon icon-green">🏢</span>
+                          <div><strong>Perusahaan</strong><span>Pengenalan pemilik produk, visi, dan misi Venture Coast.</span></div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mega-footer">
+                    <p>Butuh solusi lengkap untuk bisnis Anda?</p>
+                    <a href="../pages/contact.html">Kontak Kami <span>→</span></a>
+                  </div>
+                </div>
+                <div class="mega-featured">
+                  <div class="mega-group-title">AI Assistant</div>
+                  <div class="featured-card">
+                    <div>
+                      <div class="featured-badge">✦ AI Assistant</div>
+                      <h4>Dapatkan insight, jawaban, dan bantuan cerdas untuk mengelola bisnis lebih cepat dan efektif.</h4>
+                      <a href="../pages/contact.html" class="featured-cta">Pelajari lebih lanjut →</a>
+                    </div>
+                    <img class="featured-preview" src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=800&q=80" alt="Pratinjau Dashboard AI Assistant" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a href="../pages/solutions.html" class="nav-trigger">Solusi</a></li>
+          <li class="nav-item"><a href="../pages/about.html" class="nav-trigger">Perusahaan</a></li>
+          <li class="nav-item"><a href="../pages/insights.html" class="nav-trigger">Sumber Informasi</a></li>
+          <li class="nav-item"><a href="../pages/download.html" class="nav-trigger">Download</a></li>
+          <li class="nav-item"><a href="../pages/demo.html" class="nav-trigger btn btn-primary-purple" style="padding:8px 16px;">Janji Demo</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <select class="lang-picker" aria-label="Pilih bahasa">
+            <option value="id">🇮🇩 ID (ID)</option>
+            <option value="en">🌐 EN (INT)</option>
+          </select>
+          <a href="../../dev_console/api_playgrund.html" class="btn btn-text">Dev Console</a>
+          <div id="navAuthSlot"><a href="../../pages/login.html" class="btn btn-text">Client Portal</a></div>
+          <a href="../../pages/contact.html" class="btn btn-dark">Hubungi Sales</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCT HERO -->
+  <section class="product-hero">
+    <div class="product-hero-grid">
+      <div>
+        <span class="product-badge">Food &amp; Beverage Operations</span>
+        <h1>SincronIQ</h1>
+        <div class="product-tagline">Sistem operasional outlet F&B yang lengkap untuk manajemen kasir, persediaan, dan penjualan.</div>
+        <p class="product-desc">
+          SincronIQ adalah aplikasi sistem operasional (POS &amp; Operations) yang dirancang khusus untuk restoran, kafe, resto,
+          warung, dan outlet kuliner lainnya. Dari transaksi kasir (POS) yang dapat berjalan offline-first, manajemen persediaan
+          (stock), tracking penjualan harian, hingga integrasi pembelian dan persediaan — semuanya terkelola dalam satu platform.
+          Cocok untuk outlet tunggal maupun jaringan cabang dengan multi-outlet management.
+        </p>
+        <div class="product-meta">
+          <span>POS Offline-First</span>
+          <span>Mobile &amp; Desktop</span>
+          <span>Multi-Outlet</span>
+        </div>
+      </div>
+      <div class="product-visual">
+        <img class="product-image" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="SincronIQ POS Dashboard" />
+        <div class="floating-card">
+          <span class="mega-icon icon-purple">✓</span>
+          <div>
+            <strong style="display:block;font-size:14px;">Operasi F&B Tanpa Gangguan</strong>
+            <span style="font-size:13px;color:#6b7280;">POS offline, manajemen persediaan, dan tracking penjualan real-time.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO DEMO -->
+  <section class="section" style="background:#f8fafc;">
+    <div class="container">
+      <div class="section-head">
+        <h2>Video Demo SincronIQ</h2>
+        <p>Lihat demonstrasi langsung aplikasi sistem operasional F&B SincronIQ dalam aksi.</p>
+      </div>
+      <div class="video-wrapper" style="max-width:900px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.12);border:1px solid var(--border-color);">
+        <div style="aspect-ratio:16/9;background:#111827;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:16px;">
+          🎬 Video demo akan tersedia segera — unggulan fitur SincronIQ
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:16px;color:var(--text-muted);font-size:14px;">
+        Video demonstrasi akan ditambahkan untuk memberikan gambaran nyata tentang penggunaan aplikasi.
+      </p>
+    </div>
+  </section>
+
+  <!-- APA ITU SINCRONIQ -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Apa Itu SincronIQ?</h2>
+      <p>Pengertian lengkap mengenai aplikasi sistem operasional F&B milik Venture Coast.</p>
+    </div>
+    <div class="what-grid">
+      <div class="what-content">
+        <h3>Solusi Operasional Restoran &amp; Kuliner Terpadu</h3>
+        <p>
+          SincronIQ hadir untuk mengatasi kompleksitas operasional outlet F&B yang melibatkan transaksi kasir yang cepat,
+          pengelolaan stok bahan baku, tracking penjualan harian, dan koordinasi antara dapur dengan pelayanan. Tanpa sistem
+          terpadu, data penjualan seringkali dicatat secara manual dan rentan terhadap kesalahan serta pencurian stok.
+        </p>
+        <p>
+          Dengan SincronIQ, setiap transaksi dicatat secara digital dan terhubung langsung dengan sistem manajemen persediaan.
+          Manajer outlet dapat memantau performa penjualan, stok tersisa, dan laporan keuangan harian dari satu dashboard,
+          baik dari mobile maupun desktop.
+        </p>
+        <ul>
+          <li><span>✓</span> POS offline-first yang tetap berjalan tanpa internet</li>
+          <li><span>✓</span> Manajemen persediaan bahan baku otomatis</li>
+          <li><span>✓</span> Tracking penjualan harian dan rekapitulasi bulanan</li>
+          <li><span>✓</span> Multi-outlet management untuk jaringan cabang</li>
+          <li><span>✓</span> Integrasi data penjualan ke Venture Finance (OPEX-CAPEX)</li>
+        </ul>
+      </div>
+      <div class="what-visual">
+        <span style="font-size:96px;">🍽</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASALAH -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Masalah yang Diselesaikan SincronIQ</h2>
+      <p>Tantangan umum dalam operasional outlet F&B yang diatasi oleh SincronIQ.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">⚠️</div>
+        <div>
+          <h4>Transaksi Kasir Manual &amp; Rentan Kesalahan</h4>
+          <p>Pencatatan transaksi kasir secara manual menyebabkan kesalahan hitung, ketidakakuratan laporan penjualan,
+          dan kerugian yang sulit terdeteksi.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📦</div>
+        <div>
+          <h4>Persediaan Tidak Terpantau</h4>
+          <p>Stok bahan baku seringkali habis tanpa diketahui atau melampaui kebutuhan, sehingga menyebabkan pemborosan
+          dan gangguan operasional dapur.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📉</div>
+        <div>
+          <h4>Tidak Ada Laporan Penjualan Real-Time</h4>
+          <p>Manajemen kesulitan mengetahui performa penjualan harian tanpa menunggu laporan manual yang memakan waktu.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🔌</div>
+        <div>
+          <h4>Gangguan Jaringan Internet</h4>
+          <p>Outlet yang berada di area dengan sinternet tidak stabil mengalami gangguan saat sistem POS bergantung
+          sepenuhnya pada koneksi online.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🏪</div>
+        <div>
+          <h4>Kesulitan Kelola Multi-Outlet</h4>
+          <p>Jaringan cabang sulit untuk mengkonsolidasikan data penjualan dan stok dari semua outlet ke satu pusat.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">💰</div>
+        <div>
+          <h4>Data Penjualan Tidak Terintegrasi Akuntansi</h4>
+          <p>Data penjualan harian tidak terhubung dengan sistem akuntansi pusat, sehingga kesulitan untuk pelaporan
+          keuangan dan konsolidasi OPEX-CAPEX.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNGSI UTAMA -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Fungsi Utama SincronIQ</h2>
+      <p>Fitur-fitur inti yang tersedia untuk mengelola operasional outlet F&B dari kasir hingga manajemen stok.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <div>
+          <h4>POS Offline-First</h4>
+          <p>Sistem kasir (point of sale) yang dapat berjalan tanpa koneksi internet, mencatat transaksi penjualan,
+          mencetak struk, dan menyinkronkan data otomatis saat kembali online.</p>
+          <ul>
+            <li>Transaksi penjualan cepat dan akurat</li>
+            <li>Berjalan tanpa internet (offline-first)</li>
+            <li>Sinkronisasi otomatis saat online</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <div>
+          <h4>Manajemen Persediaan</h4>
+          <p>Pelacakan stok bahan baku secara real-time, notifikasi stok rendah, dan pengurangan stok otomatis setelah
+          setiap transaksi penjualan.</p>
+          <ul>
+            <li>Track stok bahan baku real-time</li>
+            <li>Peringatan stok menipis</li>
+            <li>Pengurangan stok otomatis</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div>
+          <h4>Tracking Penjualan</h4>
+          <p>Laporan penjualan harian, mingguan, dan bulanan dengan breakdown per menu, kategori, dan waktu transaksi
+          untuk analisis performa outlet.</p>
+          <ul>
+            <li>Laporan penjualan harian/bulanan</li>
+            <li>Breakdown per menu dan kategori</li>
+            <li>Analisis performa outlet</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏪</div>
+        <div>
+          <h4>Multi-Outlet Management</h4>
+          <p>Kelola banyak cabang outlet dari satu dashboard pusat, bandingkan performa antar cabang, dan sinkronkan
+          data stok serta penjualan seluruh jaringan.</p>
+          <ul>
+            <li>Kelola banyak cabang dari satu pusat</li>
+            <td>Bandingkan performa antar outlet</td>
+            <li>Sinkronkan data seluruh jaringan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <div>
+          <h4>Manajemen Menu &amp; Harga</h4>
+          <p>Kelola daftar menu, varian, modifier, dan harga dengan mudah. Perbarui harga secara real-time di semua
+          outlet secara bersamaan.</p>
+          <ul>
+            <li>Kelola menu, varian, dan modifier</li>
+            <li>Update harga real-time semua outlet</li>
+            <li>Kategorikan menu untuk analisis</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧾</div>
+        <div>
+          <h4>Struk &amp; Pembayaran</h4>
+          <p>Cetak struk transaksi secara otomatis, dukung berbagai metode pembayaran (tunai, kartu, e-wallet), dan
+          catatan riwayat pembayaran lengkap.</p>
+          <ul>
+            <li>Cetak struk otomatis</li>
+            <li>Banyak metode pembayaran</li>
+            <li>Riwayat pembayaran lengkap</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <div>
+          <h4>Manajemen Karyawan Outlet</h4>
+          <p>Absensi karyawan outlet, tracking shift kerja, dan pengelolaan komisi penjualan per karyawan untuk
+          insentif dan perhitungan upah.</p>
+          <ul>
+            <li>Absensi karyawan outlet</li>
+            <li>Tracking shift kerja</li>
+            <li>Komisi penjualan per karyawan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🖨</div>
+        <div>
+          <h4>Printer &amp; Hardware Integrasi</h4>
+          <p>Integrasi dengan printer struk, printer dapur (KDS), dan drawer uang untuk operasional outlet yang
+          lebih efisien dan terstruktur.</p>
+          <ul>
+            <li>Printer struk dan dapur (KDS)</li>
+            <li>Drawer uang terintegrasi</li>
+            <li>Hardware siap pakai</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANFAAT -->
+  <section class="benefits-section">
+    <div class="section-head" style="margin-bottom:40px;">
+      <h2>Manfaat Menggunakan SincronIQ</h2>
+      <p>Mengapa pemilik restoran dan outlet kuliner memilih SincronIQ untuk operasional mereka.</p>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h4>Transaksi Kasir 5x Lebih Cepat</h4>
+        <p>Sistem POS yang terstruktur mengurangi waktu transaksi dan antrian pelanggan di kasir.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎯</div>
+        <h4>Kurangi Pemborosan Stok hingga 80%</h4>
+        <p>Pelacakan stok bahan baku secara real-time mengurangi pemborosan dan kerugian stok yang kadaluarsa.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🔌</div>
+        <h4>Operasi Tetap Jalan Tanpa Internet</h4>
+        <p>Mode offline-first memastikan transaksi kasir tetap dapat dilakukan meskipun jaringan internet terganggu.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📊</div>
+        <h4>Laporan Penjualan Real-Time</h4>
+        <p>Manajer dapat memantau performa penjualan harian dari mana saja melalui dashboard digital.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <h4>Integrasi Keuangan OPEX-CAPEX</h4>
+        <p>Data penjualan dan biaya operasional outlet otomatis terintegrasi ke Venture Finance untuk konsolidasi.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏪</div>
+        <h4>Skala Multi-Outlet Mudah</h4>
+        <p>Sistem dirancang untuk mendukung pertumbuhan jaringan outlet dengan manajemen terpusat dari satu dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALUR PENGGUNAAN -->
+  <section class="flow-section">
+    <div class="section-head">
+      <h2>Alur Penggunaan SincronIQ</h2>
+      <p>Langkah-langkah dalam menggunakan SincronIQ dari transaksi kasir hingga laporan dan sinkronisasi data keuangan.</p>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-step-number">1</div>
+        <div class="flow-step-content">
+          <h4>Setup Outlet</h4>
+          <p>Admin membuat profil outlet, mengatur daftar menu dan harga, serta menentukan karyawan yang berwenang
+          melakukan transaksi kasir.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">2</div>
+        <div class="flow-step-content">
+          <h4>Transaksi Kasir</h4>
+          <p>Kasir mencatat transaksi penjualan melalui POS, memilih menu yang dipesan, dan mencetak struk pembayaran
+          bagi pelanggan.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">3</div>
+        <div class="flow-step-content">
+          <h4>Pengurangan Stok</h4>
+          <p>Setiap transaksi penjualan secara otomatis mengurangi stok bahan baku yang digunakan untuk masing-masing
+          menu yang terjual.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">4</div>
+        <div class="flow-step-content">
+          <h4>Laporan Penjualan</h4>
+          <p>Manajer outlet melihat laporan penjualan harian, mingguan, dan bulanan dengan breakdown per menu dan
+          kategori melalui dashboard.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">5</div>
+        <div class="flow-step-content">
+          <h4>Sinkronisasi Data</h4>
+          <p>Data penjualan dan biaya operasional outlet disinkronkan ke Venture Finance untuk pelaporan keuangan,
+          konsolidasi OPEX-CAPEX, dan akuntansi perusahaan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JENIS PENGGUNA -->
+  <section class="section">
+    <div class="users-section">
+      <h3>Jenis Pengguna yang Didukung</h3>
+      <div class="users-grid">
+        <div class="user-chip">Kasir</div>
+        <div class="user-chip">Manajer Outlet</div>
+        <div class="user-chip">Staff Dapur</div>
+        <div class="user-chip">Supervisor Area</div>
+        <div class="user-chip">Admin Sistem</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRASI ECOSYSTEM -->
+  <section class="integration-section">
+    <div class="section-head" style="text-align:left; max-width:none; margin-left:0;">
+      <h2>Integrasi dengan Ekosistem Venture Coast</h2>
+      <p>Bagaimana SincronIQ terintegrasi dengan aplikasi lain dalam ekosistem Venture Coast untuk konsolidasi data dan keuangan.</p>
+    </div>
+    <div class="integration-grid">
+      <div class="integration-content">
+        <h3>Terhubung dengan Venture Finance</h3>
+        <p>
+          SincronIQ mengirim data penjualan harian, biaya operasional outlet, dan stok bahan baku ke Venture Finance
+          melalui kontrak API resmi. Data ini digunakan untuk pencatatan OPEX dan CAPEX, auto-jurnal, serta pelaporan
+          keuangan perusahaan.
+        </p>
+        <ul>
+          <li><span>✓</span> Penjualan harian tercatat otomatis di sistem akuntansi</li>
+          <li><span>✓</span> Konsolidasi keuangan lintas aplikasi Venture Coast</li>
+          <li><span>✓</span> Data karyawan dan upah untuk alokasi biaya labor outlet</li>
+        </ul>
+        <p><strong>Fungsi yang dikirim ke Venture Finance:</strong> Daily Sales, Outlet Operational Cost, Inventory Movement,
+          Employee Attendance &amp; Wages.</p>
+      </div>
+      <div class="integration-visual">
+        <span style="font-size:80px;">🔗</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <div class="status-note">
+    <strong>Status:</strong> POS dan manajemen stok tersedia, backend dalam pengembangan sebagai modul di folder <code>server</code>
+    proyek induk Venture Coast OPEX-CAPEX. Aplikasi siap untuk diuji dalam lingkungan development. Integrasi dengan Venture Finance
+    untuk konsolidasi biaya OPEX-CAPEX tersedia melalui kontrak API resmi.
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-container">
+      <div class="cta-content">
+        <h2>Ingin Mengenal SincronIQ Lebih Dalam?</h2>
+        <p>Hubungi kami untuk informasi selengkapnya, minta demonstrasi aplikasi, atau diskusikan kebutuhan operasional
+        outlet F&B Anda.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="../pages/demo.html" class="btn btn-dark">Janji Demo Gratis</a>
+        <a href="../pages/contact.html" class="btn btn-outline" style="border-color: rgba(255,255,255,0.5); color:#ffffff;">Kontak Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Produk Aplikasi</h4>
+        <ul>
+          <li><a href="../pages/products.html">Katalog Aplikasi</a></li>
+          <li><a href="../products/vortex-field.html">Vortex Field</a></li>
+          <li><a href="../products/venture-attendance.html">Venture Attendance</a></li>
+          <li><a href="../products/venture-finance.html">Venture Finance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="../pages/about.html">Tentang Kami</a></li>
+          <li><a href="../pages/solutions.html">Solusi</a></li>
+          <li><a href="../pages/contact.html">Kontak Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../pages/privacy.html">Kebijakan Privasi</a></li>
+          <li><a href="../pages/terms.html">Syarat Penggunaan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hubungi Kami</h4>
+        <ul>
+          <li><a href="../pages/demo.html">Janji Demo Produk</a></li>
+          <li><a href="../pages/contact.html">Konsultasi Solution Architect</a></li>
+          <li><a href="mailto:info@venturecoast.co.id">info@venturecoast.co.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;align-items:center;gap:12px;font-weight:800;color:#ffffff;">
+        <span class="brand-badge" style="width:30px;height:30px;font-size:12px;">VC</span>
+        <span>VENTURE COAST</span>
+      </div>
+      <span>© 2026 Venture Coast. Hak cipta dilindungi undang-undang.</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING WIDGETS -->
+  <div class="floating-widgets">
+    <a href="../pages/demo.html" class="float-btn" style="background:#7c3aed;" title="Live Chat">💬</a>
+    <a href="../pages/demo.html" class="float-btn" style="background:#22c55e;" title="WhatsApp Sales">✆</a>
+  </div>
+
+  <script src="../js/navigation.js"></script>
+  <script src="../js/anti-copy.js"></script>
+</body>
+</html>

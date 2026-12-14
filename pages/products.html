@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Aplikasi | Venture Coast</title>
+  <meta name="description" content="Katalog semua aplikasi digital bisnis milik Venture Coast: Vortex Field, SincronIQ, Venture Attendance, dan Venture Finance.">
+  <link rel="stylesheet" href="../css/theme-system.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    /* ===== Tema Halaman Katalog — Nuansa Biru Indigo & Cyan ===== */
+    :root {
+      --accent-1: #1d4ed8;
+      --accent-2: #0ea5e9;
+      --accent-3: #bfdbfe;
+      --bg-tint: #eff6ff;
+    }
+
+    .page-banner {
+      padding: 100px 32px 64px;
+    }
+
+    .page-banner-grid {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 0 32px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 64px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #111827;
+      margin-bottom: 20px;
+    }
+
+    .page-banner p {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .page-banner-stats {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .stat-item h3 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent-1);
+      margin-bottom: 4px;
+    }
+
+    .stat-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .page-banner-visual {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 32px;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-banner-visual span {
+      font-size: 120px;
+    }
+
+    .products-section {
+      padding: 80px 32px;
+      background: #ffffff;
+    }
+
+    .products-section h2 {
+      font-size: clamp(30px, 3.8vw, 44px);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .products-section p {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 17px;
+      margin-bottom: 56px;
+      line-height: 1.7;
+    }
+
+    .products-grid {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      border-color: var(--accent-1);
+    }
+
+    .product-visual {
+      height: 240px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover .product-visual img {
+      transform: scale(1.05);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .product-content {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-content h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .product-content p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .product-meta {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .product-btn {
+      margin-top: 24px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+    }
+
+    .product-btn:hover {
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+
+    .section-center-head {
+      max-width: 1560px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .section-center-head h2 {
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .section-center-head p {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 960px) {
+      .page-banner-grid { grid-template-columns: 1fr; gap: 40px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 24px; }
+      .products-section { padding: 56px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <span class="brand-badge">VC</span>
+        <span class="brand-text-stack">
+          <span>Venture<span style="color:var(--accent-1);">Coast</span></span>
+          <small>APLIKASI DIGITAL BISNIS</small>
+        </span>
+      </a>
+
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Buka navigasi">☰</button>
+
+      <div class="navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-menu">
+          <li class="nav-item" data-dropdown>
+            <a href="../pages/products.html" class="nav-trigger">
+              <span>Produk Aplikasi</span>
+              <span class="chevron">⌄</span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-inner">
+                <div class="mega-main">
+                  <div class="mega-columns">
+                    <div>
+                      <div class="mega-group-title">Aplikasi Unggulan</div>
+                      <div class="mega-list">
+                        <a href="../products/vortex-field.html" class="mega-link">
+                          <span class="mega-icon icon-blue">🏗</span>
+                          <div>
+                            <strong>Vortex Field</strong>
+                            <span>Pengelolaan proyek konstruksi dan pekerjaan lapangan end-to-end.</span>
+                          </div>
+                        </a>
+                        <a href="../products/sincroniq.html" class="mega-link">
+                          <span class="mega-icon icon-purple">🍽</span>
+                          <div>
+                            <strong>SincronIQ</strong>
+                            <span>Sistem operasional outlet F&B: POS, persediaan, penjualan.</span>
+                          </div>
+                        </a>
+                        <a href="../pages/sincroniq-pos.html" class="mega-link">
+                          <span class="mega-icon icon-purple">💳</span>
+                          <div>
+                            <strong>SincronIQ POS</strong>
+                            <span>Sistem kasir offline-first untuk outlet F&B.</span>
+                          </div>
+                        </a>
+                        <a href="../products/venture-attendance.html" class="mega-link">
+                          <span class="mega-icon icon-blue">🏢</span>
+                          <div>
+                            <strong>Venture Attendance</strong>
+                            <span>Absensi karyawan kantor terpusat dengan biometrik dan GPS.</span>
+                          </div>
+                        </a>
+                        <a href="../products/venture-finance.html" class="mega-link">
+                          <span class="mega-icon icon-blue">💰</span>
+                          <div>
+                            <strong>Venture Finance</strong>
+                            <span>Manajemen OPEX dan CAPEX terpadu untuk konsolidasi keuangan.</span>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="mega-group-title">Solusi Bisnis</div>
+                      <div class="mega-list">
+                        <a href="../pages/solutions.html#konstruksi" class="mega-link">
+                          <span class="mega-icon icon-red">🏗</span>
+                          <div>
+                            <strong>Konstruksi &amp; Pekerjaan Lapangan</strong>
+                            <span>Manajemen proyek, QC/HSE, material, tenaga kerja, progres.</span>
+                          </div>
+                        </a>
+                        <a href="../pages/solutions.html#fnb" class="mega-link">
+                          <span class="mega-icon icon-red">🍽</span>
+                          <div>
+                            <strong>Operasional Food &amp; Beverage</strong>
+                            <span>POS offline-first, persediaan, penjualan, pembelian.</span>
+                          </div>
+                        </a>
+                        <a href="../pages/solutions.html#absensi" class="mega-link">
+                          <span class="mega-icon icon-red">🏢</span>
+                          <div>
+                            <strong>Absensi Karyawan Kantor</strong>
+                            <span>Check-in/out, izin, cuti, lembur, rekapitulasi.</span>
+                          </div>
+                        </a>
+                        <a href="../pages/solutions.html#finance" class="mega-link">
+                          <span class="mega-icon icon-green">💰</span>
+                          <div>
+                            <strong>Manajemen Keuangan OPEX-CAPEX</strong>
+                            <span>Pencatatan biaya operasional dan modal, konsolidasi keuangan.</span>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="mega-group-title">Integrasi &amp; Ekosistem</div>
+                      <div class="mega-list">
+                        <a href="../pages/ekosistem.html" class="mega-link">
+                          <span class="mega-icon icon-green">🔗</span>
+                          <div>
+                            <strong>Ekosistem Terpadu</strong>
+                            <span>Venture Coast sebagai pusat integrasi data dan keuangan.</span>
+                          </div>
+                        </a>
+                        <a href="../pages/about.html" class="mega-link">
+                          <span class="mega-icon icon-green">🏢</span>
+                          <div>
+                            <strong>Tentang Venture Coast</strong>
+                            <span>Pengenalan pemilik produk, visi, dan misi.</span>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mega-footer">
+                    <p>Butuh solusi lengkap untuk bisnis Anda?</p>
+                    <a href="../pages/contact.html">Kontak Kami <span>→</span></a>
+                  </div>
+                </div>
+                <div class="mega-featured">
+                  <div class="mega-group-title">AI Assistant</div>
+                  <div class="featured-card">
+                    <div>
+                      <div class="featured-badge">✦ AI Assistant</div>
+                      <h4>Dapatkan insight, jawaban, dan bantuan cerdas untuk mengelola bisnis lebih cepat dan efektif.</h4>
+                      <a href="../pages/contact.html" class="featured-cta">Pelajari lebih lanjut →</a>
+                    </div>
+                    <img class="featured-preview" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Pratinjau Dashboard AI Assistant" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a href="../pages/solutions.html" class="nav-trigger">Solusi</a></li>
+          <li class="nav-item"><a href="../pages/industri.html" class="nav-trigger">Solusi Industri</a></li>
+          <li class="nav-item"><a href="../pages/enterprise.html" class="nav-trigger">Enterprise</a></li>
+          <li class="nav-item"><a href="../pages/studi-kasus.html" class="nav-trigger">Studi Kasus</a></li>
+          <li class="nav-item"><a href="../pages/faq.html" class="nav-trigger">FAQ</a></li>
+          <li class="nav-item"><a href="../pages/download.html" class="nav-trigger">Download</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <select class="lang-picker" aria-label="Pilih bahasa">
+            <option value="id">🇮🇩 ID (ID)</option>
+            <option value="en">🌐 EN (INT)</option>
+          </select>
+          <a href="../dev_console/api_playgrund.html" class="btn btn-text">Dev Console</a>
+          <div id="navAuthSlot"><a href="../pages/login.html" class="btn btn-text">Client Portal</a></div>
+          <a href="../pages/contact.html" class="btn btn-dark">Hubungi Sales</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= PAGE HERO ================= -->
+  <section class="page-banner">
+    <div class="page-banner-grid">
+      <div>
+        <span style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-1);background:rgba(29,78,216,0.12);padding:7px 14px;border-radius:999px;margin-bottom:20px;">
+          KATALOG APLIKASI DIGITAL
+        </span>
+        <h1 style="font-size:clamp(36px,4.5vw,56px);font-weight:800;line-height:1.15;color:#111827;margin-bottom:20px;">
+          Aplikasi Digital untuk Setiap Kebutuhan Bisnis
+        </h1>
+        <p style="font-size:17px;color:var(--text-muted);line-height:1.7;margin-bottom:32px;">
+          Rangkaian produk perangkat lunak terpadu dari Venture Coast yang dapat digunakan secara modular maupun menyeluruh.
+        </p>
+        <div class="page-banner-stats">
+          <div class="stat-item">
+            <h3>4+</h3>
+            <p>Aplikasi Unggulan</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Terintegrasi</p>
+          </div>
+          <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Dukungan Implementasi</p>
+          </div>
+        </div>
+      </div>
+      <div class="page-banner-visual">
+        <span>📱</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTS GRID ================= -->
+  <section class="products-section">
+    <div class="section-center-head">
+      <h2>Ekosistem aplikasi lengkap yang menjawab kebutuhan bisnis Anda</h2>
+      <p>Pilih aplikasi yang sesuai dengan kebutuhan operasional perusahaan Anda.</p>
+    </div>
+    <div class="products-grid">
+      <article class="product-card">
+        <div class="product-visual">
+          <span class="product-tag">Konstruksi</span>
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=700&q=80" alt="Vortex Field" />
+        </div>
+        <div class="product-content">
+          <h3>Vortex Field</h3>
+          <p>Pengelolaan proyek konstruksi, renovasi, instalasi, dan manufaktur end-to-end. Termasuk planning, eksekusi lapangan, QC/HSE, material, tenaga kerja, progres, dokumen, dan absensi pekerja proyek.</p>
+          <div class="product-meta">
+            <span>Web • Desktop • Mobile</span>
+            <span>SPA React</span>
+          </div>
+          <a href="products/vortex-field.html" class="product-btn">Lihat Detail →</a>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-visual">
+          <span class="product-tag">F&B</span>
+          <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=700&q=80" alt="SincronIQ" />
+        </div>
+        <div class="product-content">
+          <h3>SincronIQ</h3>
+          <p>Sistem operasional outlet Food &amp; Beverage terpadu. Sistem POS offline-first, manajemen persediaan, penjualan, pembelian, karyawan, dan absensi outlet.</p>
+          <div class="product-meta">
+            <span>Admin • POS • Mobile</span>
+            <span>Flutter</span>
+          </div>
+          <a href="products/sincroniq.html" class="product-btn">Lihat Detail →</a>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-visual">
+          <span class="product-tag">Kantor</span>
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80" alt="Venture Attendance" />
+        </div>
+        <div class="product-content">
+          <h3>Venture Attendance</h3>
+          <p>Sistem absensi karyawan kantor terpusat dengan verifikasi biometrik dan GPS. Check-in/out, izin, cuti, lembur, rekapitulasi, dan persetujuan HRD.</p>
+          <div class="product-meta">
+            <span>Web • Mobile • Desktop</span>
+            <span>Flutter</span>
+          </div>
+          <a href="products/venture-attendance.html" class="product-btn">Lihat Detail →</a>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-visual">
+          <span class="product-tag">Keuangan</span>
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="Venture Finance" />
+        </div>
+        <div class="product-content">
+          <h3>Venture Finance</h3>
+          <p>Aplikasi manajemen keuangan untuk pencatatan biaya operasional (OPEX) dan biaya modal (CAPEX). Konsolidasi keuangan lintas aplikasi Venture Coast untuk pelaporan dan akuntansi pusat.</p>
+          <div class="product-meta">
+            <span>Web • Desktop • Backend</span>
+            <span>React • Node.js</span>
+          </div>
+          <a href="products/venture-finance.html" class="product-btn">Lihat Detail →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Produk Aplikasi</h4>
+        <ul>
+          <li><a href="../products/vortex-field.html">Vortex Field</a></li>
+          <li><a href="../products/sincroniq.html">SincronIQ</a></li>
+          <li><a href="../pages/sincroniq-pos.html">SincronIQ POS</a></li>
+          <li><a href="../products/venture-attendance.html">Venture Attendance</a></li>
+          <li><a href="../products/venture-finance.html">Venture Finance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Solusi Industri</h4>
+        <ul>
+          <li><a href="../pages/industri.html">Sektor Manufaktur</a></li>
+          <li><a href="../pages/industri.html">Sektor Konstruksi</a></li>
+          <li><a href="../pages/industri.html">Sektor Retail &amp; F&amp;B</a></li>
+          <li><a href="../pages/industri.html">Sektor Healthcare</a></li>
+          <li><a href="../pages/industri.html">Sektor Logistik</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="../pages/about.html">Tentang Venture Coast</a></li>
+          <li><a href="../pages/enterprise.html">Solusi Enterprise</a></li>
+          <li><a href="../pages/studi-kasus.html">Studi Kasus Klien</a></li>
+          <li><a href="../pages/ekosistem.html">Partner &amp; Integrasi API</a></li>
+          <li><a href="../pages/faq.html">Pusat Bantuan &amp; FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hubungi Kami</h4>
+        <ul>
+          <li><a href="../pages/contact.html">Jadwalkan Demo Produk</a></li>
+          <li><a href="../pages/contact.html">Konsultasi Solution Architect</a></li>
+          <li><a href="mailto:info@venturecoast.co.id">info@venturecoast.co.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;align-items:center;gap:12px;font-weight:800;color:#ffffff;">
+        <span class="brand-badge" style="width:30px;height:30px;font-size:12px;">VC</span>
+        <span>VENTURE COAST</span>
+      </div>
+      <span class="footer-copyright"></span>
+    </div>
+  </footer>
+
+  <script src="../js/navigation.js"></script>
+  <script src="../js/anti-copy.js"></script>
+
+</body>
+</html>

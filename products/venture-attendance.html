@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venture Attendance | Absensi Karyawan Kantor | Venture Coast</title>
+  <meta name="description" content="Venture Attendance — Sistem absensi karyawan kantor terpusat dengan biometrik dan GPS. Check-in/out, izin, cuti, lembur, dan rekapitulasi. Terintegrasi dengan ekosistem Venture Coast OPEX-CAPEX.">
+  <link rel="stylesheet" href="../css/theme-system.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --text-dark: #111827;
+      --text-muted: #4b5563;
+      --border-color: #e5e7eb;
+      --bg-hover: #f9fafb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-dark); background-color: #ffffff; overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .navbar-container {
+      width: 100%; max-width: 100%; padding: 0 48px;
+      height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+
+    .navbar-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 800; font-size: 17px;
+      letter-spacing: -0.02em; color: var(--text-dark); flex-shrink: 0;
+    }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      color: #ffffff; display: grid; place-items: center;
+      font-size: 16px; font-weight: 900;
+    }
+    .brand-text-stack { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-text-stack small {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--primary);
+    }
+    .navbar-menu {
+      display: flex; align-items: center; gap: 4px;
+      list-style: none; height: 100%;
+    }
+    .nav-item { height: 100%; display: flex; align-items: center; }
+    .nav-trigger {
+      background: transparent; border: none; font-family: inherit;
+      font-size: 14px; font-weight: 500; color: var(--text-dark);
+      padding: 10px 14px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; transition: background-color 0.2s, color 0.2s;
+    }
+    @media (min-width: 1025px) {
+      .nav-item:hover .nav-trigger {
+        color: var(--primary); background-color: #ccfbf1;
+      }
+      .nav-item:hover .chevron { transform: rotate(180deg); }
+      .nav-item:hover .mega-menu {
+        opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+      }
+    }
+    .chevron { font-size: 12px; transition: transform 0.2s ease; }
+    .mega-menu {
+      position: absolute; top: 100%; left: 0; right: 0; width: 100vw;
+      background: #ffffff; border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 24px 48px rgba(17, 24, 39, 0.12);
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+      overflow: hidden;
+    }
+    .mega-menu::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 14px;
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 55%, #2dd4bf 100%);
+    }
+    .mega-inner {
+      max-width: 1560px; margin: 0 auto; display: grid;
+      grid-template-columns: 1fr 380px; width: 100%; padding: 0 48px;
+    }
+    .mega-main {
+      padding: 32px 36px 24px 44px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mega-columns {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 28px; margin-bottom: 28px;
+    }
+    .mega-group-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #6b7280; margin-bottom: 16px;
+    }
+    .mega-list { display: flex; flex-direction: column; gap: 14px; }
+    .mega-link {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 8px; margin: -8px; border-radius: 10px;
+      text-decoration: none; transition: background-color 0.15s;
+    }
+    .mega-link:hover { background-color: var(--bg-hover); }
+    .mega-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      display: grid; place-items: center; font-size: 14px;
+      font-weight: 700; flex-shrink: 0; margin-top: 2px;
+    }
+    .icon-blue { background: #dbeafe; color: #1d4ed8; }
+    .icon-green { background: #dcfce7; color: #16a34a; }
+    .icon-red { background: #ffe4e6; color: #e11d48; }
+    .icon-teal { background: #ccfbf1; color: #0f766e; }
+    .mega-link strong {
+      display: block; font-size: 14px; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 3px;
+    }
+    .mega-link:hover strong { color: var(--primary); }
+    .mega-link span {
+      display: block; font-size: 12.5px; color: var(--text-muted); line-height: 1.45;
+    }
+    .mega-footer {
+      border-top: 1px solid var(--border-color); padding-top: 16px;
+      font-size: 12.5px; color: var(--text-muted);
+    }
+    .mega-footer p { margin-bottom: 4px; }
+    .mega-footer a {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--text-dark); font-weight: 700; font-size: 13.5px;
+      text-decoration: none;
+    }
+    .mega-footer a span { color: var(--primary); }
+    .mega-featured {
+      background-color: #f9fafb; border-left: 1px solid var(--border-color);
+      padding: 32px 28px; display: flex; flex-direction: column;
+    }
+    .featured-card {
+      border-radius: 14px; overflow: hidden;
+      background: radial-gradient(circle at top right, #134e4a, #0f766e 55%, #115e59 100%);
+      color: #ffffff; padding: 20px; display: flex;
+      flex-direction: column; justify-content: space-between; min-height: 310px;
+      box-shadow: 0 12px 24px rgba(17, 24, 39, 0.16);
+    }
+    .featured-badge {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #99f6e4; margin-bottom: 8px;
+    }
+    .featured-card h4 {
+      font-size: 15px; font-weight: 600; line-height: 1.45;
+      margin-bottom: 12px; color: #f8fafc;
+    }
+    .featured-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #ffffff; font-size: 13px; font-weight: 600;
+      text-decoration: underline; text-underline-offset: 4px; margin-bottom: 18px;
+    }
+    .featured-preview {
+      width: 100%; height: 135px; object-fit: cover; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .navbar-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .lang-picker {
+      border: none; background: transparent; padding: 7px 6px;
+      font-size: 13px; font-weight: 600; color: var(--text-dark); cursor: pointer;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-size: 14px;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: all 0.2s; border: none;
+    }
+    .btn-text { color: var(--text-dark); padding: 10px 12px; }
+    .btn-text:hover { color: var(--primary); }
+    .btn-dark { background: #231f20; color: #ffffff; }
+    .btn-dark:hover { background: #374151; }
+    .btn-primary-teal { background: var(--primary); color: #ffffff; }
+    .btn-primary-teal:hover { background: var(--primary-hover); }
+    .btn-outline { background: #ffffff; color: var(--text-dark); border: 1px solid var(--border-color); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .mobile-toggle {
+      display: none; background: none; border: 1px solid var(--border-color);
+      border-radius: 8px; padding: 8px 12px; font-size: 18px; cursor: pointer;
+    }
+    @media (min-width: 1025px) {
+      .navbar-collapse {
+        display: flex; align-items: center; justify-content: space-between;
+        flex: 1; height: 100%;
+      }
+    }
+    @media (max-width: 1024px) {
+      .mobile-toggle { display: inline-flex; }
+      .navbar-collapse {
+        display: none; position: absolute; top: 76px; left: 0; right: 0;
+        background: #ffffff; border-bottom: 1px solid var(--border-color);
+        padding: 16px 24px 24px; flex-direction: column; gap: 16px;
+        max-height: calc(100vh - 76px); overflow-y: auto;
+      }
+      .navbar-collapse.open { display: flex; }
+      .navbar-menu { flex-direction: column; align-items: stretch; width: 100%; height: auto; }
+      .nav-item { flex-direction: column; align-items: stretch; height: auto; }
+      .nav-trigger { width: 100%; justify-content: space-between; }
+      .mega-menu {
+        position: static; opacity: 1; visibility: visible; transform: none;
+        pointer-events: auto; display: none; box-shadow: none; border: none;
+        background: var(--bg-hover); border-radius: 10px; margin-top: 6px;
+      }
+      .mega-menu::before { display: none; }
+      .nav-item.active .mega-menu { display: block; }
+      .mega-inner, .mega-columns { grid-template-columns: 1fr; }
+      .mega-main, .mega-featured { padding: 16px; }
+      .mega-featured { border-left: none; border-top: 1px solid var(--border-color); }
+      .navbar-actions { flex-direction: column; align-items: stretch; border-top: 1px solid var(--border-color); padding-top: 16px; }
+      .navbar-container { padding: 0 24px; }
+    }
+
+    /* PRODUCT HERO */
+    .product-hero {
+      background: linear-gradient(135deg, #ecfeff 0%, #ffffff 55%, #ccfbf1 100%);
+      padding: 80px 48px 72px; border-bottom: 1px solid #f3f4f6;
+    }
+    .product-hero-grid {
+      max-width: 100%; margin: 0 auto; padding: 0 48px; width: 100%;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 64px;
+    }
+    .product-badge {
+      display: inline-block; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary);
+      background: #ccfbf1; padding: 7px 14px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .product-hero h1 {
+      font-size: clamp(34px, 4vw, 52px); font-weight: 800; line-height: 1.15;
+      color: #111827; margin-bottom: 22px;
+    }
+    .product-tagline {
+      font-size: 16px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5;
+    }
+    .product-desc {
+      font-size: 15.5px; color: #374151; line-height: 1.65; margin-bottom: 30px;
+    }
+    .product-meta {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px;
+    }
+    .product-meta span {
+      background: #ffffff; border: 1px solid var(--border-color);
+      padding: 7px 14px; border-radius: 8px; font-size: 13px;
+      font-weight: 600; color: var(--text-dark);
+    }
+    .product-visual { position: relative; }
+    .product-image {
+      width: 100%; height: 480px; object-fit: cover; border-radius: 24px;
+      box-shadow: 0 24px 48px rgba(17, 24, 39, 0.12);
+    }
+    .floating-card {
+      position: absolute; bottom: -22px; left: -22px;
+      background: #ffffff; padding: 18px 22px; border-radius: 16px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1); border: 1px solid #f3f4f6;
+      display: flex; align-items: center; gap: 14px;
+    }
+
+    /* SECTION LAYOUT */
+    .section { padding: 64px 48px; background: #ffffff; }
+    .container {
+      max-width: 100%; margin: 0 auto; padding: 0 48px; width: 100%;
+    }
+    .section-head {
+      max-width: 900px; margin: 0 auto 56px; text-align: center;
+    }
+    .section-head h2 {
+      font-size: clamp(30px, 3.8vw, 44px); font-weight: 800;
+      margin-bottom: 16px; line-height: 1.25;
+    }
+    .section-head p {
+      color: var(--text-muted); font-size: 17px; line-height: 1.7;
+    }
+
+    /* WHAT IS */
+    .what-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .what-content h3 {
+      font-size: 22px; font-weight: 800; margin-bottom: 16px; color: var(--text-dark);
+    }
+    .what-content p {
+      font-size: 16px; color: #374151; line-height: 1.75; margin-bottom: 16px;
+    }
+    .what-content ul {
+      list-style: none; margin-bottom: 24px;
+    }
+    .what-content ul li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px; color: #374151; line-height: 1.6; margin-bottom: 12px;
+    }
+    .what-content ul li span {
+      color: var(--primary); font-weight: 700; flex-shrink: 0;
+    }
+    .what-visual {
+      background: #f0fdfa; border: 1px solid var(--border-color);
+      border-radius: 24px; padding: 40px; display: flex;
+      align-items: center; justify-content: center; min-height: 420px;
+    }
+
+    /* PROBLEMS */
+    .problem-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .problem-card {
+      background: #ffffff; border: 1px solid #fde6e7;
+      border-radius: 20px; padding: 30px; display: flex;
+      flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .problem-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(225, 29, 72, 0.08);
+    }
+    .problem-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: #fff1f2; color: #e11d48; font-size: 24px;
+      display: grid; place-items: center; margin-bottom: 18px;
+    }
+    .problem-card h4 {
+      font-size: 19px; font-weight: 700; margin-bottom: 12px;
+    }
+    .problem-card p {
+      font-size: 14.5px; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* FEATURES */
+    .features-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .feature-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 30px; display: flex;
+      flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(15, 118, 110, 0.08);
+    }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: #ecfeff; color: var(--primary); font-size: 24px;
+      display: grid; place-items: center; margin-bottom: 18px;
+    }
+    .feature-card h4 {
+      font-size: 19px; font-weight: 700; margin-bottom: 12px;
+    }
+    .feature-card p {
+      font-size: 14.5px; color: var(--text-muted); line-height: 1.6;
+    }
+    .feature-card ul {
+      margin-top: 16px; list-style: none;
+    }
+    .feature-card ul li {
+      font-size: 13.5px; color: #374151; line-height: 1.5;
+      margin-bottom: 6px; padding-left: 20px; position: relative;
+    }
+    .feature-card ul li::before {
+      content: "▹"; position: absolute; left: 0; color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* BENEFITS */
+    .benefits-section { background: #f0fdfa; }
+    .benefit-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .benefit-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 30px; text-align: center;
+    }
+    .benefit-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: #ccfbf1; color: var(--primary); font-size: 26px;
+      display: grid; place-items: center; margin: 0 auto 20px;
+    }
+    .benefit-card h4 {
+      font-size: 19px; font-weight: 700; margin-bottom: 12px;
+    }
+    .benefit-card p {
+      font-size: 14.5px; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* HOW IT WORKS */
+    .flow-section { background: #ffffff; }
+    .flow-steps {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .flow-step {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 30px; display: flex; gap: 18px; align-items: flex-start;
+    }
+    .flow-step-number {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--primary); color: #ffffff;
+      font-size: 20px; font-weight: 800; display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .flow-step-content h4 {
+      font-size: 18px; font-weight: 700; margin-bottom: 8px;
+    }
+    .flow-step-content p {
+      font-size: 14.5px; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* USERS */
+    .users-section {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+    }
+    .users-section h3 {
+      font-size: 22px; font-weight: 800; margin-bottom: 16px;
+    }
+    .users-grid {
+      display: flex; flex-wrap: wrap; gap: 12px;
+    }
+    .user-chip {
+      background: #ecfeff; color: var(--primary);
+      padding: 12px 20px; border-radius: 12px; font-size: 15px;
+      font-weight: 600; border: 1px solid #ccfbf1;
+    }
+
+    /* INTEGRATION */
+    .integration-section { background: #f0fdfa; }
+    .integration-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .integration-content h3 {
+      font-size: 22px; font-weight: 800; margin-bottom: 16px;
+    }
+    .integration-content p {
+      font-size: 16px; color: #374151; line-height: 1.75; margin-bottom: 20px;
+    }
+    .integration-content ul {
+      list-style: none; margin-bottom: 24px;
+    }
+    .integration-content ul li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px; color: #374151; line-height: 1.6; margin-bottom: 12px;
+    }
+    .integration-content ul li span {
+      color: var(--primary); font-weight: 700; flex-shrink: 0;
+    }
+    .integration-visual {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 24px; padding: 40px; min-height: 420px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* STATUS */
+    .status-note {
+      max-width: 1560px; margin: 0 auto 32px; padding: 0 48px;
+      background: #fef3c7; border: 1px solid #fcd34d;
+      border-radius: 12px; padding: 20px 26px; font-size: 14px;
+      color: #92400e;
+    }
+    .status-note strong { color: #b45309; }
+    .status-note code { background: #fbbf24; color: #78350f; padding: 2px 6px; border-radius: 4px; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(120deg, #115e59, #0f766e);
+      color: #ffffff; padding: 72px 48px;
+    }
+    .cta-container {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      background: rgba(255,255,255,0.05); border-radius: 24px;
+      padding: 48px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 32px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .cta-content h2 {
+      font-size: clamp(26px, 3vw, 34px); font-weight: 800;
+      margin-bottom: 10px; line-height: 1.25;
+    }
+    .cta-content p {
+      color: #a7f3d0; font-size: 15px; margin-bottom: 24px; line-height: 1.6;
+    }
+    .cta-actions { display: flex; gap: 14px; }
+
+    /* FOOTER */
+    .footer {
+      background: #111827; border-top: 1px solid #1f2937;
+      color: #9ca3af; padding: 64px 48px 36px; font-size: 13px;
+    }
+    .footer-grid {
+      max-width: 1560px; margin: 0 auto 36px; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+    }
+    .footer-grid h4 {
+      color: #ffffff; font-size: 13px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px;
+    }
+    .footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-grid a { color: #9ca3af; text-decoration: none; }
+    .footer-grid a:hover { color: #ffffff; }
+    .footer-bottom {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      border-top: 1px solid #1f2937; padding-top: 20px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* FLOATING WIDGETS */
+    .floating-widgets {
+      position: fixed; right: 24px; bottom: 24px;
+      display: flex; flex-direction: column; gap: 12px; z-index: 900;
+    }
+    .float-btn {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: grid; place-items: center; color: #ffffff;
+      text-decoration: none; font-size: 22px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 960px) {
+      .product-hero-grid, .what-grid, .integration-grid,
+      .problem-grid, .features-grid, .benefit-grid,
+      .flow-steps, .footer-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 24px; }
+      .product-hero { padding: 52px 24px 44px; }
+      .section { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <span class="brand-badge">VC</span>
+        <span class="brand-text-stack">
+          <span>Venture<span style="color:var(--primary);">Coast</span></span>
+          <small>APLIKASI DIGITAL BISNIS</small>
+        </span>
+      </a>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Buka navigasi">☰</button>
+      <div class="navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-menu">
+          <li class="nav-item" data-dropdown>
+            <a href="../pages/products.html" class="nav-trigger">
+              <span>Produk Aplikasi</span>
+              <span class="chevron">⌄</span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-inner">
+                <div class="mega-main">
+                  <div class="mega-columns">
+                    <div>
+                      <div class="mega-group-title">Aplikasi Unggulan</div>
+                      <div class="mega-list">
+                        <a href="../products/vortex-field.html" class="mega-link">
+                          <span class="mega-icon icon-blue">🏗</span>
+                          <div><strong>Vortex Field</strong><span>Pengelolaan proyek dan pekerjaan lapangan end-to-end.</span></div>
+                        </a>
+                        <a href="../products/sincroniq.html" class="mega-link">
+                          <span class="mega-icon icon-blue">🍽</span>
+                          <div><strong>SincronIQ</strong><span>Sistem operasional outlet F&B: POS, persediaan, penjualan.</span></div>
+                        </a>
+                        <a href="../products/venture-attendance.html" class="mega-link">
+                          <span class="mega-icon icon-teal">🏢</span>
+                          <div><strong>Venture Attendance</strong><span>Absensi karyawan kantor terpusat dengan biometrik dan GPS.</span></div>
+                        </a>
+                        <a href="../products/venture-finance.html" class="mega-link">
+                          <span class="mega-icon icon-blue">💰</span>
+                          <div><strong>Venture Finance</strong><span>Manajemen OPEX dan CAPEX terpadu untuk konsolidasi keuangan.</span></div>
+                        </a>
+                        <a href="../pages/sincroniq-pos.html" class="mega-link">
+                          <span class="mega-icon icon-blue">💳</span>
+                          <div><strong>SincronIQ POS</strong><span>Sistem kasir offline-first untuk outlet F&B.</span></div>
+                        </a>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="mega-group-title">Solusi Bisnis</div>
+                      <div class="mega-list">
+                        <a href="../pages/solutions.html#konstruksi" class="mega-link">
+                          <span class="mega-icon icon-red">🏗</span>
+                          <div><strong>Konstruksi &amp; Pekerjaan Lapangan</strong><span>Manajemen proyek, QC/HSE, material, tenaga kerja, progres.</span></div>
+                        </a>
+                        <a href="../pages/solutions.html#fnb" class="mega-link">
+                          <span class="mega-icon icon-red">🍽</span>
+                          <div><strong>Operasional Food &amp; Beverage</strong><span>POS offline-first, persediaan, penjualan, pembelian.</span></div>
+                        </a>
+                        <a href="../pages/solutions.html#absensi" class="mega-link">
+                          <span class="mega-icon icon-red">🏢</span>
+                          <div><strong>Absensi Karyawan Kantor</strong><span>Check-in/out, izin, cuti, lembur, rekapitulasi.</span></div>
+                        </a>
+                        <a href="../pages/solutions.html#finance" class="mega-link">
+                          <span class="mega-icon icon-green">💰</span>
+                          <div><strong>Manajemen Keuangan OPEX-CAPEX</strong><span>Pencatatan biaya operasional dan modal, konsolidasi keuangan.</span></div>
+                        </a>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="mega-group-title">Integrasi</div>
+                      <div class="mega-list">
+                        <a href="../pages/solutions.html" class="mega-link">
+                          <span class="mega-icon icon-green">⚙</span>
+                          <div><strong>Ekosistem Terpadu</strong><span>Venture Coast sebagai pusat integrasi data dan keuangan.</span></div>
+                        </a>
+                        <a href="../pages/about.html" class="mega-link">
+                          <span class="mega-icon icon-green">🏢</span>
+                          <div><strong>Perusahaan</strong><span>Pengenalan pemilik produk, visi, dan misi Venture Coast.</span></div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mega-footer">
+                    <p>Butuh solusi lengkap untuk bisnis Anda?</p>
+                    <a href="../pages/contact.html">Kontak Kami <span>→</span></a>
+                  </div>
+                </div>
+                <div class="mega-featured">
+                  <div class="mega-group-title">AI Assistant</div>
+                  <div class="featured-card">
+                    <div>
+                      <div class="featured-badge">✦ AI Assistant</div>
+                      <h4>Dapatkan insight, jawaban, dan bantuan cerdas untuk mengelola bisnis lebih cepat dan efektif.</h4>
+                      <a href="../pages/contact.html" class="featured-cta">Pelajari lebih lanjut →</a>
+                    </div>
+                    <img class="featured-preview" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" alt="Pratinjau Dashboard AI Assistant" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a href="../pages/solutions.html" class="nav-trigger">Solusi</a></li>
+          <li class="nav-item"><a href="../pages/about.html" class="nav-trigger">Perusahaan</a></li>
+          <li class="nav-item"><a href="../pages/insights.html" class="nav-trigger">Sumber Informasi</a></li>
+          <li class="nav-item"><a href="../pages/download.html" class="nav-trigger">Download</a></li>
+          <li class="nav-item"><a href="../pages/demo.html" class="nav-trigger btn btn-primary-teal" style="padding:8px 16px;">Janji Demo</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <select class="lang-picker" aria-label="Pilih bahasa">
+            <option value="id">🇮🇩 ID (ID)</option>
+            <option value="en">🌐 EN (INT)</option>
+          </select>
+          <a href="../../dev_console/api_playgrund.html" class="btn btn-text">Dev Console</a>
+          <div id="navAuthSlot"><a href="../../pages/login.html" class="btn btn-text">Client Portal</a></div>
+          <a href="../../pages/contact.html" class="btn btn-dark">Hubungi Sales</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCT HERO -->
+  <section class="product-hero">
+    <div class="product-hero-grid">
+      <div>
+        <span class="product-badge">Human Resources &amp; Attendance</span>
+        <h1>Venture Attendance</h1>
+        <div class="product-tagline">Sistem absensi karyawan kantor terpusat dengan biometrik dan validasi lokasi GPS.</div>
+        <p class="product_desc">
+          Venture Attendance adalah aplikasi sistem absensi karyawan kantor yang dirancang untuk perusahaan yang membutuhkan
+          pengelolaan kehadiran karyawan terpusat. Dengan fitur check-in dan check-out melalui PIN, QR Code, atau biometrik,
+          serta validasi geo-fencing (GPS) untuk memastikan karyawan absensi dari lokasi kantor yang benar, aplikasi ini
+          menyediakan rekapitulasi kehadiran, izin, cuti, dan lembur yang akurat. Cocok untuk perusahaan dengan satu atau
+          banyak kantor cabang.
+        </p>
+        <div class="product-meta">
+          <span>Biometrik &amp; PIN</span>
+          <span>Validasi GPS</span>
+          <span>Multi-Cabang</span>
+        </div>
+      </div>
+      <div class="product-visual">
+        <img class="product-image" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" alt="Venture Attendance Dashboard" />
+        <div class="floating-card">
+          <span class="mega-icon icon-teal">✓</span>
+          <div>
+            <strong style="display:block;font-size:14px;">Absensi Kantor Terpusat &amp; Akurat</strong>
+            <span style="font-size:13px;color:#6b7280;">Check-in/out dengan validasi GPS dan biometrik untuk rekapitulasi akurat.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO DEMO -->
+  <section class="section" style="background:#f8fafc;">
+    <div class="container">
+      <div class="section-head">
+        <h2>Video Demo Venture Attendance</h2>
+        <p>Lihat demonstrasi langsung aplikasi absensi karyawan kantor Venture Attendance dalam aksi.</p>
+      </div>
+      <div class="video-wrapper" style="max-width:900px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.12);border:1px solid var(--border-color);">
+        <div style="aspect-ratio:16/9;background:#111827;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:16px;">
+          🎬 Video demo akan tersedia segera — unggulan fitur Venture Attendance
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:16px;color:var(--text-muted);font-size:14px;">
+        Video demonstrasi akan ditambahkan untuk memberikan gambaran nyata tentang penggunaan aplikasi.
+      </p>
+    </div>
+  </section>
+
+  <!-- APA ITU VENTURE ATTENDANCE -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Apa Itu Venture Attendance?</h2>
+      <p>Pengertian lengkap mengenai aplikasi sistem absensi karyawan kantor milik Venture Coast.</p>
+    </div>
+    <div class="what-grid">
+      <div class="what-content">
+        <h3>Sistem Absensi Karyawan Kantor Terpadu</h3>
+        <p>
+          Venture Attendance hadir untuk mengatasi tantangan pengelolaan kehadiran karyawan yang masih dilakukan secara
+          manual melalui buku absensi atau spreadsheet. Sistem absensi manual rentan terhadap manipulasi data, kesalahan
+          pencatatan, dan sulit untuk diverifikasi apakah karyawan benar-benar hadir di lokasi kantor.
+        </p>
+        <p>
+          Dengan Venture Attendance, setiap karyawan melakukan check-in dan check-out melalui aplikasi dengan validasi
+          lokasi GPS (geo-fencing) dan opsi verifikasi biometrik atau PIN. Data kehadiran secara otomatis tercatat,
+          diverifikasi, dan tersimpan terpusat untuk rekapitulasi harian, bulanan, dan laporan kehadiran karyawan.
+        </p>
+        <ul>
+          <li><span>✓</span> Check-in/out via PIN, QR Code, atau biometrik</li>
+          <li><span>✓</span> Validasi lokasi absensi dengan geo-fencing GPS</li>
+          <li><span>✓</span> Pengajuan dan persetujuan izin serta cuti digital</li>
+          <li><span>✓</span> Pelacakan lembur dan rekapitulasi jam kerja</li>
+          <li><span>✓</span> Integrasi data kehadiran ke sistem payroll dan Venture Finance</li>
+        </ul>
+      </div>
+      <div class="what-visual">
+        <span style="font-size:96px;">🏢</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASALAH -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Masalah yang Diselesaikan Venture Attendance</h2>
+      <p>Tantangan umum dalam pengelolaan kehadiran karyawan yang diatasi oleh Venture Attendance.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">⚠️</div>
+        <div>
+          <h4>Absensi Manual Rentan Manipulasi</h4>
+          <p>Absensi melalui buku atau spreadsheet rentan terhadap penyalahgunaan, absen bolong, dan data kehadiran
+          yang tidak akurat.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📍</div>
+        <div>
+          <h4>Tidak Ada Validasi Lokasi</h4>
+          <p>Karyawan dapat melakukan absensi dari mana saja tanpa bukti lokasi, sehingga sulit memastikan kehadiran
+          karyawan benar-benar berada di lokasi kantor.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📋</div>
+        <div>
+          <h4>Proses Izin &amp; Cuti Rumit</h4>
+          <p>Pengajuan izin dan cuti secara manual melalui kertas atau email memakan waktu dan sulit untuk diverifikasi
+          serta ditracking.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">⏱</div>
+        <div>
+          <h4>Lembur &amp; Jam Kerja Tidak Terpantau</h4>
+          <p>Tanpa sistem tracking, perusahaan kesulitan mencatat jam lembur dan menghitung total jam kerja karyawan
+          untuk perhitungan upah.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🏢</div>
+        <div>
+          <h4>Kesulitan Kelola Multi-Cabang</h4>
+          <p>Perusahaan dengan banyak kantor cabang kesulitan untuk mengkonsolidasikan data kehadiran karyawan dari
+          semua lokasi ke satu pusat.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">💰</div>
+        <div>
+          <h4>Data Kehadiran Tidak Terintegrasi Payroll</h4>
+          <p>Data kehadiran karyawan tidak terhubung dengan sistem payroll, sehingga perhitungan upah dan tunjangan
+          dilakukan secara manual dan rentan kesalahan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNGSI UTAMA -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Fungsi Utama Venture Attendance</h2>
+      <p>Fitur-fitur inti yang tersedia untuk mengelola kehadiran karyawan kantor dari check-in hingga laporan.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <div>
+          <h4>Check-in &amp; Check-out</h4>
+          <p>Karyawan melakukan absensi masuk dan pulang melalui PIN 6-digit, QR Code, atau biometrik (sidik jari/wajah)
+          dengan validasi lokasi GPS.</p>
+          <ul>
+            <li>Absensi via PIN, QR Code, atau biometrik</li>
+            <li>Validasi lokasi dengan geo-fencing GPS</li>
+            <li>Catatan waktu masuk dan pulang akurat</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <div>
+          <h4>Pengajuan Izin &amp; Cuti</h4>
+          <p>Karyawan dapat mengajukan izin, cuti, atau sakit secara digital dengan lampiran dokumen, dan atasan dapat
+          menyetujui atau menolak secara online.</p>
+          <ul>
+            <li>Pengajuan izin dan cuti digital</li>
+            <li>Lampiran dokumen pendukung</li>
+            <li>Persetujuan atasan secara online</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <div>
+          <h4>Pelacakan Lembur</h4>
+          <p>Pencatatan jam lembur karyawan dengan persetujuan atasan, serta perhitungan total jam kerja dan lembur
+          untuk keperluan payroll.</p>
+          <ul>
+            <li>Catatan jam lembur karyawan</li>
+            <li>Persetujuan lembur atasan</li>
+            <li>Perhitungan total jam kerja</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏢</div>
+        <div>
+          <h4>Manajemen Multi-Cabang</h4>
+          <p>Kelola banyak kantor cabang dari satu dashboard pusat, bandingkan kehadiran antar cabang, dan konfigurasikan
+          aturan absensi berbeda per lokasi.</p>
+          <ul>
+            <li>Kelola banyak cabang dari satu pusat</li>
+            <li>Bandingkan kehadiran antar cabang</li>
+            <li>Aturan absensi dapat dikonfigurasi per lokasi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div>
+          <h4>Rekapitulasi Kehadiran</h4>
+          <p>Laporan kehadiran harian, mingguan, dan bulanan per karyawan, departemen, atau cabang dengan export ke
+          format Excel/PDF untuk keperluan payroll dan audit.</p>
+          <ul>
+            <li>Laporan kehadiran harian/bulanan</li>
+            <li>Export ke Excel dan PDF</li>
+            <li>Filter per karyawan, departemen, cabang</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <div>
+          <h4>Geo-fencing &amp; Lokasi Kantor</h4>
+          <p>Tetapkan lokasi kantor dengan radius geo-fencing untuk memastikan karyawan hanya dapat absensi saat berada
+          dalam area kantor yang ditentukan.</p>
+          <ul>
+            <li>Tetapkan lokasi kantor dan radius</li>
+            <li>Validasi geo-fencing GPS otomatis</li>
+            <li>Peringatan absensi di luar area kantor</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <div>
+          <h4>Manajemen Karyawan</h4>
+          <p>Database karyawan lengkap dengan data profil, departemen, jabatan, shift kerja, dan kontak darurat yang
+          terintegrasi dengan sistem absensi.</p>
+          <ul>
+            <li>Database karyawan lengkap</li>
+            <li>Data departemen dan jabatan</li>
+            <li>Pengaturan shift kerja karyawan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <div>
+          <h4>Keamanan &amp; Audit Trail</h4>
+          <p>Semua aktivitas absensi, izin, dan cuti tercatat dengan lengkap termasuk waktu, lokasi, dan pengguna yang
+          melakukan perubahan untuk keperluan audit dan compliance.</p>
+          <ul>
+            <li>Audit trail lengkap aktivitas</li>
+            <li>Catatan waktu, lokasi, dan pengguna</li>
+            <li>Data terenkripsi dan aman</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANFAAT -->
+  <section class="benefits-section">
+    <div class="section-head" style="margin-bottom:40px;">
+      <h2>Manfaat Menggunakan Venture Attendance</h2>
+      <p>Mengapa perusahaan memilih Venture Attendance untuk pengelolaan kehadiran karyawan.</p>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h4>Absensi 10x Lebih Cepat</h4>
+        <p>Check-in dan check-out digital melalui aplikasi mengurangi waktu antrian dan pencatatan manual di pintu masuk.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🛡</div>
+        <h4>Eliminasi Absen Bolong</h4>
+        <p>Validasi geo-fencing GPS dan biometrik memastikan karyawan benar-benar hadir di lokasi kantor saat absensi.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📊</div>
+        <h4>Laporan Kehadiran Real-Time</h4>
+        <p>HR dan manajer dapat memantau kehadiran karyawan secara real-time dari dashboard terpusat.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📝</div>
+        <h4>Proses Izin &amp; Cuti Efisien</h4>
+        <p>Pengajuan dan persetujuan izin serta cuti secara digital mengurangi kertas dan mempercepat proses administrasi.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <h4>Integrasi Payroll &amp; OPEX-CAPEX</h4>
+        <p>Data kehadiran karyawan otomatis terintegrasi ke sistem payroll dan Venture Finance untuk perhitungan upah.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏢</div>
+        <h4>Skala Multi-Cabang Mudah</h4>
+        <p>Sistem dirancang untuk mendukung perusahaan dengan banyak kantor cabang dengan manajemen terpusat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALUR PENGGUNAAN -->
+  <section class="flow-section">
+    <div class="section-head">
+      <h2>Alur Penggunaan Venture Attendance</h2>
+      <p>Langkah-langkah dalam menggunakan Venture Attendance dari setup kantor hingga rekapitulasi dan integrasi payroll.</p>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-step-number">1</div>
+        <div class="flow-step-content">
+          <h4>Setup Kantor</h4>
+          <p>Admin menambahkan kantor dan cabang, menentukan lokasi GPS serta radius geo-fencing, dan menambahkan data
+          karyawan beserta departemen dan jabatan.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">2</div>
+        <div class="flow-step-content">
+          <h4>Check-in Harian</h4>
+          <p>Karyawan melakukan absensi masuk melalui PIN, QR Code, atau biometrik dengan validasi lokasi GPS saat
+          berada di area kantor.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">3</div>
+        <div class="flow-step-content">
+          <h4>Pengajuan Izin &amp; Cuti</h4>
+          <p>Karyawan mengajukan izin, cuti, atau sakit secara digital dengan lampiran dokumen, yang kemudian disetujui
+          atau ditolak oleh atasan.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">4</div>
+        <div class="flow-step-content">
+          <h4>Check-out &amp; Lembur</h4>
+          <p>Karyawan melakukan absensi pulang dan mencatat jam lembur jika berlaku, dengan persetujuan atasan untuk
+          jam lembur.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">5</div>
+        <div class="flow-step-content">
+          <h4>Rekapitulasi &amp; Integrasi</h4>
+          <p>Data kehadiran karyawan dirangkum dalam laporan harian dan bulanan, kemudian disinkronkan ke sistem payroll
+          dan Venture Finance untuk perhitungan upah dan konsolidasi biaya OPEX-CAPEX.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JENIS PENGGUNA -->
+  <section class="section">
+    <div class="users-section">
+      <h3>Jenis Pengguna yang Didukung</h3>
+      <div class="users-grid">
+        <div class="user-chip">Karyawan</div>
+        <div class="user-chip">Atasan Langsung</div>
+        <div class="user-chip">HR Admin</div>
+        <div class="user-chip">Manajer Cabang</div>
+        <div class="user-chip">Admin Sistem</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRASI ECOSYSTEM -->
+  <section class="integration-section">
+    <div class="section-head" style="text-align:left; max-width:none; margin-left:0;">
+      <h2>Integrasi dengan Ekosistem Venture Coast</h2>
+      <p>Bagaimana Venture Attendance terintegrasi dengan aplikasi lain dalam ekosistem Venture Coast untuk konsolidasi data dan keuangan.</p>
+    </div>
+    <div class="integration-grid">
+      <div class="integration-content">
+        <h3>Terhubung dengan Venture Finance &amp; Payroll</h3>
+        <p>
+          Venture Attendance mengirim data kehadiran karyawan, jam kerja, lembur, dan cuti ke Venture Finance serta
+          sistem payroll melalui kontrak API resmi. Data ini digunakan untuk perhitungan upah, tunjangan, dan konsolidasi
+          biaya karyawan dalam OPEX-CAPEX.
+        </p>
+        <ul>
+          <li><span>✓</span> Data kehadiran karyawan untuk perhitungan upah</li>
+          <li><span>✓</span> Konsolidasi biaya karyawan dalam OPEX-CAPEX</li>
+          <li><span>✓</span> Data cuti dan izin untuk administrasi HR</li>
+        </ul>
+        <p><strong>Fungsi yang dikirim ke Venture Finance:</strong> Employee Attendance, Work Hours, Overtime, Leave &amp;
+          Absence Records.</p>
+      </div>
+      <div class="integration-visual">
+        <span style="font-size:80px;">🔗</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <div class="status-note">
+    <strong>Status:</strong> Modul absensi karyawan tersedia, backend dalam pengembangan sebagai modul di folder <code>server</code>
+    proyek induk Venture Coast OPEX-CAPEX. Aplikasi siap untuk diuji dalam lingkungan development. Integrasi dengan sistem payroll
+    dan Venture Finance untuk konsolidasi biaya karyawan tersedia melalui kontrak API resmi.
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-container">
+      <div class="cta-content">
+        <h2>Ingin Mengenal Venture Attendance Lebih Dalam?</h2>
+        <p>Hubungi kami untuk informasi selengkapnya, minta demonstrasi aplikasi, atau diskusikan kebutuhan pengelolaan
+        kehadiran karyawan perusahaan Anda.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="../pages/demo.html" class="btn btn-dark">Janji Demo Gratis</a>
+        <a href="../pages/contact.html" class="btn btn-outline" style="border-color: rgba(255,255,255,0.5); color:#ffffff;">Kontak Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Produk Aplikasi</h4>
+        <ul>
+          <li><a href="../pages/products.html">Katalog Aplikasi</a></li>
+          <li><a href="../products/vortex-field.html">Vortex Field</a></li>
+          <li><a href="../products/sincroniq.html">SincronIQ</a></li>
+          <li><a href="../products/venture-finance.html">Venture Finance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="../pages/about.html">Tentang Kami</a></li>
+          <li><a href="../pages/solutions.html">Solusi</a></li>
+          <li><a href="../pages/contact.html">Kontak Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../pages/privacy.html">Kebijakan Privasi</a></li>
+          <li><a href="../pages/terms.html">Syarat Penggunaan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hubungi Kami</h4>
+        <ul>
+          <li><a href="../pages/demo.html">Janji Demo Produk</a></li>
+          <li><a href="../pages/contact.html">Konsultasi Solution Architect</a></li>
+          <li><a href="mailto:info@venturecoast.co.id">info@venturecoast.co.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;align-items:center;gap:12px;font-weight:800;color:#ffffff;">
+        <span class="brand-badge" style="width:30px;height:30px;font-size:12px;">VC</span>
+        <span>VENTURE COAST</span>
+      </div>
+      <span>© 2026 Venture Coast. Hak cipta dilindungi undang-undang.</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING WIDGETS -->
+  <div class="floating-widgets">
+    <a href="../pages/demo.html" class="float-btn" style="background:#0f766e;" title="Live Chat">💬</a>
+    <a href="../pages/demo.html" class="float-btn" style="background:#22c55e;" title="WhatsApp Sales">✆</a>
+  </div>
+
+  <script src="../js/navigation.js"></script>
+  <script src="../js/anti-copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usage & Rate Limits — ANS Developer Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- ================= TOP HEADER BAR ================= -->
+  <header class="sticky top-0 z-40 h-14 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <button id="sidebarToggle" type="button" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer" aria-label="Buka menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <a href="api_playgrund.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-500 text-white font-bold text-xs grid place-items-center shadow-sm">
+          ANS
+        </span>
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-slate-900 text-base tracking-tight">ANS Developer Studio</span>
+          <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+            Usage & Quota
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button id="upgradeTierBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition cursor-pointer">
+        <span>⚡ Upgrade ke Pay-as-you-go</span>
+      </button>
+
+      <div class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold grid place-items-center" title="Developer Account">
+        DV
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= WORKSPACE (SIDEBAR + USAGE CONTENT) ================= -->
+  <div class="flex-1 flex relative">
+
+    <!-- LEFT SIDEBAR KONSISTEN -->
+    <aside id="leftSidebar" class="fixed lg:sticky inset-y-0 left-0 top-14 lg:h-[calc(100vh-3.5rem)] z-30 w-64 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between p-3 shrink-0 overflow-y-auto">
+      <div class="space-y-1">
+        <div class="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          ← Kembali ke Beranda
+        </div>
+        <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:bg-slate-100 transition border-l-4 border-blue-500">
+          <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15l4-4m0 0l-4-4m4 4H19" />
+          </svg>
+          <span>Beranda Utama</span>
+        </a>
+        <div class="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Workspace
+        </div>
+
+        <a href="api_playgrund.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>API Playground</span>
+        </a>
+
+        <a href="api-keys-portal.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+          <span>API Keys</span>
+        </a>
+
+        <a href="api-usage.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-semibold bg-blue-50 text-blue-700 transition">
+          <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Usage & Rate Limits</span>
+        </a>
+
+        <a href="api-docs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Dokumentasi REST API</span>
+        </a>
+      </div>
+
+      <!-- Bottom Quota Card -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-700">Kuota Harian</span>
+          <span class="font-mono-code text-slate-500">1.240 / 15.000</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+          <div class="h-full bg-blue-600 rounded-full" style="width: 14%"></div>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Reset otomatis setiap pukul 00:00 WIB.
+        </p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT: USAGE & RATE LIMITS CONSOLE -->
+    <main class="flex-1 p-4 sm:p-8 lg:p-10 max-w-6xl mx-auto w-full space-y-8">
+
+      <!-- Header & Filter Periode / Proyek -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Usage & Rate Limits</h1>
+          <p class="text-sm text-slate-600 mt-1">
+            Pantau telemetri permintaan API, latensi rata-rata, konsumsi token, dan batas kapasitas per model.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="projectFilterSelect" class="px-3.5 py-2 rounded-full border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:border-blue-600">
+            <option value="all">Semua API Key (3 Proyek)</option>
+            <option value="hris">ANS HRIS Production</option>
+            <option value="mobile">Mobile Android App v4.2</option>
+            <option value="sandbox">Staging Sandbox Testing</option>
+          </select>
+
+          <select id="timeframeSelect" class="px-3.5 py-2 rounded-full border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:border-blue-600">
+            <option value="7d">7 Hari Terakhir</option>
+            <option value="24h">24 Jam Terakhir</option>
+            <option value="30d">30 Hari Terakhir</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4 Kartu Metrik Real-Time -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <span class="text-xs font-medium text-slate-500">Total Requests</span>
+          <div class="mt-2 flex items-baseline justify-between">
+            <strong id="statRequests" class="text-2xl font-bold text-slate-900">18.420</strong>
+            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">+12,4%</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">99,94% status HTTP 200 OK</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <span class="text-xs font-medium text-slate-500">Total Tokens Diproses</span>
+          <div class="mt-2 flex items-baseline justify-between">
+            <strong id="statTokens" class="text-2xl font-bold text-slate-900">4,82 Juta</strong>
+            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Input + Output</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">Rata-rata 261 tokens / request</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <span class="text-xs font-medium text-slate-500">Rata-rata Latency (P50)</span>
+          <div class="mt-2 flex items-baseline justify-between">
+            <strong id="statLatency" class="text-2xl font-bold text-slate-900">214 ms</strong>
+            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Optimal</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">Region Gateway: Jakarta (ap-southeast-3)</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <span class="text-xs font-medium text-slate-500">Rate Limit Error (429)</span>
+          <div class="mt-2 flex items-baseline justify-between">
+            <strong id="statErrors" class="text-2xl font-bold text-slate-900">0,02%</strong>
+            <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">3 Blocked</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">Dalam batas aman RPM saat ini</p>
+        </div>
+      </div>
+
+      <!-- Grafik Batang Interaktif Trafik Harian -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Volume Permintaan API Harian</h2>
+            <p class="text-xs text-slate-500">Arahkan kursor ke batang grafik untuk melihat rincian request & token per hari.</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-slate-600">
+              <span class="w-2.5 h-2.5 rounded-xs bg-blue-600"></span> Sukses (2xx)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-slate-600">
+              <span class="w-2.5 h-2.5 rounded-xs bg-amber-400"></span> Rate Limited (429)
+            </span>
+          </div>
+        </div>
+
+        <!-- Bar Chart Container -->
+        <div id="usageBarChart" class="h-52 pt-6 pb-2 px-2 border-b border-slate-200 flex items-end justify-between gap-2 sm:gap-4">
+          <!-- Dirender oleh JS -->
+        </div>
+      </div>
+
+      <!-- Tabel Rate Limits per Model & Endpoint (Khas Google AI Studio) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="p-5 sm:px-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Rate Limits per Model & Endpoint</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Batas kecepatan akses berdasarkan paket akun Anda saat ini (<strong>RPM</strong> = Requests/Menit, <strong>TPM</strong> = Tokens/Menit, <strong>RPD</strong> = Requests/Hari).
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 self-start">
+            <button type="button" data-tier="free" class="tier-switch px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs cursor-pointer">
+              Free Tier (Aktif)
+            </button>
+            <button type="button" data-tier="payg" class="tier-switch px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer">
+              Pay-as-you-go
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-6">Model / Service</th>
+                <th class="py-3.5 px-4">RPM (Req/Min)</th>
+                <th class="py-3.5 px-4">TPM (Tokens/Min)</th>
+                <th class="py-3.5 px-4">RPD (Req/Day)</th>
+                <th class="py-3.5 px-6">Pemakaian Hari Ini</th>
+              </tr>
+            </thead>
+            <tbody id="rateLimitsTableBody" class="divide-y divide-slate-200 text-sm">
+              <!-- Dirender oleh JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MODAL UPGRADE TIER ================= -->
+  <div id="upgradeModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Tingkatkan Kuota API (Pay-as-you-go)</h3>
+        <button id="closeUpgradeModalBtn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Aktifkan penagihan proyek untuk menaikkan batas <strong>RPM hingga 2.000/menit</strong>, menghapus batas RPD harian, dan mendapatkan prioritas SLA 99,95%.
+      </p>
+      <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1">
+        <div>✓ <strong>ANS Pro 2.5:</strong> hingga 1.000 RPM & 4.000.000 TPM</div>
+        <div>✓ <strong>ANS Flash 2.5:</strong> hingga 2.000 RPM & 8.000.000 TPM</div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelUpgradeBtn" type="button" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Tutup</button>
+        <button id="simulateUpgradeBtn" type="button" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Simulasikan Pay-as-you-go</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const chartDatasets = {
+      "7d": [
+        { label: "Sen", req: 2150, limited: 0, pct: 55 },
+        { label: "Sel", req: 2890, limited: 1, pct: 74 },
+        { label: "Rab", req: 3420, limited: 0, pct: 88 },
+        { label: "Kam", req: 2610, limited: 0, pct: 67 },
+        { label: "Jum", req: 3890, limited: 2, pct: 100 },
+        { label: "Sab", req: 1840, limited: 0, pct: 47 },
+        { label: "Min", req: 1620, limited: 0, pct: 42 }
+      ],
+      "24h": [
+        { label: "00:00", req: 140, limited: 0, pct: 25 },
+        { label: "04:00", req: 95, limited: 0, pct: 18 },
+        { label: "08:00", req: 520, limited: 0, pct: 86 },
+        { label: "12:00", req: 610, limited: 1, pct: 100 },
+        { label: "16:00", req: 490, limited: 0, pct: 80 },
+        { label: "20:00", req: 310, limited: 0, pct: 52 },
+        { label: "23:59", req: 190, limited: 0, pct: 32 }
+      ],
+      "30d": [
+        { label: "Mgg 1", req: 14200, limited: 1, pct: 68 },
+        { label: "Mgg 2", req: 17800, limited: 2, pct: 85 },
+        { label: "Mgg 3", req: 20900, limited: 4, pct: 100 },
+        { label: "Mgg 4", req: 18420, limited: 3, pct: 88 }
+      ]
+    };
+
+    const rateLimitsData = {
+      free: [
+        { model: "ans-pro-2.5", badge: "Reasoning", rpm: "15 RPM", tpm: "250.000 TPM", rpd: "1.500 RPD", usedPct: 24, usedLabel: "360 / 1.500" },
+        { model: "ans-flash-2.5", badge: "High Speed", rpm: "60 RPM", tpm: "1.000.000 TPM", rpd: "15.000 RPD", usedPct: 8, usedLabel: "1.240 / 15.000" },
+        { model: "ans-hris-analyst", badge: "HRIS & Payroll", rpm: "30 RPM", tpm: "500.000 TPM", rpd: "5.000 RPD", usedPct: 16, usedLabel: "810 / 5.000" },
+        { model: "ans-erp-forecaster", badge: "ERP Supply Chain", rpm: "20 RPM", tpm: "400.000 TPM", rpd: "2.500 RPD", usedPct: 11, usedLabel: "275 / 2.500" }
+      ],
+      payg: [
+        { model: "ans-pro-2.5", badge: "Reasoning", rpm: "1.000 RPM", tpm: "4.000.000 TPM", rpd: "Unlimited", usedPct: 4, usedLabel: "360 / Unlimited" },
+        { model: "ans-flash-2.5", badge: "High Speed", rpm: "2.000 RPM", tpm: "8.000.000 TPM", rpd: "Unlimited", usedPct: 2, usedLabel: "1.240 / Unlimited" },
+        { model: "ans-hris-analyst", badge: "HRIS & Payroll", rpm: "1.500 RPM", tpm: "5.000.000 TPM", rpd: "Unlimited", usedPct: 3, usedLabel: "810 / Unlimited" },
+        { model: "ans-erp-forecaster", badge: "ERP Supply Chain", rpm: "1.000 RPM", tpm: "4.000.000 TPM", rpd: "Unlimited", usedPct: 2, usedLabel: "275 / Unlimited" }
+      ]
+    };
+
+    function renderBarChart(period = "7d") {
+      const container = document.getElementById("usageBarChart");
+      const items = chartDatasets[period] || chartDatasets["7d"];
+      container.innerHTML = "";
+
+      items.forEach((d) => {
+        const col = document.createElement("div");
+        col.className = "flex-1 flex flex-col items-center gap-2 h-full justify-end group";
+        col.innerHTML = `
+          <div class="opacity-0 group-hover:opacity-100 transition text-[11px] font-mono-code font-semibold bg-slate-900 text-white px-2 py-0.5 rounded shadow-xs whitespace-nowrap">
+            ${d.req.toLocaleString("id-ID")} req
+          </div>
+          <div class="w-full max-w-[46px] bg-blue-600 group-hover:bg-blue-500 rounded-t-lg transition-all duration-300 relative" style="height: ${d.pct}%">
+            ${d.limited > 0 ? `<span class="absolute -top-1.5 inset-x-0 h-1.5 bg-amber-400 rounded-t-lg"></span>` : ""}
+          </div>
+          <span class="text-xs font-medium text-slate-500">${d.label}</span>
+        `;
+        container.appendChild(col);
+      });
+    }
+
+    function renderRateLimitsTable(tier = "free") {
+      const tbody = document.getElementById("rateLimitsTableBody");
+      const rows = rateLimitsData[tier] || rateLimitsData.free;
+      tbody.innerHTML = "";
+
+      rows.forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50/80 transition";
+        tr.innerHTML = `
+          <td class="py-4 px-6">
+            <div class="font-mono-code font-semibold text-slate-900 text-xs sm:text-sm">${r.model}</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600">${r.badge}</span>
+          </td>
+          <td class="py-4 px-4 font-mono-code text-xs font-semibold text-slate-800">${r.rpm}</td>
+          <td class="py-4 px-4 font-mono-code text-xs text-slate-600">${r.tpm}</td>
+          <td class="py-4 px-4 font-mono-code text-xs text-slate-600">${r.rpd}</td>
+          <td class="py-4 px-6">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-mono-code text-slate-600">${r.usedLabel}</span>
+              <span class="font-semibold text-slate-700">${r.usedPct}%</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-600 rounded-full" style="width: ${r.usedPct}%"></div>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Event Listeners
+    document.getElementById("timeframeSelect").addEventListener("change", (e) => {
+      renderBarChart(e.target.value);
+    });
+
+    document.querySelectorAll(".tier-switch").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tier-switch").forEach((b) => {
+          b.classList.remove("bg-white", "text-slate-900", "shadow-xs", "font-semibold");
+          b.classList.add("text-slate-600", "font-medium");
+        });
+        btn.classList.remove("text-slate-600", "font-medium");
+        btn.classList.add("bg-white", "text-slate-900", "shadow-xs", "font-semibold");
+        renderRateLimitsTable(btn.dataset.tier);
+      });
+    });
+
+    const upgradeModal = document.getElementById("upgradeModal");
+    document.getElementById("upgradeTierBtn").addEventListener("click", () => upgradeModal.classList.remove("hidden"));
+    ["closeUpgradeModalBtn", "cancelUpgradeBtn"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", () => upgradeModal.classList.add("hidden"));
+    });
+
+    document.getElementById("simulateUpgradeBtn").addEventListener("click", () => {
+      upgradeModal.classList.add("hidden");
+      document.querySelector('[data-tier="payg"]').click();
+    });
+
+    document.getElementById("sidebarToggle").addEventListener("click", () => {
+      document.getElementById("leftSidebar").classList.toggle("-translate-x-full");
+    });
+
+    renderBarChart("7d");
+    renderRateLimitsTable("free");
+  </script>
+</body>
+</html>

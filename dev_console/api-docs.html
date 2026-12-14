@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dokumentasi REST API — ANS Developer Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- ================= TOP HEADER BAR ================= -->
+  <header class="sticky top-0 z-40 h-14 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <button id="sidebarToggle" type="button" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer" aria-label="Buka menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <a href="api_playgrund.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-500 text-white font-bold text-xs grid place-items-center shadow-sm">
+          ANS
+        </span>
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-slate-900 text-base tracking-tight">ANS Developer Studio</span>
+          <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+            REST API v2.4
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href="api_playgrund.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">
+        <span>▶ Uji di Playground</span>
+      </a>
+
+      <div class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold grid place-items-center" title="Developer Account">
+        DV
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= WORKSPACE (SIDEBAR + API REFERENCE) ================= -->
+  <div class="flex-1 flex relative">
+
+    <!-- LEFT SIDEBAR KONSISTEN (STICKY / DIAM SAAT SCROLL) -->
+    <aside id="leftSidebar" class="fixed lg:sticky inset-y-0 left-0 top-14 lg:h-[calc(100vh-3.5rem)] z-30 w-64 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between p-3 shrink-0 overflow-y-auto">
+      <div class="space-y-1">
+        <div class="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          ← Kembali ke Beranda
+        </div>
+        <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:bg-slate-100 transition border-l-4 border-blue-500">
+          <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15l4-4m0 0l-4-4m4 4H19" />
+          </svg>
+          <span>Beranda Utama</span>
+        </a>
+        <div class="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Workspace
+        </div>
+
+        <a href="api_playgrund.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>API Playground</span>
+        </a>
+
+        <a href="api-keys-portal.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+          <span>API Keys</span>
+        </a>
+
+        <a href="api-usage.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Usage & Rate Limits</span>
+        </a>
+
+        <a href="api-docs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-sm font-semibold bg-blue-50 text-blue-700 transition">
+          <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Dokumentasi REST API</span>
+        </a>
+
+        <!-- Daftar Isi Dokumentasi -->
+        <div class="pt-4 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Referensi Endpoint
+        </div>
+        <a href="#auth-section" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">1. Autentikasi & Base URL</a>
+        <a href="#generate-endpoint" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">2. POST /models:generate</a>
+        <a href="#hris-endpoint" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">3. GET /hris/attendance</a>
+        <a href="#erp-endpoint" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">4. POST /erp/inventory/sync</a>
+        <a href="#error-codes" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">5. Kode Error & Status HTTP</a>
+      </div>
+
+      <!-- Bottom Quota Card -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-700">Kuota Harian</span>
+          <span class="font-mono-code text-slate-500">1.240 / 15.000</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+          <div class="h-full bg-blue-600 rounded-full" style="width: 14%"></div>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Reset otomatis setiap pukul 00:00 WIB.
+        </p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT: REST API DOCUMENTATION -->
+    <main class="flex-1 p-4 sm:p-8 lg:p-10 max-w-5xl mx-auto w-full space-y-8">
+
+      <!-- Header Dokumentasi -->
+      <div class="border-b border-slate-200 pb-6">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 mb-3">
+          REST API Reference • OpenAPI 3.1
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Dokumentasi REST API</h1>
+        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed max-w-3xl">
+          Panduan lengkap integrasi aplikasi eksternal dengan <strong>ANS Cloud Gateway</strong> menggunakan protokol HTTPS standar dan format pertukaran data JSON.
+        </p>
+      </div>
+
+      <!-- 1. Autentikasi & Base URL -->
+      <section id="auth-section" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-xs">
+        <h2 class="text-lg font-bold text-slate-900">1. Base URL & Autentikasi Header</h2>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Semua permintaan REST API harus dikirim melalui HTTPS ke Base URL produksi berikut dengan menyertakan API key Anda pada header HTTP <code class="font-mono-code bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">x-ans-api-key</code>.
+        </p>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-900 text-sky-300 font-mono-code text-xs sm:text-sm">
+          <span>https://api.anstechnologygroup.co.id/v2</span>
+          <button type="button" onclick="copyDocText('https://api.anstechnologygroup.co.id/v2', 'Base URL disalin!')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-sans text-xs font-semibold self-start sm:self-center cursor-pointer">
+            Copy URL
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase text-slate-500">
+                <th class="py-2.5 px-4">Header</th>
+                <th class="py-2.5 px-4">Wajib</th>
+                <th class="py-2.5 px-4">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-3 px-4 font-mono-code font-semibold text-slate-800">x-ans-api-key</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-[11px] font-semibold">Required</span></td>
+                <td class="py-3 px-4 text-slate-600">Kunci rahasia proyek dari halaman <a href="api-keys-portal.html" class="text-blue-600 underline">API Keys</a>.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono-code font-semibold text-slate-800">Content-Type</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-[11px] font-semibold">Required</span></td>
+                <td class="py-3 px-4 text-slate-600">Gunakan <code class="font-mono-code">application/json</code> untuk seluruh body request.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. Endpoint AI Generate -->
+      <section id="generate-endpoint" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-mono-code text-xs font-bold">POST</span>
+            <code class="font-mono-code text-sm sm:text-base font-bold text-slate-900">/v2/models/{model}:generate</code>
+          </div>
+          <span class="text-xs font-medium text-slate-500">AI & Business Analytics</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Menghasilkan analisis teks, ringkasan operasional, atau ekstraksi data terstruktur JSON menggunakan model AI ANS Technology Group.
+        </p>
+
+        <!-- Tabel Parameter Body -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Request Body Parameters</h3>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase text-slate-500">
+                  <th class="py-2.5 px-4">Field</th>
+                  <th class="py-2.5 px-4">Tipe</th>
+                  <th class="py-2.5 px-4">Deskripsi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-3 px-4 font-mono-code font-semibold text-slate-800">prompt</td>
+                  <td class="py-3 px-4 font-mono-code text-xs text-blue-700">string</td>
+                  <td class="py-3 px-4 text-slate-600">Instruksi atau pertanyaan utama yang dikirim ke model.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono-code font-semibold text-slate-800">system_instruction</td>
+                  <td class="py-3 px-4 font-mono-code text-xs text-blue-700">string (opsional)</td>
+                  <td class="py-3 px-4 text-slate-600">Konteks peran sistem atau aturan format jawaban.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono-code font-semibold text-slate-800">generation_config.temperature</td>
+                  <td class="py-3 px-4 font-mono-code text-xs text-blue-700">float (0.0 - 2.0)</td>
+                  <td class="py-3 px-4 text-slate-600">Tingkat kreativitas output. Default <code class="font-mono-code">0.7</code>.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono-code font-semibold text-slate-800">generation_config.max_output_tokens</td>
+                  <td class="py-3 px-4 font-mono-code text-xs text-blue-700">integer</td>
+                  <td class="py-3 px-4 text-slate-600">Batas maksimum token keluaran (256 – 8192).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Contoh Request Multi-Bahasa & Response -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">Contoh Request</span>
+              <div class="inline-flex p-0.5 rounded-lg bg-slate-100">
+                <button type="button" data-doc-lang="curl" class="doc-lang-tab px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white text-slate-900 shadow-xs cursor-pointer">cURL</button>
+                <button type="button" data-doc-lang="js" class="doc-lang-tab px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-600 cursor-pointer">JS</button>
+                <button type="button" data-doc-lang="python" class="doc-lang-tab px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-600 cursor-pointer">Python</button>
+              </div>
+            </div>
+            <div class="relative rounded-xl bg-slate-900 text-sky-200 p-4 overflow-x-auto h-64">
+              <button id="copyDocReqBtn" type="button" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] text-white cursor-pointer">Salin</button>
+              <pre id="docReqCode" class="font-mono-code text-xs leading-relaxed"></pre>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">Contoh Response (200 OK)</span>
+              <span class="text-[11px] font-mono-code text-emerald-600 font-semibold">application/json</span>
+            </div>
+            <div class="rounded-xl bg-slate-900 text-emerald-300 p-4 overflow-x-auto h-64">
+              <pre class="font-mono-code text-xs leading-relaxed">{
+  "id": "resp_98a72bc104",
+  "model": "ans-pro-2.5",
+  "status": "completed",
+  "output": {
+    "text": "Tingkat kehadiran divisi logistik minggu ini mencapai 94,2% dengan penurunan lembur 18%."
+  },
+  "usage": {
+    "prompt_tokens": 34,
+    "completion_tokens": 48,
+    "total_tokens": 82
+  }
+}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Endpoint HRIS Attendance -->
+      <section id="hris-endpoint" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-mono-code text-xs font-bold">GET</span>
+            <code class="font-mono-code text-sm sm:text-base font-bold text-slate-900">/v2/hris/attendance</code>
+          </div>
+          <span class="text-xs font-medium text-slate-500">ANS HRIS & Payroll Module</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600">
+          Mengambil rekap data presensi karyawan (clock-in, clock-out, lokasi koordinat GPS, dan status keterlambatan) berdasarkan rentang tanggal.
+        </p>
+
+        <div class="rounded-xl bg-slate-900 text-sky-200 p-4 overflow-x-auto">
+          <pre class="font-mono-code text-xs leading-relaxed">curl -X GET "https://api.anstechnologygroup.co.id/v2/hris/attendance?date=2026-12-14&branch_id=JKT-01" \
+  -H "x-ans-api-key: ANS_API_KEY"</pre>
+        </div>
+      </section>
+
+      <!-- 4. Endpoint ERP Inventory Sync -->
+      <section id="erp-endpoint" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-mono-code text-xs font-bold">POST</span>
+            <code class="font-mono-code text-sm sm:text-base font-bold text-slate-900">/v2/erp/inventory/sync</code>
+          </div>
+          <span class="text-xs font-medium text-slate-500">ANS ERP & Supply Chain Module</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600">
+          Melakukan sinkronisasi stok barang masuk/keluar secara batch dari sistem POS atau gudang cabang ke database pusat ANS ERP.
+        </p>
+
+        <div class="rounded-xl bg-slate-900 text-sky-200 p-4 overflow-x-auto">
+          <pre class="font-mono-code text-xs leading-relaxed">curl -X POST "https://api.anstechnologygroup.co.id/v2/erp/inventory/sync" \
+  -H "Content-Type: application/json" \
+  -H "x-ans-api-key: ANS_API_KEY" \
+  -d '{"warehouse_code": "WH-SBY-02", "items": [{"sku": "PRD-104", "qty_delta": -12}]}'</pre>
+        </div>
+      </section>
+
+      <!-- 5. Kode Error HTTP -->
+      <section id="error-codes" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-xs">
+        <h2 class="text-lg font-bold text-slate-900">5. Kode Status & Penanganan Error</h2>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase text-slate-500">
+                <th class="py-2.5 px-4">Kode HTTP</th>
+                <th class="py-2.5 px-4">Status</th>
+                <th class="py-2.5 px-4">Penyebab & Solusi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-3 px-4 font-mono-code font-bold text-emerald-700">200 OK</td>
+                <td class="py-3 px-4 font-semibold">Success</td>
+                <td class="py-3 px-4 text-slate-600">Permintaan berhasil diproses oleh server.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono-code font-bold text-amber-700">401 Unauthorized</td>
+                <td class="py-3 px-4 font-semibold">Invalid API Key</td>
+                <td class="py-3 px-4 text-slate-600">Header <code class="font-mono-code">x-ans-api-key</code> kosong, salah, atau sudah dicabut.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono-code font-bold text-rose-700">429 Too Many Requests</td>
+                <td class="py-3 px-4 font-semibold">Rate Limit Exceeded</td>
+                <td class="py-3 px-4 text-slate-600">Melebihi batas RPM/RPD paket Anda. Cek halaman <a href="api-usage.html" class="text-blue-600 underline">Usage & Rate Limits</a>.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono-code font-bold text-slate-700">500 Server Error</td>
+                <td class="py-3 px-4 font-semibold">Internal Gateway Error</td>
+                <td class="py-3 px-4 text-slate-600">Gangguan sementara pada gateway; ulangi request dengan exponential backoff.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= TOAST NOTIFIKASI ================= -->
+  <div id="docToast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
+    <span class="text-emerald-400">✓</span>
+    <span id="docToastText">Berhasil disalin!</span>
+  </div>
+
+  <script>
+    let currentDocLang = "curl";
+
+    const docSnippets = {
+      curl: `curl -X POST "https://api.anstechnologygroup.co.id/v2/models/ans-pro-2.5:generate" \\
+  -H "Content-Type: application/json" \\
+  -H "x-ans-api-key: ANS_API_KEY" \\
+  -d '{
+    "prompt": "Ringkas performa absensi divisi logistik minggu ini",
+    "generation_config": {
+      "temperature": 0.4,
+      "max_output_tokens": 1024
+    }
+  }'`,
+      js: `const res = await fetch("https://api.anstechnologygroup.co.id/v2/models/ans-pro-2.5:generate", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-ans-api-key": process.env.ANS_API_KEY
+  },
+  body: JSON.stringify({
+    prompt: "Ringkas performa absensi divisi logistik minggu ini",
+    generation_config: { temperature: 0.4, max_output_tokens: 1024 }
+  })
+});
+const data = await res.json();
+console.log(data.output.text);`,
+      python: `import os, requests
+
+res = requests.post(
+    "https://api.anstechnologygroup.co.id/v2/models/ans-pro-2.5:generate",
+    headers={
+        "Content-Type": "application/json",
+        "x-ans-api-key": os.environ["ANS_API_KEY"]
+    },
+    json={
+        "prompt": "Ringkas performa absensi divisi logistik minggu ini",
+        "generation_config": {"temperature": 0.4, "max_output_tokens": 1024}
+    }
+)
+print(res.json()["output"]["text"])`
+    };
+
+    function copyDocText(text, msg = "Berhasil disalin!") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        const toast = document.getElementById("docToast");
+        document.getElementById("docToastText").textContent = msg;
+        toast.classList.remove("hidden");
+        clearTimeout(window.docToastTimer);
+        window.docToastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function renderDocSnippet() {
+      document.getElementById("docReqCode").textContent = docSnippets[currentDocLang];
+    }
+
+    document.querySelectorAll(".doc-lang-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".doc-lang-tab").forEach((t) => {
+          t.classList.remove("bg-white", "text-slate-900", "shadow-xs", "font-semibold");
+          t.classList.add("text-slate-600", "font-medium");
+        });
+        tab.classList.remove("text-slate-600", "font-medium");
+        tab.classList.add("bg-white", "text-slate-900", "shadow-xs", "font-semibold");
+        currentDocLang = tab.dataset.docLang;
+        renderDocSnippet();
+      });
+    });
+
+    document.getElementById("copyDocReqBtn").addEventListener("click", () => {
+      copyDocText(docSnippets[currentDocLang], "Contoh request disalin!");
+    });
+
+    document.getElementById("sidebarToggle").addEventListener("click", () => {
+      document.getElementById("leftSidebar").classList.toggle("-translate-x-full");
+    });
+
+    renderDocSnippet();
+  </script>
+</body>
+</html>

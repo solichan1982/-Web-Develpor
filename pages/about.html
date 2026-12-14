@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami | Venture Coast</title>
+  <meta name="description" content="Pengenalan pemilik produk, prinsip pengembangan, visi, dan misi Venture Coast — perusahaan aplikasi digital untuk operasional bisnis.">
+  <link rel="stylesheet" href="../css/theme-system.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --text-dark: #111827;
+      --text-muted: #4b5563;
+      --border-color: #e5e7eb;
+      --bg-hover: #f9fafb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-dark); background-color: #ffffff; overflow-x: hidden;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .navbar-container {
+      width: 100%; max-width: 100%; padding: 0 48px;
+      height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .navbar-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 800; font-size: 17px;
+      letter-spacing: -0.02em; color: var(--text-dark); flex-shrink: 0;
+    }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      color: #ffffff; display: grid; place-items: center;
+      font-size: 16px; font-weight: 900;
+    }
+    .brand-text-stack { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-text-stack small {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--primary);
+    }
+    .navbar-menu {
+      display: flex; align-items: center; gap: 4px;
+      list-style: none; height: 100%;
+    }
+    .nav-item { height: 100%; display: flex; align-items: center; }
+    .nav-trigger {
+      background: transparent; border: none; font-family: inherit;
+      font-size: 14px; font-weight: 500; color: var(--text-dark);
+      padding: 10px 14px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; transition: background-color 0.2s, color 0.2s;
+    }
+    @media (min-width: 1025px) {
+      .nav-item:hover .nav-trigger {
+        color: var(--primary); background-color: #f3e8ff;
+      }
+      .nav-item:hover .chevron { transform: rotate(180deg); }
+      .nav-item:hover .mega-menu {
+        opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+      }
+    }
+    .chevron { font-size: 12px; transition: transform 0.2s ease; }
+    .mega-menu {
+      position: absolute; top: 100%; left: 0; right: 0; width: 100vw;
+      background: #ffffff; border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 24px 48px rgba(17, 24, 39, 0.12);
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+      overflow: hidden;
+    }
+    .mega-menu::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 14px;
+      background: linear-gradient(180deg, #a855f7 0%, #7c3aed 55%, #c084fc 100%);
+    }
+    .mega-inner {
+      max-width: 1560px; margin: 0 auto; display: grid;
+      grid-template-columns: 1fr 380px; width: 100%; padding: 0 48px;
+    }
+    .mega-main {
+      padding: 32px 36px 24px 44px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mega-columns {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 28px; margin-bottom: 28px;
+    }
+    .mega-group-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #6b7280; margin-bottom: 16px;
+    }
+    .mega-list { display: flex; flex-direction: column; gap: 14px; }
+    .mega-link {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 8px; margin: -8px; border-radius: 10px;
+      text-decoration: none; transition: background-color 0.15s;
+    }
+    .mega-link:hover { background-color: var(--bg-hover); }
+    .mega-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      display: grid; place-items: center; font-size: 14px;
+      font-weight: 700; flex-shrink: 0; margin-top: 2px;
+    }
+    .icon-blue { background: #dbeafe; color: #1d4ed8; }
+    .icon-green { background: #dcfce7; color: #16a34a; }
+    .icon-red { background: #ffe4e6; color: #e11d48; }
+    .icon-purple { background: #f3e8ff; color: #7c3aed; }
+    .mega-link strong {
+      display: block; font-size: 14px; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 3px;
+    }
+    .mega-link:hover strong { color: var(--primary); }
+    .mega-link span {
+      display: block; font-size: 12.5px; color: var(--text-muted); line-height: 1.45;
+    }
+    .mega-footer {
+      border-top: 1px solid var(--border-color); padding-top: 16px;
+      font-size: 12.5px; color: var(--text-muted);
+    }
+    .mega-footer p { margin-bottom: 4px; }
+    .mega-footer a {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--text-dark); font-weight: 700; font-size: 13.5px;
+      text-decoration: none;
+    }
+    .mega-footer a span { color: var(--primary); }
+    .mega-featured {
+      background-color: #f9fafb; border-left: 1px solid var(--border-color);
+      padding: 32px 28px; display: flex; flex-direction: column;
+    }
+    .featured-card {
+      border-radius: 14px; overflow: hidden;
+      background: radial-gradient(circle at top right, #5b21b6, #4c1d95 55%, #1e1b4b 100%);
+      color: #ffffff; padding: 20px; display: flex;
+      flex-direction: column; justify-content: space-between; min-height: 310px;
+      box-shadow: 0 12px 24px rgba(17, 24, 39, 0.16);
+    }
+    .featured-badge {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #c4b5fd; margin-bottom: 8px;
+    }
+    .featured-card h4 {
+      font-size: 15px; font-weight: 600; line-height: 1.45;
+      margin-bottom: 12px; color: #f8fafc;
+    }
+    .featured-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #ffffff; font-size: 13px; font-weight: 600;
+      text-decoration: underline; text-underline-offset: 4px; margin-bottom: 18px;
+    }
+    .featured-preview {
+      width: 100%; height: 135px; object-fit: cover; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .navbar-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .lang-picker {
+      border: none; background: transparent; padding: 7px 6px;
+      font-size: 13px; font-weight: 600; color: var(--text-dark); cursor: pointer;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-size: 14px;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: all 0.2s; border: none;
+    }
+    .btn-text { color: var(--text-dark); padding: 10px 12px; }
+    .btn-text:hover { color: var(--primary); }
+    .btn-dark { background: #231f20; color: #ffffff; }
+    .btn-dark:hover { background: #374151; }
+    .btn-primary-purple { background: var(--primary); color: #ffffff; }
+    .btn-primary-purple:hover { background: var(--primary-hover); }
+    .btn-outline { background: #ffffff; color: var(--text-dark); border: 1px solid var(--border-color); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .mobile-toggle {
+      display: none; background: none; border: 1px solid var(--border-color);
+      border-radius: 8px; padding: 8px 12px; font-size: 18px; cursor: pointer;
+    }
+    @media (min-width: 1025px) {
+      .navbar-collapse {
+        display: flex; align-items: center; justify-content: space-between;
+        flex: 1; height: 100%;
+      }
+    }
+    @media (max-width: 1024px) {
+      .mobile-toggle { display: inline-flex; }
+      .navbar-collapse {
+        display: none; position: absolute; top: 76px; left: 0; right: 0;
+        background: #ffffff; border-bottom: 1px solid var(--border-color);
+        padding: 16px 24px 24px; flex-direction: column; gap: 16px;
+        max-height: calc(100vh - 76px); overflow-y: auto;
+      }
+      .navbar-collapse.open { display: flex; }
+      .navbar-menu { flex-direction: column; align-items: stretch; width: 100%; height: auto; }
+      .nav-item { flex-direction: column; align-items: stretch; height: auto; }
+      .nav-trigger { width: 100%; justify-content: space-between; }
+      .mega-menu {
+        position: static; opacity: 1; visibility: visible; transform: none;
+        pointer-events: auto; display: none; box-shadow: none; border: none;
+        background: var(--bg-hover); border-radius: 10px; margin-top: 6px;
+      }
+      .mega-menu::before { display: none; }
+      .nav-item.active .mega-menu { display: block; }
+      .mega-inner, .mega-columns { grid-template-columns: 1fr; }
+      .mega-main, .mega-featured { padding: 16px; }
+      .mega-featured { border-left: none; border-top: 1px solid var(--border-color); }
+      .navbar-actions { flex-direction: column; align-items: stretch; border-top: 1px solid var(--border-color); padding-top: 16px; }
+      .navbar-container { padding: 0 24px; }
+    }
+
+    /* ================= PAGE HEADER ================= */
+    .page-header {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 60%);
+      padding: 80px 48px 64px; border-bottom: 1px solid #f3f4f6;
+    }
+    .page-header .container {
+      max-width: 100%; margin: 0 auto; padding: 0 48px; width: 100%;
+    }
+    .page-header h1 {
+      font-size: clamp(34px, 4vw, 48px); font-weight: 800;
+      line-height: 1.15; color: #111827; margin-bottom: 12px;
+    }
+    .page-header p {
+      font-size: 17px; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* ================= SECTION LAYOUT ================= */
+    .section { padding: 64px 48px; background: #ffffff; }
+    .container { max-width: 100%; margin: 0 auto; padding: 0 48px; width: 100%; }
+
+    .section-head {
+      max-width: 900px; margin: 0 auto 48px; text-align: center;
+    }
+    .section-head h2 {
+      font-size: clamp(30px, 3.8vw, 42px); font-weight: 800;
+      margin-bottom: 14px; line-height: 1.25;
+    }
+    .section-head p {
+      color: var(--text-muted); font-size: 17px; line-height: 1.7;
+    }
+
+    /* ================= OWNER / COMPANY ================= */
+    .company-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px;
+    }
+    .company-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 32px;
+    }
+    .company-card h3 {
+      font-size: 20px; font-weight: 700; margin-bottom: 12px;
+    }
+    .company-card p {
+      font-size: 15px; color: var(--text-muted); line-height: 1.65;
+    }
+    .company-card ul {
+      list-style: none; margin-top: 16px;
+    }
+    .company-card ul li {
+      font-size: 14.5px; color: #374151; line-height: 1.6;
+      margin-bottom: 8px; padding-left: 22px; position: relative;
+    }
+    .company-card ul li::before {
+      content: "✓"; position: absolute; left: 0;
+      color: var(--primary); font-weight: 700;
+    }
+
+    /* ================= PRINSIP ================= */
+    .principles-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .principle-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 30px; text-align: center;
+    }
+    .principle-number {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #f5f3ff; color: var(--primary); font-size: 20px;
+      font-weight: 800; display: grid; place-items: center;
+      margin: 0 auto 18px;
+    }
+    .principle-card h4 {
+      font-size: 18px; font-weight: 700; margin-bottom: 10px;
+    }
+    .principle-card p {
+      font-size: 14px; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* ================= VISI MISI ================= */
+    .vision-grid {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px;
+    }
+    .vision-card {
+      background: #faf9fe; border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 32px;
+    }
+    .vision-card h4 {
+      font-size: 19px; font-weight: 700; margin-bottom: 12px;
+    }
+    .vision-card p {
+      font-size: 15px; color: #374151; line-height: 1.65;
+    }
+
+    /* ================= CTA ================= */
+    .cta-section {
+      background: linear-gradient(120deg, #5b21b6, #7c3aed);
+      color: #ffffff; padding: 72px 48px;
+    }
+    .cta-container {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      background: rgba(255,255,255,0.05); border-radius: 24px;
+      padding: 48px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 32px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .cta-content h2 {
+      font-size: clamp(26px, 3vw, 34px); font-weight: 800;
+      margin-bottom: 10px; line-height: 1.25;
+    }
+    .cta-content p {
+      color: #e0e7ff; font-size: 15px; margin-bottom: 24px; line-height: 1.6;
+    }
+    .cta-actions { display: flex; gap: 14px; }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background: #111827; border-top: 1px solid #1f2937;
+      color: #9ca3af; padding: 64px 48px 36px; font-size: 13px;
+    }
+    .footer-grid {
+      max-width: 1560px; margin: 0 auto 36px; padding: 0 48px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+    }
+    .footer-grid h4 {
+      color: #ffffff; font-size: 13px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px;
+    }
+    .footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-grid a { color: #9ca3af; text-decoration: none; }
+    .footer-grid a:hover { color: #ffffff; }
+    .footer-bottom {
+      max-width: 1560px; margin: 0 auto; padding: 0 48px;
+      border-top: 1px solid #1f2937; padding-top: 20px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .container { padding: 0 24px; }
+      .company-grid, .vision-grid { grid-template-columns: 1fr; }
+      .principles-grid { grid-template-columns: 1fr; }
+      .page-header { padding: 52px 24px 44px; }
+      .section { padding: 48px 24px; }
+      .cta-section { padding: 52px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <span class="brand-badge">VC</span>
+        <span class="brand-text-stack">
+          <span>Venture<span style="color:var(--primary);">Coast</span></span>
+          <small>APLIKASI DIGITAL BISNIS</small>
+        </span>
+      </a>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Buka navigasi">☰</button>
+      <div class="navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-menu">
+          <li class="nav-item" data-dropdown>
+            <a href="../pages/products.html" class="nav-trigger">
+              <span>Produk Aplikasi</span>
+              <span class="chevron">⌄</span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-inner">
+                <div class="mega-main">
+                  <div class="mega-columns">
+                    <div>
+                      <div class="mega-group-title">Aplikasi Unggulan</div>
+                      <div class="mega-list">
+                        <a href="../products/vortex-field.html" class="mega-link">
+                          <span class="mega-icon icon-blue">🏗</span>
+                          <div><strong>Vortex Field</strong><span>Pengelolaan proyek dan pekerjaan lapangan end-to-end.</span></div>
+                        </a>
+                        <a href="../products/sincroniq.html" class="mega-link">
+                          <span class="mega-icon icon-purple">🍽</span>
+                          <div><strong>SincronIQ</strong><span>Sistem operasional outlet F&B: POS, persediaan, penjualan.</span></div>
+                        </a>
+                        <a href="../pages/sincroniq-pos.html" class="mega-link">
+                          <span class="mega-icon icon-purple">💳</span>
+                          <div><strong>SincronIQ POS</strong><span>Sistem kasir offline-first untuk outlet F&B.</span></div>
+                        </a>
+                        <a href="../products/venture-attendance.html" class="mega-link">
+                          <span class="mega-icon icon-blue">🏢</span>
+                          <div><strong>Venture Attendance</strong><span>Absensi karyawan kantor terpusat dengan biometrik dan GPS.</span></div>
+                        </a>
+                        <a href="../products/venture-finance.html" class="mega-link">
+                          <span class="mega-icon icon-blue">💰</span>
+                          <div><strong>Venture Finance</strong><span>Manajemen OPEX dan CAPEX terpadu untuk konsolidasi keuangan.</span></div>
+                        </a>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="mega-group-title">Solusi</div>
+                      <div class="mega-list">
+                        <a href="../pages/solutions.html#konstruksi" class="mega-link">
+                          <span class="mega-icon icon-red">🏗</span>
+                          <div><strong>Konstruksi &amp; Pekerjaan Lapangan</strong><span>Manajemen proyek, QC/HSE, material, tenaga kerja, progres.</span></div>
+                        </a>
+                        <a href="../pages/solutions.html#fnb" class="mega-link">
+                          <span class="mega-icon icon-red">🍽</span>
+                          <div><strong>Operasional Food &amp; Beverage</strong><span>POS offline-first, persediaan, penjualan, pembelian.</span></div>
+                        </a>
+                        <a href="../pages/solutions.html#absensi" class="mega-link">
+                          <span class="mega-icon icon-red">🏢</span>
+                          <div><strong>Absensi Karyawan Kantor</strong><span>Check-in/out, izin, cuti, lembur, rekapitulasi.</span></div>
+                        </a>
+                        <a href="../pages/solutions.html#finance" class="mega-link">
+                          <span class="mega-icon icon-green">💰</span>
+                          <div><strong>Manajemen Keuangan OPEX-CAPEX</strong><span>Pencatatan biaya operasional dan modal, konsolidasi keuangan.</span></div>
+                        </a>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="mega-group-title">Integrasi</div>
+                      <div class="mega-list">
+                        <a href="../pages/solutions.html" class="mega-link">
+                          <span class="mega-icon icon-green">⚙</span>
+                          <div><strong>Ekosistem Terpadu</strong><span>Venture Coast sebagai pusat integrasi data dan keuangan.</span></div>
+                        </a>
+                        <a href="../pages/about.html" class="mega-link">
+                          <span class="mega-icon icon-green">🏢</span>
+                          <div><strong>Perusahaan</strong><span>Pengenalan pemilik produk, visi, dan misi Venture Coast.</span></div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mega-footer">
+                    <p>Butuh solusi lengkap untuk bisnis Anda?</p>
+                    <a href="../pages/contact.html">Kontak Kami <span>→</span></a>
+                  </div>
+                </div>
+                <div class="mega-featured">
+                  <div class="mega-group-title">AI Assistant</div>
+                  <div class="featured-card">
+                    <div>
+                      <div class="featured-badge">✦ AI Assistant</div>
+                      <h4>Dapatkan insight, jawaban, dan bantuan cerdas untuk mengelola bisnis lebih cepat dan efektif.</h4>
+                      <a href="../pages/contact.html" class="featured-cta">Pelajari lebih lanjut →</a>
+                    </div>
+                    <img class="featured-preview" src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=800&q=80" alt="Pratinjau Dashboard AI Assistant" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a href="../pages/solutions.html" class="nav-trigger">Solusi</a></li>
+          <li class="nav-item"><a href="../pages/about.html" class="nav-trigger">Perusahaan</a></li>
+          <li class="nav-item"><a href="../pages/insights.html" class="nav-trigger">Sumber Informasi</a></li>
+          <li class="nav-item"><a href="../pages/download.html" class="nav-trigger">Download</a></li>
+          <li class="nav-item"><a href="../pages/demo.html" class="nav-trigger btn btn-primary-purple" style="padding:8px 16px;">Janji Demo</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <select class="lang-picker" aria-label="Pilih bahasa">
+            <option value="id">🇮🇩 ID (ID)</option>
+            <option value="en">🌐 EN (INT)</option>
+          </select>
+          <a href="../dev_console/api_playgrund.html" class="btn btn-text">Dev Console</a>
+          <div id="navAuthSlot"><a href="../pages/login.html" class="btn btn-text">Client Portal</a></div>
+          <a href="../pages/contact.html" class="btn btn-dark">Hubungi Sales</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Tentang Kami</h1>
+      <p>Pengenalan pemilik produk, prinsip pengembangan, visi, dan misi Venture Coast — perusahaan aplikasi digital untuk operasional bisnis.</p>
+    </div>
+  </section>
+
+  <!-- PEMILIK PRODUK -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Pemilik Produk</h2>
+      <p>Semua aplikasi digital yang ditampilkan di website ini adalah milik <strong>Venture Coast</strong>.</p>
+    </div>
+    <div class="company-grid">
+      <div class="company-card">
+        <h3>Venture Coast</h3>
+        <p>Venture Coast adalah pemilik produk dari sekelompok aplikasi digital yang dirancang untuk mendukung operasional bisnis dalam berbagai industri, mulai dari konstruksi, F&B, manajemen karyawan, hingga konsolidasi keuangan OPEX-CAPEX.</p>
+        <ul>
+          <li>Pemilik semua aplikasi dalam ekosistem Venture Coast</li>
+          <li>Penyedia infrastruktur dan server integrasi data</li>
+          <li>Koordinator konsolidasi keuangan OPEX-CAPEX</li>
+          <li>Penyedia dukungan teknis untuk mitra dan pengguna</li>
+        </ul>
+      </div>
+      <div class="company-card">
+        <h3>Ekosistem Aplikasi</h3>
+        <p>Berikut adalah aplikasi-aplikasi yang dikelola oleh Venture Coast dan tersedia untuk diunduh:</p>
+        <ul>
+          <li><strong>Vortex Field</strong> — Manajemen proyek dan pekerjaan lapangan end-to-end</li>
+          <li><strong>SincronIQ</strong> — Sistem operasional outlet F&B: POS, persediaan, penjualan</li>
+          <li><strong>SincronIQ POS</strong> — Sistem kasir offline-first untuk outlet F&B</li>
+          <li><strong>Venture Attendance</strong> — Absensi karyawan kantor terpusat dengan biometrik dan GPS</li>
+          <li><strong>Venture Finance</strong> — Manajemen OPEX dan CAPEX terpadu untuk konsolidasi keuangan</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINSIP PENGEMBANGAN -->
+  <section class="section" style="background:#faf9fe;">
+    <div class="section-head">
+      <h2>Prinsip Pengembangan</h2>
+      <p>Pedoman yang dipegang Venture Coast dalam mengembangkan setiap aplikasi digital.</p>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="principle-number">1</div>
+        <h4>Dokumentasi Sebelum Pengembangan</h4>
+        <p>Setiap fitur dan konsep didokumentasikan sebelum kode ditulis, sehingga tidak ada pengembangan berdasarkan asumsi.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-number">2</div>
+        <h4>Bukti Sebelum Asumsi</h4>
+        <p>Tidak mengarang konsep atau fitur. Semua klaim didukung dengan bukti aktual dari implementasi dan pengujian.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-number">3</div>
+        <h4>Ruang Lingkup Sebelum Optimisasi</h4>
+        <p>Scope didefinisikan terlebih dahulu sebelum melakukan optimisasi, sehingga tidak terjadi scope creep yang tidak terkontrol.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-number">4</div>
+        <h4>Verifikasi Sebelum Menyatakan Sukses</h4>
+        <p>Setiap fase selesai harus diverifikasi dengan evidence aktual sebelum dinyatakan berhasil.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-number">5</div>
+        <h4>Tidak Ada Pengembangan Tanpa Persetujuan</h4>
+        <p>Setiap perubahan atau penambahan fitur dilakukan setelah persetujuan dari pemilik produk atau manajemen.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-number">6</div>
+        <h4>Melestarikan Pekerjaan Terverifikasi</h4>
+        <p>Pekerjaan yang telah diverifikasi dan berhasil dilestarikan sebagai baseline untuk pengembangan selanjutnya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISI & MISI -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Visi &amp; Misi</h2>
+      <p>Panduan strategis Venture Coast dalam menyediakan solusi digital untuk operasional bisnis.</p>
+    </div>
+    <div class="vision-grid">
+      <div class="vision-card">
+        <h4>Visi</h4>
+        <p>Menjadi penyedia ekosistem aplikasi digital terpadu yang membantu bisnis Indonesia mengelola operasional secara efisien, terukur, dan terintegrasi dari satu platform.</p>
+      </div>
+      <div class="vision-card">
+        <h4>Misi</h4>
+        <p>Menyediakan aplikasi digital yang andal, mudah digunakan, dan terintegrasi untuk mendukung pertumbuhan bisnis melalui digitalisasi operasional, manajemen data yang terpusat, dan konsolidasi keuangan yang transparan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-container">
+      <div class="cta-content">
+        <h2>Ingin Mengetahui Lebih Dalam tentang Venture Coast?</h2>
+        <p>Hubungi tim kami untuk informasi selengkapnya tentang perusahaan, produk aplikasi, dan kemitraan bisnis.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="../pages/demo.html" class="btn btn-dark">Janji Demo Gratis</a>
+        <a href="../pages/contact.html" class="btn btn-outline" style="border-color: rgba(255,255,255,0.5); color:#ffffff;">Kontak Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Produk Aplikasi</h4>
+        <ul>
+          <li><a href="../pages/products.html">Katalog Aplikasi</a></li>
+          <li><a href="../products/vortex-field.html">Vortex Field</a></li>
+          <li><a href="../products/sincroniq.html">SincronIQ</a></li>
+          <li><a href="../pages/sincroniq-pos.html">SincronIQ POS</a></li>
+          <li><a href="../products/venture-attendance.html">Venture Attendance</a></li>
+          <li><a href="../products/venture-finance.html">Venture Finance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="../pages/about.html">Tentang Kami</a></li>
+          <li><a href="../pages/contact.html">Kontak Kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="../pages/privacy.html">Kebijakan Privasi</a></li>
+          <li><a href="../pages/terms.html">Syarat Penggunaan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hubungi Kami</h4>
+        <ul>
+          <li><a href="../pages/demo.html">Janji Demo Produk</a></li>
+          <li><a href="../pages/contact.html">Konsultasi Bisnis</a></li>
+          <li><a href="mailto:info@venturecoast.co.id">info@venturecoast.co.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;align-items:center;gap:12px;font-weight:800;color:#ffffff;">
+        <span class="brand-badge" style="width:30px;height:30px;font-size:12px;">VC</span>
+        <span>VENTURE COAST</span>
+      </div>
+      <span>© 2026 Venture Coast. Hak cipta dilindungi undang-undang.</span>
+    </div>
+  </footer>
+
+  <script src="../js/navigation.js"></script>
+  <script src="../js/anti-copy.js"></script>
+</body>
+</html>

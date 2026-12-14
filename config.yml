@@ -1,0 +1,10 @@
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCwZXi8pziKnA3y_cGpSw9QsW1rinWS1Gc",
+  authDomain: "sincroniq-41bba.firebaseapp.com",
+  projectId: "sincroniq-41bba",
+  storageBucket: "sincroniq-41bba.firebasestorage.app",
+  messagingSenderId: "230122267976",
+  appId: "1:230122267976:web:b6f1bac981f8c5c8723f7d",
+  measurementId: "G-V51TGT6Q56"
+};

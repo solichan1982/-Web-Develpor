@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Center - ANS TECHNOLOGY GROUP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      /* Mencegah seleksi/blok teks di seluruh halaman */
+      -webkit-user-select: none; /* Safari / Chrome lama */
+      -moz-user-select: none;    /* Firefox */
+      -ms-user-select: none;     /* IE / Edge lama */
+      user-select: none;         /* Standar modern */
+    }
+
+    /* Tetap izinkan seleksi khusus jika ada input/textarea di masa mendatang */
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    /* Animasi & Gradien Hologram untuk Banner */
+    .hologram-banner {
+      background: linear-gradient(
+        125deg,
+        #0f172a 0%,
+        #1e1b4b 22%,
+        #311042 45%,
+        #0e7490 70%,
+        #4c1d95 88%,
+        #0f172a 100%
+      );
+      background-size: 300% 300%;
+      animation: holoShift 12s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hologram-banner::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(
+        from 90deg at 50% 50%,
+        rgba(56, 189, 248, 0.25),
+        rgba(232, 121, 249, 0.28),
+        rgba(52, 211, 153, 0.22),
+        rgba(129, 140, 248, 0.28),
+        rgba(56, 189, 248, 0.25)
+      );
+      filter: blur(60px);
+      animation: holoSpin 18s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Gradasi halus di bagian bawah banner agar melebur mulus ke latar putih tanpa garis kotak kaku */
+    .hologram-banner::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 150px;
+      background: linear-gradient(
+        to bottom,
+        rgba(248, 250, 252, 0) 0%,
+        rgba(248, 250, 252, 0.45) 45%,
+        rgba(248, 250, 252, 0.88) 78%,
+        #f8fafc 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .holo-glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .holo-pill {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(232, 121, 249, 0.25), rgba(52, 211, 153, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .holo-btn {
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #34d399);
+      background-size: 200% auto;
+      transition: all 0.3s ease;
+    }
+
+    .holo-btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(192, 132, 252, 0.45);
+    }
+
+    @keyframes holoShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes holoSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 via-fuchsia-500 to-emerald-400 text-white font-extrabold text-sm grid place-items-center shadow-md">
+          ANS
+        </span>
+        <div class="leading-tight">
+          <span class="block font-extrabold text-slate-900 text-sm tracking-tight">ANS TECHNOLOGY</span>
+          <span class="block text-[10px] font-bold tracking-widest text-fuchsia-600">DOWNLOAD CENTER</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#rekomendasi" class="hover:text-slate-900 transition">Rekomendasi Perangkat</a>
+        <a href="#daftar-aplikasi" class="hover:text-slate-900 transition">Pilih Aplikasi</a>
+        <a href="#info-penting" class="hover:text-slate-900 transition">Info & Persyaratan</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <select class="lang-picker" aria-label="Pilih bahasa">
+          <option value="id">🇮🇩 ID (ID)</option>
+          <option value="en">🌐 EN (INT)</option>
+        </select>
+        <a href="../dev_console/api_playgrund.html" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">Dev Console</a>
+        <div id="navAuthSlot"><a href="../pages/login.html" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">Client Portal</a></div>
+        <a href="../pages/contact.html" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">Hubungi Sales</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= BANNER HOLOGRAM + DETEKSI PERANGKAT ================= -->
+  <section id="rekomendasi" class="hologram-banner text-white pt-14 pb-28 sm:pt-20 sm:pb-36 px-4 sm:px-6 lg:px-8">
+    <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <!-- Kiri: Judul & Tombol Download Rekomendasi Otomatis -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full holo-pill text-xs font-semibold tracking-wide text-sky-100">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>SMART DEVICE DETECTION AKTIF</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Unduh Aplikasi Resmi <br />
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-300 via-fuchsia-300 to-emerald-300">
+            ANS Technology Group
+          </span>
+        </h1>
+
+        <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Sistem kami secara otomatis mengenali spesifikasi perangkat Anda untuk merekomendasikan installer <strong>Windows (64-bit / 32-bit)</strong> atau paket <strong>Android (APK)</strong> paling optimal.
+        </p>
+
+        <!-- Kotak Rekomendasi Utama -->
+        <div class="holo-glass rounded-2xl p-5 sm:p-6 max-w-2xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-sky-300 font-bold">Rekomendasi Untuk Perangkat Anda</span>
+              <h2 id="recTitle" class="text-xl sm:text-2xl font-bold text-white mt-1">
+                Mendeteksi perangkat...
+              </h2>
+              <p id="recSubtitle" class="text-xs sm:text-sm text-slate-300 mt-1">
+                Menyiapkan paket instalasi terbaik
+              </p>
+            </div>
+
+            <button
+              id="primaryDownloadBtn"
+              type="button"
+              class="holo-btn text-slate-950 font-extrabold px-6 py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span id="primaryBtnLabel">Download Sekarang</span>
+            </button>
+          </div>
+
+          <!-- Tombol cepat pilih aplikasi di dalam banner -->
+          <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-300 mr-1">Pilih cepat aplikasi:</span>
+            <button type="button" data-quick-app="hris" class="quick-app-chip px-3 py-1.5 rounded-lg bg-white/20 text-white font-semibold hover:bg-white/30 transition">
+              ANS HRIS & Attendance
+            </button>
+            <button type="button" data-quick-app="erp" class="quick-app-chip px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium hover:bg-white/25 transition">
+              ANS ERP & Inventory
+            </button>
+            <button type="button" data-quick-app="pos" class="quick-app-chip px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium hover:bg-white/25 transition">
+              ANS POS Kasir
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: Kartu Diagnostik Perangkat Real-time -->
+      <div class="lg:col-span-5">
+        <div class="holo-glass rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-white/15 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-sky-400/20 text-sky-300 grid place-items-center font-bold">🖥</span>
+              <div>
+                <h3 class="font-bold text-sm text-white">Hasil Pemindaian Perangkat</h3>
+                <span class="text-[11px] text-slate-300">Pembacaan otomatis dari browser</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
+              Kompatibel
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10">
+              <span class="text-slate-400 block mb-1">Sistem Operasi</span>
+              <strong id="specOS" class="text-sm text-white font-bold">Mendeteksi...</strong>
+            </div>
+            <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10">
+              <span class="text-slate-400 block mb-1">Arsitektur / Bit</span>
+              <strong id="specArch" class="text-sm text-sky-300 font-bold">Mendeteksi...</strong>
+            </div>
+            <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10">
+              <span class="text-slate-400 block mb-1">Format Installer</span>
+              <strong id="specFormat" class="text-sm text-fuchsia-300 font-bold">Mendeteksi...</strong>
+            </div>
+            <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10">
+              <span class="text-slate-400 block mb-1">Folder Tujuan Default</span>
+              <strong id="specFolder" class="text-sm text-emerald-300 font-bold">Folder Downloads</strong>
+            </div>
+          </div>
+
+          <div class="bg-white/10 rounded-xl p-3.5 text-xs text-slate-200 flex items-start gap-2.5">
+            <span class="text-base">📁</span>
+            <p id="specAdvice">
+              File akan otomatis masuk ke folder <strong>Downloads (Unduhan)</strong> browser Anda dan muncul di bilah unduhan pojok kanan atas Chrome/Edge.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SEKSI PILIH APLIKASI & PLATFORM ================= -->
+  <section id="daftar-aplikasi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-600">Katalog Aplikasi Resmi</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Pilih Aplikasi & Versi Unduhan</h2>
+        <p class="text-sm text-slate-600 mt-1">Klik salah satu tombol platform di bawah untuk langsung mengunduh file ke folder <strong>Downloads</strong> perangkat Anda.</p>
+      </div>
+
+      <!-- Filter Platform -->
+      <div class="inline-flex p-1 rounded-xl bg-slate-200/80 self-start">
+        <button type="button" data-filter="all" class="filter-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition">
+          Semua Platform
+        </button>
+        <button type="button" data-filter="windows" class="filter-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          Windows (PC)
+        </button>
+        <button type="button" data-filter="android" class="filter-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          Android (APK)
+        </button>
+      </div>
+    </div>
+
+    <!-- Grid Kartu Aplikasi -->
+    <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Kartu dirender dinamis oleh JS -->
+    </div>
+  </section>
+
+  <!-- ================= INFORMASI PENTING APLIKASI ================= -->
+  <section id="info-penting" class="bg-white border-t border-slate-200 py-14 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Dokumentasi & Keamanan</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Informasi Penting Sebelum Instalasi</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          Pastikan perangkat memenuhi spesifikasi minimum dan cek folder <strong>Downloads (Ctrl + J di Chrome/Edge)</strong> setelah unduhan dimulai.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Info 1: Persyaratan Sistem Windows -->
+        <div class="rounded-2xl border border-slate-200 p-6 bg-slate-50/70">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 grid place-items-center font-bold text-lg mb-4">
+            🪟
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 mb-3">Persyaratan Sistem Windows</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex justify-between border-b border-slate-200 pb-2">
+              <span>Sistem Operasi</span>
+              <strong class="text-slate-800">Windows 10 / 11 (Disarankan)</strong>
+            </li>
+            <li class="flex justify-between border-b border-slate-200 pb-2">
+              <span>Dukungan Legacy</span>
+              <strong class="text-slate-800">Windows 7 SP1 / 8.1 (x64/x86)</strong>
+            </li>
+            <li class="flex justify-between border-b border-slate-200 pb-2">
+              <span>Lokasi File Unduhan</span>
+              <strong class="text-slate-800">C:\Users\[Nama]\Downloads</strong>
+            </li>
+            <li class="flex justify-between">
+              <span>Ruang Penyimpanan</span>
+              <strong class="text-slate-800">500 MB Ruang Kosong</strong>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Info 2: Persyaratan Sistem Android (APK) -->
+        <div class="rounded-2xl border border-slate-200 p-6 bg-slate-50/70">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 grid place-items-center font-bold text-lg mb-4">
+            🤖
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 mb-3">Persyaratan Sistem Android (APK)</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex justify-between border-b border-slate-200 pb-2">
+              <span>Versi Android</span>
+              <strong class="text-slate-800">Android 8.0 (Oreo) ke atas</strong>
+            </li>
+            <li class="flex justify-between border-b border-slate-200 pb-2">
+              <span>Arsitektur CPU</span>
+              <strong class="text-slate-800">ARM64-v8a & ARMv7 Universal</strong>
+            </li>
+            <li class="flex justify-between border-b border-slate-200 pb-2">
+              <span>Lokasi File APK</span>
+              <strong class="text-slate-800">Penyimpanan Internal / Download</strong>
+            </li>
+            <li class="flex justify-between">
+              <span>Instalasi APK</span>
+              <strong class="text-slate-800">Izinkan instalasi dari Browser</strong>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Info 3: Catatan Rilis & Keamanan -->
+        <div class="rounded-2xl border border-slate-200 p-6 bg-slate-50/70">
+          <div class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-700 grid place-items-center font-bold text-lg mb-4">
+            🔐
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 mb-3">Keaslian File & Catatan Rilis</h3>
+          <div class="space-y-3 text-sm text-slate-600">
+            <p>
+              Semua installer ditandatangani secara digital oleh <strong class="text-slate-800">PT ANS Technology Group</strong> dan bebas dari malware.
+            </p>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs font-mono text-slate-700 break-all">
+              <span class="block text-[10px] font-sans font-bold uppercase text-slate-400 mb-1">SHA-256 Checksum (v4.2.0)</span>
+              8f94e2c1b70a4d93e51a6c2890f4b71d3e9a2c44f81209ab7c6d5e4f3a2b1c09
+            </div>
+            <p class="text-xs text-slate-500">
+              Tips: Tekan <strong>Ctrl + J</strong> di Google Chrome untuk melihat daftar file yang baru masuk ke folder Downloads.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOAST / BANNER NOTIFIKASI UNDUHAN BROWSER ================= -->
+  <div id="downloadToast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm w-full bg-slate-900 text-white rounded-2xl p-5 shadow-2xl border border-white/15">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 grid place-items-center font-bold text-lg">↓</span>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Unduhan Browser Dimulai</span>
+          <h4 id="toastAppName" class="font-bold text-sm text-white">ANS HRIS & Attendance</h4>
+        </div>
+      </div>
+      <button id="closeToastBtn" type="button" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+    </div>
+
+    <div class="mt-3 p-3 rounded-xl bg-white/5 border border-white/10 text-xs space-y-1">
+      <div class="flex justify-between"><span class="text-slate-400">File:</span><strong id="toastFileName" class="text-slate-100">-</strong></div>
+      <div class="flex justify-between"><span class="text-slate-400">Tujuan:</span><strong class="text-sky-300">Folder Downloads (Ctrl+J)</strong></div>
+    </div>
+
+    <p class="mt-3 text-[11px] text-slate-300 leading-relaxed">
+      Unduhan otomatis dikirim ke pengelola unduhan Chrome/Edge Anda. Jika belum mulai,
+      <a id="manualFallbackLink" href="#" download class="text-sky-300 underline font-semibold">klik tautan langsung ini</a>.
+    </p>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slate-900 text-slate-400 py-8 px-4 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 text-white font-bold">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-sky-500 to-fuchsia-500 grid place-items-center text-[11px]">ANS</span>
+        <span>ANS TECHNOLOGY GROUP</span>
+      </div>
+      <p>© 2026 ANS Technology Group. Seluruh paket aplikasi resmi dan terverifikasi.</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * CATATAN UNTUK DEPLOYMENT:
+     * Ganti properti `url` di bawah ini dengan lokasi file asli di server Anda,
+     * misalnya: "/downloads/ANS-HRIS-Setup-4.2.0-x64.exe" atau link CDN/GitHub Releases.
+     * Jika `url` masih "#" (mode demo), script otomatis membuat file catatan rilis (.txt)
+     * agar Anda bisa langsung melihat file benar-benar masuk ke folder Downloads Chrome!
+     */
+    const appsCatalog = [
+      {
+        id: "hris",
+        name: "ANS HRIS & Attendance",
+        category: "HR & Payroll",
+        version: "v4.2.0",
+        updated: "12 Des 2026",
+        desc: "Aplikasi absensi GPS, pengenalan wajah, pengajuan cuti, dan slip gaji karyawan.",
+        badgeColor: "bg-sky-100 text-sky-700",
+        downloads: {
+          win64: { label: "Windows 64-bit (.exe)", file: "ANS-HRIS-Setup-4.2.0-x64.exe", size: "84.5 MB", url: "#" },
+          win32: { label: "Windows 32-bit (.exe)", file: "ANS-HRIS-Setup-4.2.0-x86.exe", size: "76.2 MB", url: "#" },
+          apk:   { label: "Android APK (Universal)", file: "ANS-HRIS-Mobile-v4.2.0.apk", size: "42.8 MB", url: "#" }
+        }
+      },
+      {
+        id: "erp",
+        name: "ANS ERP & Inventory",
+        category: "Operasional & Gudang",
+        version: "v4.1.5",
+        updated: "08 Des 2026",
+        desc: "Kontrol stok gudang multi-cabang, pemindaian barcode, purchase order, dan pembukuan.",
+        badgeColor: "bg-fuchsia-100 text-fuchsia-700",
+        downloads: {
+          win64: { label: "Windows 64-bit (.exe)", file: "ANS-ERP-Desktop-4.1.5-x64.exe", size: "112.0 MB", url: "#" },
+          win32: { label: "Windows 32-bit (.exe)", file: "ANS-ERP-Desktop-4.1.5-x86.exe", size: "98.4 MB", url: "#" },
+          apk:   { label: "Android APK (Scanner)", file: "ANS-ERP-Warehouse-v4.1.5.apk", size: "51.3 MB", url: "#" }
+        }
+      },
+      {
+        id: "pos",
+        name: "ANS POS & Omnichannel",
+        category: "Kasir & Retail",
+        version: "v3.9.2",
+        updated: "05 Des 2026",
+        desc: "Aplikasi kasir cepat dengan mode offline-first, cetak struk thermal, dan laporan omzet.",
+        badgeColor: "bg-emerald-100 text-emerald-700",
+        downloads: {
+          win64: { label: "Windows 64-bit (.exe)", file: "ANS-POS-Terminal-3.9.2-x64.exe", size: "68.9 MB", url: "#" },
+          win32: { label: "Windows 32-bit (.exe)", file: "ANS-POS-Terminal-3.9.2-x86.exe", size: "61.0 MB", url: "#" },
+          apk:   { label: "Android APK (Tablet/HP)", file: "ANS-POS-Cashier-v3.9.2.apk", size: "38.6 MB", url: "#" }
+        }
+      },
+      {
+        id: "crm",
+        name: "ANS CRM & Sales Force",
+        category: "Penjualan Lapangan",
+        version: "v3.6.0",
+        updated: "01 Des 2026",
+        desc: "Pantau kunjungan tim sales lapangan, pipeline prospek, serta persetujuan penawaran harga.",
+        badgeColor: "bg-amber-100 text-amber-700",
+        downloads: {
+          win64: { label: "Windows 64-bit (.exe)", file: "ANS-CRM-Suite-3.6.0-x64.exe", size: "74.1 MB", url: "#" },
+          win32: { label: "Windows 32-bit (.exe)", file: "ANS-CRM-Suite-3.6.0-x86.exe", size: "66.5 MB", url: "#" },
+          apk:   { label: "Android APK (Field App)", file: "ANS-CRM-Sales-v3.6.0.apk", size: "35.4 MB", url: "#" }
+        }
+      },
+      {
+        id: "bi",
+        name: "ANS Executive BI Viewer",
+        category: "Analitik & Laporan",
+        version: "v2.8.4",
+        updated: "28 Nov 2026",
+        desc: "Dasbor visualisasi KPI perusahaan real-time dan notifikasi peringatan performa bisnis.",
+        badgeColor: "bg-indigo-100 text-indigo-700",
+        downloads: {
+          win64: { label: "Windows 64-bit (.exe)", file: "ANS-BI-Dashboard-2.8.4-x64.exe", size: "91.2 MB", url: "#" },
+          win32: { label: "Windows 32-bit (.exe)", file: "ANS-BI-Dashboard-2.8.4-x86.exe", size: "82.0 MB", url: "#" },
+          apk:   { label: "Android APK (Executive)", file: "ANS-BI-Mobile-v2.8.4.apk", size: "31.9 MB", url: "#" }
+        }
+      },
+      {
+        id: "sign",
+        name: "ANS Digital Sign & Vault",
+        category: "Dokumen & Legal",
+        version: "v2.4.1",
+        updated: "22 Nov 2026",
+        desc: "Tanda tangan dokumen digital terenkripsi dan verifikasi sertifikat elektronik perusahaan.",
+        badgeColor: "bg-rose-100 text-rose-700",
+        downloads: {
+          win64: { label: "Windows 64-bit (.exe)", file: "ANS-Sign-Desktop-2.4.1-x64.exe", size: "54.7 MB", url: "#" },
+          win32: { label: "Windows 32-bit (.exe)", file: "ANS-Sign-Desktop-2.4.1-x86.exe", size: "49.3 MB", url: "#" },
+          apk:   { label: "Android APK (Mobile)", file: "ANS-Sign-Android-v2.4.1.apk", size: "27.5 MB", url: "#" }
+        }
+      }
+    ];
+
+    let detectedDevice = {
+      osType: "win64",
+      osName: "Windows 10/11",
+      archLabel: "64-bit (x64)",
+      formatLabel: "Windows Installer (.exe)",
+      advice: "File akan otomatis masuk ke folder Downloads (Unduhan) Windows Anda."
+    };
+
+    let selectedQuickAppId = "hris";
+
+    function detectUserEnvironment() {
+      const ua = navigator.userAgent || "";
+      const platform = navigator.platform || "";
+
+      if (/Android/i.test(ua)) {
+        const androidMatch = ua.match(/Android\s([0-9.]+)/);
+        const androidVer = androidMatch ? `Android ${androidMatch[1]}` : "Android OS";
+        const is64 = /arm64|aarch64|x86_64/i.test(ua);
+
+        detectedDevice = {
+          osType: "apk",
+          osName: androidVer,
+          archLabel: is64 ? "ARM64 (64-bit)" : "ARMv7 / Universal",
+          formatLabel: "Android Package (.apk)",
+          advice: `Perangkat ${androidVer} terdeteksi. File .APK akan otomatis tersimpan ke folder Download di HP Anda.`
+        };
+      } else if (/Windows/i.test(ua) || /Win/i.test(platform)) {
+        let winVer = "Windows 10 / 11";
+        if (ua.includes("Windows NT 6.1")) winVer = "Windows 7";
+        else if (ua.includes("Windows NT 6.2") || ua.includes("Windows NT 6.3")) winVer = "Windows 8 / 8.1";
+
+        const is64Bit = /WOW64|Win64|x64|x86_64|amd64/i.test(ua) || /Win64|x86_64/i.test(platform);
+
+        detectedDevice = {
+          osType: is64Bit ? "win64" : "win32",
+          osName: winVer,
+          archLabel: is64Bit ? "64-bit (x64)" : "32-bit (x86)",
+          formatLabel: is64Bit ? "Installer 64-bit (.exe)" : "Installer 32-bit (.exe)",
+          advice: `Terdeteksi ${winVer} (${is64Bit ? "64-bit" : "32-bit"}). Unduhan otomatis masuk ke folder Downloads browser Anda.`
+        };
+      } else {
+        detectedDevice = {
+          osType: "win64",
+          osName: platform || "Desktop OS",
+          archLabel: "64-bit Architecture",
+          formatLabel: "EXE (Windows) / APK (Android)",
+          advice: "Silakan pilih paket Windows (.exe) atau Android (.apk); file akan masuk ke folder Downloads browser Anda."
+        };
+      }
+
+      document.getElementById("specOS").textContent = detectedDevice.osName;
+      document.getElementById("specArch").textContent = detectedDevice.archLabel;
+      document.getElementById("specFormat").textContent = detectedDevice.formatLabel;
+      document.getElementById("specAdvice").textContent = detectedDevice.advice;
+
+      updateBannerRecommendation();
+    }
+
+    function updateBannerRecommendation() {
+      const app = appsCatalog.find((item) => item.id === selectedQuickAppId) || appsCatalog[0];
+      const targetPkg = app.downloads[detectedDevice.osType];
+
+      document.getElementById("recTitle").textContent = `${app.name} (${app.version})`;
+      document.getElementById("recSubtitle").textContent = `${targetPkg.label} • Ukuran ${targetPkg.size} • Sesuai untuk ${detectedDevice.osName}`;
+      document.getElementById("primaryBtnLabel").textContent = `Download ${detectedDevice.osType === "apk" ? "APK" : detectedDevice.osType === "win64" ? "Windows 64-bit" : "Windows 32-bit"}`;
+    }
+
+    function renderAppsGrid(filter = "all") {
+      const grid = document.getElementById("appsGrid");
+      grid.innerHTML = "";
+
+      appsCatalog.forEach((app) => {
+        const isRecWin64 = detectedDevice.osType === "win64";
+        const isRecWin32 = detectedDevice.osType === "win32";
+        const isRecApk = detectedDevice.osType === "apk";
+
+        const showWindows = filter === "all" || filter === "windows";
+        const showAndroid = filter === "all" || filter === "android";
+
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:shadow-lg hover:border-fuchsia-300 transition";
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${app.badgeColor}">${app.category}</span>
+              <span class="text-xs font-semibold text-slate-400">${app.version} • ${app.updated}</span>
+            </div>
+
+            <h3 class="text-lg font-extrabold text-slate-900">${app.name}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${app.desc}</p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 space-y-2.5">
+            ${showWindows ? `
+              <button
+                type="button"
+                onclick="triggerBrowserDownload('${app.id}', 'win64')"
+                class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition cursor-pointer ${
+                  isRecWin64
+                    ? "bg-slate-900 text-white border-slate-900 hover:bg-slate-800"
+                    : "bg-slate-50 text-slate-800 border-slate-200 hover:border-slate-400"
+                }"
+              >
+                <div>
+                  <div class="text-xs font-bold flex items-center gap-1.5">
+                    <span>🪟 Windows 64-bit (.exe)</span>
+                    ${isRecWin64 ? '<span class="px-1.5 py-0.5 text-[10px] rounded bg-sky-400 text-slate-950 font-extrabold">Rekomendasi</span>' : ""}
+                  </div>
+                  <span class="text-[11px] ${isRecWin64 ? "text-slate-300" : "text-slate-500"}">${app.downloads.win64.size}</span>
+                </div>
+                <span class="text-xs font-bold">Unduh ↓</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="triggerBrowserDownload('${app.id}', 'win32')"
+                class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition cursor-pointer ${
+                  isRecWin32
+                    ? "bg-slate-900 text-white border-slate-900 hover:bg-slate-800"
+                    : "bg-slate-50 text-slate-800 border-slate-200 hover:border-slate-400"
+                }"
+              >
+                <div>
+                  <div class="text-xs font-bold flex items-center gap-1.5">
+                    <span>🪟 Windows 32-bit (.exe)</span>
+                    ${isRecWin32 ? '<span class="px-1.5 py-0.5 text-[10px] rounded bg-sky-400 text-slate-950 font-extrabold">Rekomendasi</span>' : ""}
+                  </div>
+                  <span class="text-[11px] ${isRecWin32 ? "text-slate-300" : "text-slate-500"}">${app.downloads.win32.size}</span>
+                </div>
+                <span class="text-xs font-bold">Unduh ↓</span>
+              </button>
+            ` : ""}
+
+            ${showAndroid ? `
+              <button
+                type="button"
+                onclick="triggerBrowserDownload('${app.id}', 'apk')"
+                class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition cursor-pointer ${
+                  isRecApk
+                    ? "bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700"
+                    : "bg-emerald-50/70 text-emerald-950 border-emerald-200 hover:border-emerald-400"
+                }"
+              >
+                <div>
+                  <div class="text-xs font-bold flex items-center gap-1.5">
+                    <span>🤖 Android Package (.apk)</span>
+                    ${isRecApk ? '<span class="px-1.5 py-0.5 text-[10px] rounded bg-white text-emerald-800 font-extrabold">Rekomendasi</span>' : ""}
+                  </div>
+                  <span class="text-[11px] ${isRecApk ? "text-emerald-100" : "text-emerald-700"}">${app.downloads.apk.size}</span>
+                </div>
+                <span class="text-xs font-bold">Unduh ↓</span>
+              </button>
+            ` : ""}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Fungsi Pemicu Unduhan Langsung ke Folder Downloads Chrome/Edge
+    let toastTimeout = null;
+
+    function triggerBrowserDownload(appId, osType) {
+      const app = appsCatalog.find((a) => a.id === appId);
+      if (!app) return;
+      const pkg = app.downloads[osType];
+
+      let downloadUrl = pkg.url;
+      let downloadFilename = pkg.file;
+
+      // Jika URL file asli belum diisi (masih "#"), buat paket manifest teks nyata
+      // agar browser tetap memicu unduhan fisik masuk ke folder Downloads pengguna.
+      if (!downloadUrl || downloadUrl === "#") {
+        const manifestContent = [
+          "====================================================",
+          "ANS TECHNOLOGY GROUP - OFFICIAL INSTALLER MANIFEST",
+          "====================================================",
+          `Aplikasi   : ${app.name}`,
+          `Versi      : ${app.version} (${app.updated})`,
+          `Platform   : ${pkg.label}`,
+          `Nama Paket : ${pkg.file}`,
+          `Ukuran     : ${pkg.size}`,
+          "",
+          "Catatan: Ganti properti `url` pada katalog aplikasi dengan",
+          "tautan file .exe atau .apk asli di server/CDN Anda."
+        ].join("\n");
+
+        const blob = new Blob([manifestContent], { type: "text/plain;charset=utf-8" });
+        downloadUrl = URL.createObjectURL(blob);
+        downloadFilename = `${pkg.file}.txt`;
+      }
+
+      // Membuat elemen <a> tersembunyi dan memicu klik native browser
+      const tempLink = document.createElement("a");
+      tempLink.href = downloadUrl;
+      tempLink.setAttribute("download", downloadFilename);
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+
+      // Tampilkan Toast konfirmasi di pojok kanan bawah
+      const toast = document.getElementById("downloadToast");
+      const fallbackLink = document.getElementById("manualFallbackLink");
+
+      document.getElementById("toastAppName").textContent = `${app.name} (${app.version})`;
+      document.getElementById("toastFileName").textContent = downloadFilename;
+      fallbackLink.href = downloadUrl;
+      fallbackLink.setAttribute("download", downloadFilename);
+
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 9000);
+    }
+
+    // Event Listeners
+    document.getElementById("primaryDownloadBtn").addEventListener("click", () => {
+      triggerBrowserDownload(selectedQuickAppId, detectedDevice.osType);
+    });
+
+    document.querySelectorAll(".quick-app-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        selectedQuickAppId = chip.dataset.quickApp;
+        document.querySelectorAll(".quick-app-chip").forEach((c) => {
+          c.classList.remove("bg-white/20", "text-white", "font-semibold");
+          c.classList.add("bg-white/10", "text-slate-200", "font-medium");
+        });
+        chip.classList.remove("bg-white/10", "text-slate-200", "font-medium");
+        chip.classList.add("bg-white/20", "text-white", "font-semibold");
+        updateBannerRecommendation();
+      });
+    });
+
+    document.querySelectorAll(".filter-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".filter-tab").forEach((t) => {
+          t.classList.remove("bg-white", "text-slate-900", "shadow-sm", "font-bold");
+          t.classList.add("text-slate-600", "font-semibold");
+        });
+        tab.classList.remove("text-slate-600", "font-semibold");
+        tab.classList.add("bg-white", "text-slate-900", "shadow-sm", "font-bold");
+        renderAppsGrid(tab.dataset.filter);
+      });
+    });
+
+    document.getElementById("closeToastBtn").addEventListener("click", () => {
+      document.getElementById("downloadToast").classList.add("hidden");
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      detectUserEnvironment();
+      renderAppsGrid("all");
+    });
+
+    // ================= PROTEKSI ANTI COPY-PASTE & KLIK KANAN =================
+    // 1. Blokir menu klik kanan (contextmenu)
+    document.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+    });
+
+    // 2. Blokir aksi salin (copy), potong (cut), dan seret teks/gambar (dragstart)
+    ["copy", "cut", "dragstart"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        e.preventDefault();
+      });
+    });
+
+    // 3. Blokir pintasan keyboard (Ctrl+C, Ctrl+X, Ctrl+A, Ctrl+U, Ctrl+S)
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && ["c", "x", "a", "u", "s"].includes(key)) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
