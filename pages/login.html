@@ -345,6 +345,14 @@
   </style>
 </head>
 <body>
+  <script>
+    (function() {
+      const user = JSON.parse(localStorage.getItem("vc_user") || localStorage.getItem("ans_user") || "null");
+      if (user) {
+        window.location.href = "account.html";
+      }
+    })();
+  </script>
 
   <!-- NAVBAR -->
   <header class="navbar">
@@ -592,7 +600,7 @@
       localStorage.setItem("vc_user", JSON.stringify(user));
       localStorage.setItem("ans_user", JSON.stringify(user));
       alert("Login berhasil. Selamat datang, " + user.name + "!");
-      window.location.href = "../index.html";
+      window.location.href = "account.html";
     });
   </script>
 </body>
