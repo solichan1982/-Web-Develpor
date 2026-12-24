@@ -582,6 +582,15 @@
     .vc-card-img{display:block;width:100%;height:160px;object-fit:cover;border-radius:14px;margin-bottom:18px}
     .vc-visual-img{position:relative;padding:0!important;overflow:hidden}
     .vc-visual-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  
+    /* ===== VIDEO PRODUK ===== */
+    .product-video-section { padding: 80px 48px; background: #f8fafc; }
+    .product-video-container { max-width: 1000px; margin: 0 auto; text-align: center; }
+    .product-video-container h2 { font-size: clamp(26px,3.4vw,38px); font-weight: 800; margin-bottom: 12px; }
+    .product-video-container p { color: #4b5563; font-size: 16px; line-height: 1.7; margin-bottom: 32px; }
+    .product-video-frame { border-radius: 24px; overflow: hidden; box-shadow: 0 24px 48px rgba(37,99,235,0.14); border: 1px solid #e5e7eb; background: #000; }
+    .product-video-frame video { display: block; width: 100%; height: auto; }
+    @media (max-width: 768px) { .product-video-section { padding: 56px 24px; } }
   </style>
 </head>
 <body>
@@ -1187,6 +1196,21 @@
       <div class="cta-actions">
         <a href="../pages/demo.html" class="btn btn-dark">Janji Demo Gratis</a>
         <a href="../pages/contact.html" class="btn btn-outline" style="border-color: rgba(255,255,255,0.5); color:#ffffff;">Kontak Kami</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- VIDEO PRODUK -->
+  <section class="product-video-section">
+    <div class="product-video-container">
+      <h2>Tonton Video Vortex Field</h2>
+      <p>Lihat langsung bagaimana manajemen proyek, daily report, absensi pekerja lapangan, dan progres kerja dikelola secara real-time.</p>
+      <div class="product-video-frame">
+        <video controls preload="metadata" poster="../../assets/img/vortex%20field.jpeg" playsinline>
+          <source src="../../assets/vidio/venture-coast.mp4" type="video/mp4" />
+          Browser Anda tidak mendukung pemutaran video. Silakan perbarui browser.
+        </video>
       </div>
     </div>
   </section>
