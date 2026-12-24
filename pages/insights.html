@@ -377,6 +377,11 @@
       .section { padding: 48px 24px; }
       .cta-section { padding: 52px 24px; }
     }
+  
+    /* ===== Auto media enhancement ===== */
+    .vc-card-img{display:block;width:100%;height:160px;object-fit:cover;border-radius:14px;margin-bottom:18px}
+    .vc-visual-img{position:relative;padding:0!important;overflow:hidden}
+    .vc-visual-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   </style>
 </head>
 <body>
@@ -502,7 +507,7 @@
   </header>
 
   <!-- PAGE HEADER -->
-  <section class="page-header">
+  <section class="page-header" style="background-image:linear-gradient(rgba(255,255,255,0.84),rgba(255,255,255,0.93)),url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center;background-repeat:no-repeat;">
     <div class="container">
       <h1>Insight &amp; Artikel</h1>
       <p>Artikel edukasi, panduan, dan terbaru terkait aplikasi, produktivitas, serta operasional bisnis Venture Coast.</p>
@@ -517,21 +522,25 @@
     </div>
     <div class="categories-grid">
       <div class="category-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80" alt="category card" loading="lazy" />
         <div class="category-icon">🏗</div>
         <h4>Konstruksi</h4>
         <p>Manajemen proyek, QC/HSE, dan operasional lapangan.</p>
       </div>
       <div class="category-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80" alt="category card" loading="lazy" />
         <div class="category-icon">🍽</div>
         <h4>Food &amp; Beverage</h4>
         <p>POS offline-first, persediaan, dan operasional outlet.</p>
       </div>
       <div class="category-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1000&q=80" alt="category card" loading="lazy" />
         <div class="category-icon">🏢</div>
         <h4>Absensi Karyawan</h4>
         <p>Absensi kantor, izin, cuti, dan manajemen shift.</p>
       </div>
       <div class="category-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1000&q=80" alt="category card" loading="lazy" />
         <div class="category-icon">💰</div>
         <h4>Keuangan</h4>
         <p>Manajemen OPEX-CAPEX dan konsolidasi keuangan.</p>
@@ -547,7 +556,7 @@
     </div>
     <div class="articles-grid">
       <article class="article-card">
-        <div class="article-image">📊</div>
+        <img class="article-image" src="../assets/img/Gemini_Generated_Image%20(6).jpeg" alt="article-image" loading="lazy" />
         <div class="article-content">
           <span class="article-tag">Keuangan</span>
           <h3>Mengapa Konsolidasi OPEX-CAPEX Penting untuk Bisnis?</h3>
@@ -556,7 +565,7 @@
         </div>
       </article>
       <article class="article-card">
-        <div class="article-image">🍽</div>
+        <img class="article-image" src="../assets/img/Gemini_Generated_Image%20(7).jpeg" alt="article-image" loading="lazy" />
         <div class="article-content">
           <span class="article-tag">Food &amp; Beverage</span>
           <h3>Sistem POS Offline-First: Solusi untuk Outlet Tanpa Gangguan Internet</h3>
@@ -565,7 +574,7 @@
         </div>
       </article>
       <article class="article-card">
-        <div class="article-image">🏗</div>
+        <img class="article-image" src="../assets/img/Gemini_Generated_Image%20(8).jpeg" alt="article-image" loading="lazy" />
         <div class="article-content">
           <span class="article-tag">Konstruksi</span>
           <h3>Pengelolaan Proyek Konstruksi dari Awal hingga Selesai</h3>
@@ -574,7 +583,7 @@
         </div>
       </article>
       <article class="article-card">
-        <div class="article-image">🏢</div>
+        <img class="article-image" src="../assets/img/Gemini_Generated_Image_4b8790bd156f68b4.jpeg" alt="article-image" loading="lazy" />
         <div class="article-content">
           <span class="article-tag">SDM</span>
           <h3>Absensi Karyawan Kantor: Dari Manual ke Terpusat</h3>
@@ -583,7 +592,7 @@
         </div>
       </article>
       <article class="article-card">
-        <div class="article-image">📱</div>
+        <img class="article-image" src="../assets/img/Gemini_Generated_Image_4b8790bd156f68b4_1.jpeg" alt="article-image" loading="lazy" />
         <div class="article-content">
           <span class="article-tag">Teknologi</span>
           <h3>Arsitektur Offline-First dalam Aplikasi Mobile Bisnis</h3>
@@ -592,7 +601,7 @@
         </div>
       </article>
       <article class="article-card">
-        <div class="article-image">📈</div>
+        <img class="article-image" src="../assets/img/Gemini_Generated_Image_4b8790bd156f68b4_2.jpeg" alt="article-image" loading="lazy" />
         <div class="article-content">
           <span class="article-tag">Bisnis</span>
           <h3>Digitalisasi Operasional untuk UMKM dan Perusahaan Menengah</h3>

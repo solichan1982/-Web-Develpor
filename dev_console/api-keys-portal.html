@@ -199,6 +199,95 @@
         </button>
       </div>
 
+      <!-- ================= ALUR AMAN PORTAL (DRAFT) ================= -->
+      <section id="portal-gate-section" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Akses Portal API Key (Alur Aman)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Pilih aplikasi &rarr; verifikasi Google &rarr; verifikasi sesi portal (kode/challenge) &rarr; lihat status koneksi. <strong>Secret API key tidak pernah ditampilkan/disalin di browser.</strong></p>
+          </div>
+          <span id="gateSessionBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 self-start">Sesi portal: belum terverifikasi</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 p-4 space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">1. Pilih aplikasi pendamping</p>
+            <label class="block text-xs font-medium text-slate-700">Aplikasi tujuan</label>
+            <select id="companionAppSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-blue-600">
+              <option value="sincroniq">SincronIQ POS</option>
+              <option value="vortex_field">Vortex Field</option>
+              <option value="venture_attendance">Venture Attendance</option>
+            </select>
+            <p class="text-[11px] text-slate-500">Server Monitor bukan aplikasi tenant dan tidak dipilih di sini.</p>
+
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 pt-2">2. Verifikasi Google (id_token ke backend gate)</p>
+            <label class="block text-xs font-medium text-slate-700">Kode perusahaan</label>
+            <input id="portalCompanyCodeInput" type="text" placeholder="Kode perusahaan (contoh: ACME)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <label class="block text-xs font-medium text-slate-700">Google ID Token (dari Google Sign-In)</label>
+            <textarea id="googleIdTokenInput" rows="3" placeholder="Tempel id_token Google (tidak disimpan sebagai secret API key)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono-code focus:outline-none focus:border-blue-600"></textarea>
+            <div class="flex items-center gap-2">
+              <button id="verifyGoogleBtn" type="button" class="px-4 py-2 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">Verifikasi Google</button>
+              <span id="googleVerifyState" class="text-xs text-slate-500">Belum diverifikasi.</span>
+            </div>
+            <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">Produksi: gunakan Google Identity Services untuk memperoleh <code class="font-mono-code">id_token</code>. Token diverifikasi server; browser tidak menerima secret API key.</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 p-4 space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">3. Verifikasi sesi portal (challenge / recovery)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Tujuan</label>
+                <select id="portalPurposeSelect" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="primary">Primary (sudah login)</option>
+                  <option value="recovery_email">Recovery email (gagal login)</option>
+                  <option value="recovery_phone">Recovery HP (gagal login)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Tujuan (email/HP, untuk recovery)</label>
+                <input id="portalDestinationInput" type="text" placeholder="email/HP terdaftar" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Email akun (recovery)</label>
+              <input id="portalEmailInput" type="text" placeholder="email@perusahaan.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="portalStartChallengeBtn" type="button" class="px-4 py-2 rounded-full text-sm font-medium border border-slate-300 hover:bg-slate-50 cursor-pointer">Minta kode</button>
+              <span id="portalChallengeState" class="text-xs text-slate-500">Belum ada challenge.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="portalCodeInput" type="text" placeholder="Kode verifikasi" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono-code" />
+              <button id="portalVerifyBtn" type="button" class="px-4 py-2 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Verifikasi kode</button>
+            </div>
+            <p class="text-[11px] text-slate-500">Respons recovery bersifat generik (anti-enumerasi). Kode tidak ditampilkan server di produksi. Secret API key tidak pernah dikembalikan.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">4. Status koneksi (masked, tanpa secret)</p>
+            <button id="refreshCompanionStatusBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 hover:bg-slate-50 cursor-pointer">Muat status</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-2 pr-3">Aplikasi</th>
+                  <th class="py-2 pr-3">Status</th>
+                  <th class="py-2 pr-3">API Key</th>
+                  <th class="py-2">Terakhir terlihat</th>
+                </tr>
+              </thead>
+              <tbody id="companionStatusBody">
+                <tr><td colspan="4" class="py-4 text-xs text-slate-500">Status belum dimuat. Login + verifikasi sesi portal diperlukan.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-500"><code class="font-mono-code">api_key_configured</code> default <strong>false</strong> bila registry belum ada. Nilai secret API key tidak pernah dikembalikan ke browser.</p>
+        </div>
+      </section>
+
       <!-- Filter & Pencarian Tabel Key -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div class="p-4 sm:px-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -362,6 +451,7 @@
     <span id="toastAlertText">API key berhasil disalin ke clipboard</span>
   </div>
 
+  <script src="../js/serverkit-api.js"></script>
   <script src="devconsole-api.js"></script>
   <script>
     // Data awal API Keys
@@ -668,6 +758,161 @@ print(response.json())`
         })
         .catch(() => {});
     }
+
+    // ================= PORTAL GATE (AMAN, DRAFT) =================
+    // Alur: pilih aplikasi -> verifikasi Google (id_token ke backend gate) ->
+    // challenge/verify sesi portal (+ recovery email/HP anti-enumerasi) ->
+    // status koneksi masked. TIDAK ada secret API key di browser.
+    // Menggunakan ServerKitAPI.shared methods untuk konsistensi.
+    let portalSessionToken = null;
+    let lastChallengeId = null;
+
+    function setPortalBadge(text, ok) {
+      const el = document.getElementById("gateSessionBadge");
+      if (!el) return;
+      el.textContent = text;
+      el.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold border self-start " + (ok ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-slate-100 text-slate-600 border-slate-200");
+    }
+    function setText(id, msg) { const el = document.getElementById(id); if (el) el.textContent = msg; }
+
+    async function verifyGoogleForPortal() {
+      const idToken = (document.getElementById("googleIdTokenInput").value || "").trim();
+      const companyCode = (document.getElementById("portalCompanyCodeInput").value || "").trim();
+      if (!idToken) { setText("googleVerifyState", "id_token wajib diisi."); return; }
+      if (!companyCode) { setText("googleVerifyState", "Kode perusahaan wajib diisi."); return; }
+      setText("googleVerifyState", "Memverifikasi ke backend...");
+      try {
+        if (!window.ServerKitAPI) { setText("googleVerifyState", "ServerKitAPI tidak termuat."); return; }
+        const result = await window.ServerKitAPI.googleLogin(idToken, companyCode);
+        if (result.state === "authenticated") {
+          setText("googleVerifyState", "Google terverifikasi. Sesi login aktif (token tidak ditampilkan).");
+          showToast("Verifikasi Google berhasil");
+        } else if (result.state === "needs-company-registration" || result.state === "NEEDS_COMPANY_REGISTRATION") {
+          setText("googleVerifyState", "Perlu daftar perusahaan: " + (result.message || ""));
+        } else if (result.state === "select-company" || result.state === "SELECT_COMPANY") {
+          setText("googleVerifyState", "Pilih perusahaan: " + (result.message || ""));
+        } else if (result.state === "belum-terhubung") {
+          setText("googleVerifyState", "Server belum terhubung: BASE_URL belum dikonfigurasi.");
+        } else {
+          setText("googleVerifyState", "Gagal: " + (result.message || "Verifikasi gagal."));
+        }
+      } catch (e) {
+        setText("googleVerifyState", "Gagal: " + (e.message || "koneksi/backend belum dikonfigurasi"));
+      }
+    }
+
+    async function startPortalChallenge() {
+      const purpose = document.getElementById("portalPurposeSelect").value;
+      const destination = (document.getElementById("portalDestinationInput").value || "").trim();
+      const companyCode = (document.getElementById("portalCompanyCodeInput").value || "").trim();
+      const email = (document.getElementById("portalEmailInput").value || "").trim();
+      setText("portalChallengeState", "Meminta kode...");
+      try {
+        if (!window.ServerKitAPI) { setText("portalChallengeState", "ServerKitAPI tidak termuat."); return; }
+        let result;
+        if (purpose === "primary") {
+          result = await window.ServerKitAPI.portalChallenge("primary");
+        } else {
+          if (!companyCode || !email || !destination) { setText("portalChallengeState", "Recovery butuh kode perusahaan, email, dan tujuan (email/HP)."); return; }
+          result = await window.ServerKitAPI.portalRecoveryStart(companyCode, email, purpose, destination);
+        }
+        const d = result.data || result;
+        lastChallengeId = d && d.challenge_id ? d.challenge_id : null;
+        const masked = d && d.destination_masked ? (" ke " + d.destination_masked) : "";
+        const generic = d && d.message ? d.message : "Permintaan diproses.";
+        setText("portalChallengeState", (result.ok || result.state === "ok" ? "OK. " : "Gagal. ") + generic + masked + (lastChallengeId ? " (challenge dibuat)" : ""));
+      } catch (e) {
+        setText("portalChallengeState", "Gagal: " + (e.message || "koneksi/backend belum dikonfigurasi"));
+      }
+    }
+
+    async function verifyPortalCode() {
+      const purpose = document.getElementById("portalPurposeSelect").value;
+      const code = (document.getElementById("portalCodeInput").value || "").trim();
+      const companyCode = (document.getElementById("portalCompanyCodeInput").value || "").trim();
+      const email = (document.getElementById("portalEmailInput").value || "").trim();
+      if (!code) { setText("portalChallengeState", "Kode verifikasi wajib diisi."); return; }
+      setText("portalChallengeState", "Memverifikasi kode...");
+      try {
+        if (!window.ServerKitAPI) { setText("portalChallengeState", "ServerKitAPI tidak termuat."); return; }
+        let result;
+        if (purpose === "primary") {
+          if (!lastChallengeId) { setText("portalChallengeState", "Minta kode (primary) dulu untuk mendapat challenge."); return; }
+          result = await window.ServerKitAPI.portalVerify(lastChallengeId, code);
+        } else {
+          result = await window.ServerKitAPI.portalRecoveryVerify(companyCode, email, purpose, code);
+        }
+        const d = result.data || result;
+        if (result.ok || (result.state === "ok" && d && d.portal_session_token)) {
+          portalSessionToken = d.portal_session_token; // sesi portal sementara; BUKAN secret API key
+          setPortalBadge("Sesi portal: terverifikasi (" + (d.purpose || "api_key_portal") + ")", true);
+          setText("portalChallengeState", "Sesi portal terverifikasi. Anda dapat memuat status koneksi.");
+          showToast("Sesi portal terverifikasi");
+        } else {
+          const msg = (d && (d.message || d.error && d.error.message)) || "Kode tidak valid/kedaluwarsa.";
+          setText("portalChallengeState", "Gagal: " + msg);
+        }
+      } catch (e) {
+        setText("portalChallengeState", "Gagal: " + (e.message || "koneksi/backend belum dikonfigurasi"));
+      }
+    }
+
+    function renderCompanionStatus(items) {
+      const tbody = document.getElementById("companionStatusBody");
+      if (!tbody) return;
+      if (!items || !items.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-xs text-slate-500">Tidak ada data status.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = "";
+      items.forEach((item) => {
+        const connected = item.status === "CONNECTED";
+        const badge = connected
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Terhubung</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Belum terhubung</span>';
+        // api_key_configured default false bila registry belum ada. Secret tidak pernah ditampilkan.
+        const keyConfigured = item.api_key_configured === true;
+        const keyState = keyConfigured
+          ? '<span class="text-xs text-emerald-700">Terkonfigurasi (masked)</span>'
+          : '<span class="text-xs text-slate-500">Belum dikonfigurasi (masked)</span>';
+        const lastSeen = item.last_seen_at ? new Date(item.last_seen_at).toLocaleString("id-ID") : "-";
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-slate-100";
+        tr.innerHTML = '<td class="py-2 pr-3 font-medium text-slate-900">' + (item.label || item.source_app || '-') +
+          '</td><td class="py-2 pr-3">' + badge +
+          '</td><td class="py-2 pr-3">' + keyState +
+          '</td><td class="py-2 text-xs text-slate-500">' + lastSeen + '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function loadCompanionStatus() {
+      setText("portalChallengeState", document.getElementById("portalChallengeState").textContent || "");
+      const tbody = document.getElementById("companionStatusBody");
+      if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-xs text-slate-500">Memuat status...</td></tr>';
+      try {
+        if (!window.ServerKitAPI) { if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-xs text-slate-500">ServerKitAPI tidak termuat.</td></tr>'; return; }
+        const result = await window.ServerKitAPI.getCompanionStatus();
+        if (result.state === "ok" && result.data) {
+          const items = Array.isArray(result.data) ? result.data : (result.data.items || []);
+          renderCompanionStatus(items);
+        } else if (result.state === "anonymous" || result.state === "belum-terhubung") {
+          if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-xs text-slate-500">Butuh login/konfigurasi server.</td></tr>';
+        } else {
+          const msg = result.message || "Gagal memuat status (butuh login/izin).";
+          if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-xs text-rose-600">' + msg + '</td></tr>';
+        }
+      } catch (e) {
+        if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-xs text-slate-500">Belum terhubung ke backend (' + (e.message || 'konfigurasi kosong') + ').</td></tr>';
+      }
+    }
+
+    // Wiring tombol portal gate
+    const _g = (id) => document.getElementById(id);
+    if (_g("verifyGoogleBtn")) _g("verifyGoogleBtn").addEventListener("click", verifyGoogleForPortal);
+    if (_g("portalStartChallengeBtn")) _g("portalStartChallengeBtn").addEventListener("click", startPortalChallenge);
+    if (_g("portalVerifyBtn")) _g("portalVerifyBtn").addEventListener("click", verifyPortalCode);
+    if (_g("refreshCompanionStatusBtn")) _g("refreshCompanionStatusBtn").addEventListener("click", loadCompanionStatus);
   </script>
 </body>
 </html>

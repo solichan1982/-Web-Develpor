@@ -371,6 +371,11 @@
       .enterprise-hero { padding: 64px 24px; }
       .cta-section { padding: 52px 24px; }
     }
+  
+    /* ===== Auto media enhancement ===== */
+    .vc-card-img{display:block;width:100%;height:160px;object-fit:cover;border-radius:14px;margin-bottom:18px}
+    .vc-visual-img{position:relative;padding:0!important;overflow:hidden}
+    .vc-visual-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   </style>
 </head>
 <body>
@@ -496,7 +501,7 @@
   </header>
 
   <!-- PAGE HERO -->
-  <section class="page-hero">
+  <section class="page-hero" style="background-image:linear-gradient(rgba(255,255,255,0.84),rgba(255,255,255,0.93)),url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center;background-repeat:no-repeat;">
     <div class="container">
       <h1>Enterprise</h1>
       <p>Solusi arsitektur sistem khusus dan konsolidasi data untuk holding serta perusahaan skala besar.</p>
@@ -504,7 +509,7 @@
   </section>
 
   <!-- ENTERPRISE HERO -->
-  <section class="enterprise-hero">
+  <section class="enterprise-hero" style="background-image:linear-gradient(rgba(30,58,138,0.82),rgba(37,99,235,0.78)),url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center;background-repeat:no-repeat;">
     <div>
       <h1>Konsolidasi Data &amp; Arsitektur Sistem untuk Enterprise</h1>
       <p>Venture Coast Enterprise menyediakan solusi aplikasi terpadu untuk holding dan perusahaan skala besar dengan konsolidasi data lintas anak perusahaan, API terbuka, dan dukungan arsitektur khusus yang dapat disesuaikan dengan SOP korporasi Anda.</p>
@@ -523,31 +528,37 @@
     </div>
     <div class="enterprise-grid">
       <div class="enterprise-card">
+        <img class="vc-card-img" src="../assets/img/8" alt="enterprise card" loading="lazy" />
         <div class="enterprise-icon">🏢</div>
         <h3>Konsolidasi Data Lintas Anak Perusahaan</h3>
         <p>Gabungkan data dari semua aplikasi Venture Coast (Vortex Field, SincronIQ, Venture Attendance, Venture Finance) ke dalam satu sistem pusat untuk pelaporan dan akuntansi konsolidasian.</p>
       </div>
       <div class="enterprise-card">
+        <img class="vc-card-img" src="../assets/img/9" alt="enterprise card" loading="lazy" />
         <div class="enterprise-icon">🔗</div>
         <h3>Open API &amp; Integrasi Sistem</h3>
         <p>Hubungkan aplikasi Venture Coast dengan ERP, perbankan, e-Faktur, marketplace, dan sistem legacy yang sudah berjalan di perusahaan Anda melalui API terstandarisasi.</p>
       </div>
       <div class="enterprise-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=80" alt="enterprise card" loading="lazy" />
         <div class="enterprise-icon">⚙</div>
         <h3>Arsitektur Sistem Khusus</h3>
         <p>Tim Solution Architect kami akan mendesain arsitektur sistem yang disesuaikan dengan alur kerja, SOP, dan struktur organisasi holding Anda tanpa perlu membongkar sistem inti.</p>
       </div>
       <div class="enterprise-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=80" alt="enterprise card" loading="lazy" />
         <div class="enterprise-icon">🛡</div>
         <h3>Keamanan Data Kelas Enterprise</h3>
         <p>Enkripsi end-to-end, isolasi database per klien, pencadangan otomatis harian, serta pemantauan keamanan 24/7 oleh tim infrastruktur Venture Coast.</p>
       </div>
       <div class="enterprise-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80" alt="enterprise card" loading="lazy" />
         <div class="enterprise-icon">📊</div>
         <h3>BI Analytics &amp; Pelaporan Real-Time</h3>
         <p>Akses dashboard manajemen dengan data real-time dari seluruh cabang dan anak perusahaan untuk pengambilan keputusan strategis yang cepat dan akurat.</p>
       </div>
       <div class="enterprise-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1000&q=80" alt="enterprise card" loading="lazy" />
         <div class="enterprise-icon">👥</div>
         <h3>Role-Based Access Control</h3>
         <p>Atur hak akses pengguna berdasarkan peran, departemen, dan level organisasi dengan audit trail lengkap untuk keperluan compliance dan audit internal.</p>
@@ -569,9 +580,7 @@
           <li><span>✓</span> Audit trail lengkap untuk compliance</li>
         </ul>
       </div>
-      <div class="architecture-visual">
-        <span style="font-size:96px;">🏢</span>
-      </div>
+      <div class="architecture-visual vc-visual-img"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80" alt="architecture-visual" loading="lazy" /></div>
     </div>
   </section>
 

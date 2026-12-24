@@ -954,6 +954,15 @@
       .page-banner { padding: 60px 24px 52px; }
       .hero-grid { gap: 40px; }
     }
+
+    /* ===== VIDEO SHOWCASE ===== */
+    .video-section { padding: 80px 32px; background: #faf9fe; }
+    .video-container { max-width: 1100px; margin: 0 auto; text-align: center; }
+    .video-container h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; margin: 10px 0 14px; }
+    .video-container p { color: var(--text-muted, #4b5563); font-size: 16px; line-height: 1.7; max-width: 640px; margin: 0 auto 36px; }
+    .video-frame { border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px rgba(124,58,237,0.15); border: 1px solid #e5e7eb; background: #000; }
+    .video-frame video { display: block; width: 100%; height: auto; }
+    @media (max-width: 768px) { .video-section { padding: 56px 20px; } }
   </style>
 </head>
 <body>
@@ -1237,7 +1246,7 @@
       <div class="product-visual">
         <img
           class="product-image hero-image"
-          src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80"
+          src="assets/img/vc-hero.webp"
           alt="Eksekutif menggunakan aplikasi Venture Coast"
         />
         <div class="floating-card">
@@ -1354,7 +1363,7 @@
     <div class="app-cards-grid">
       <article class="app-card">
         <div>
-          <img class="app-card-thumb" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=700&q=80" alt="Vortex Field" />
+          <img class="app-card-thumb" src="assets/img/vortex%20field.jpeg" alt="Vortex Field" />
           <h3>Vortex Field</h3>
           <p>Pengelolaan proyek konstruksi, renovasi, instalasi, dan manufaktur end-to-end. Termasuk planning, eksekusi lapangan, QC/HSE, material, tenaga kerja, progres, dokumen, dan absensi pekerja proyek.</p>
           <ul class="app-card-list">
@@ -1371,7 +1380,7 @@
 
       <article class="app-card">
         <div>
-          <img class="app-card-thumb" src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=700&q=80" alt="SincronIQ" />
+          <img class="app-card-thumb" src="assets/img/sincroniq.jpeg" alt="SincronIQ" />
           <h3>SincronIQ</h3>
           <p>Sistem operasional outlet Food &amp; Beverage terpadu. Sistem POS offline-first, manajemen persediaan, penjualan, pembelian, karyawan, dan absensi outlet.</p>
           <ul class="app-card-list">
@@ -1405,7 +1414,7 @@
 
       <article class="app-card">
         <div>
-          <img class="app-card-thumb" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="Venture Finance" />
+          <img class="app-card-thumb" src="assets/img/pembukuan.png" alt="Venture Finance" />
           <h3>Venture Finance</h3>
           <p>Aplikasi manajemen keuangan untuk pencatatan biaya operasional (OPEX) dan biaya modal (CAPEX). Konsolidasi keuangan lintas aplikasi Venture Coast untuk pelaporan dan akuntansi pusat.</p>
           <ul class="app-card-list">
@@ -1448,7 +1457,7 @@
         </div>
       </div>
 
-      <div class="enterprise-dark-banner">
+      <div class="enterprise-dark-banner" style="background-image:linear-gradient(rgba(9,9,11,0.72),rgba(9,9,11,0.82)),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center;background-repeat:no-repeat;">
         <div>
           <small>✦ VENTURE COAST ENTERPRISE</small>
           <h3>Realisasikan Transformasi Digital Perusahaan Anda dengan Ekosistem Aplikasi Berbasis AI</h3>
@@ -1471,7 +1480,7 @@
         <div class="industry-label">Mining &amp; Energi</div>
       </div>
       <div class="industry-card" data-title="Sektor Konstruksi &amp; Infrastruktur" data-desc="Pantau alokasi tenaga kerja multi-proyek, pengadaan material lapangan, serta progres anggaran secara real-time." data-tags="Multi-Site GPS,Project ERP,Subcontractor Portal,Cost Control">
-        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Konstruksi" />
+        <img src="assets/img/vortex%20field.jpeg" alt="Konstruksi" />
         <div class="industry-label">Konstruksi</div>
       </div>
       <div class="industry-card" data-title="Sektor Manufaktur &amp; Pabrik" data-desc="Kelola ribuan pekerja shift pabrik, integrasi mesin absensi biometrik, dan perhitungan lembur otomatis." data-tags="Shift Otomatis,ERP Produksi,Payroll Massal,KPI Operator">
@@ -1479,7 +1488,7 @@
         <div class="industry-label">Manufaktur</div>
       </div>
       <div class="industry-card" data-title="Sektor Retail &amp; F&amp;B" data-desc="Hubungkan aplikasi kasir POS, stok gerai, dan penjadwalan staf outlet dalam satu pusat kendali." data-tags="POS Omnichannel,Multi-Outlet Shift,Inventory Sync,Loyalty App">
-        <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80" alt="Retail" />
+        <img src="assets/img/sincroniq.jpeg" alt="Retail" />
         <div class="industry-label">Retail &amp; F&amp;B</div>
       </div>
       <div class="industry-card" data-title="Sektor Healthcare &amp; Rumah Sakit" data-desc="Atur jadwal jaga tenaga medis 24/7, kredensial staf, serta pengadaan farmasi dengan presisi tinggi." data-tags="24/7 Medical Shift,On-Call Staff,Farmasi ERP,Digital Approval">
@@ -1703,6 +1712,21 @@
     </div>
   </section>
 
+  <!-- ================= 10b. VIDEO SHOWCASE ================= -->
+  <section class="video-section">
+    <div class="video-container">
+      <span class="hero-eyebrow">LIHAT DALAM VIDEO</span>
+      <h2>Lihat Ekosistem Venture Coast Beraksi</h2>
+      <p>Tonton bagaimana aplikasi Vortex Field, SincronIQ, Venture Attendance, dan Venture Finance bekerja secara terintegrasi dalam satu platform.</p>
+      <div class="video-frame">
+        <video controls preload="metadata" poster="assets/img/vc-hero.webp" playsinline>
+          <source src="assets/vidio/venture-coast.mp4" type="video/mp4" />
+          Browser Anda tidak mendukung pemutaran video. Silakan perbarui browser.
+        </video>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 11. CTA BANNER & FOOTER ================= -->
   <div class="bottom-cta-wrap" id="konsultasi">
     <div class="bottom-cta-card">
@@ -1845,7 +1869,7 @@
         company: "PT Prima Manufaktur Nusantara"
       },
       {
-        img: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80",
+        img: "assets/img/sincroniq.jpeg",
         s1: "85+", l1: "Outlet retail & F&B terhubung",
         s2: "99.8%", l2: "Akurasi sinkronisasi stok & kasir",
         s3: "4x", l3: "Percepatan ekspansi cabang baru",
@@ -1863,7 +1887,7 @@
         company: "Nusantara Logistik Express"
       },
       {
-        img: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80",
+        img: "assets/img/vortex%20field.jpeg",
         s1: "28", l1: "Proyek infrastruktur berjalan",
         s2: "100%", l2: "Kontrol anggaran & material lapangan",
         s3: "2.5x", l3: "Lebih cepat persetujuan pengadaan",

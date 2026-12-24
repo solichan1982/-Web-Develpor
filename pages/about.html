@@ -367,6 +367,11 @@
       .section { padding: 48px 24px; }
       .cta-section { padding: 52px 24px; }
     }
+  
+    /* ===== Auto media enhancement ===== */
+    .vc-card-img{display:block;width:100%;height:160px;object-fit:cover;border-radius:14px;margin-bottom:18px}
+    .vc-visual-img{position:relative;padding:0!important;overflow:hidden}
+    .vc-visual-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   </style>
 </head>
 <body>
@@ -492,7 +497,7 @@
   </header>
 
   <!-- PAGE HEADER -->
-  <section class="page-header">
+  <section class="page-header" style="background-image:linear-gradient(rgba(255,255,255,0.84),rgba(255,255,255,0.93)),url('../assets/img/Kolaborasi%20Digital%20di%20Kantor%20Futuristik.png');background-size:cover;background-position:center;background-repeat:no-repeat;">
     <div class="container">
       <h1>Tentang Kami</h1>
       <p>Pengenalan pemilik produk, prinsip pengembangan, visi, dan misi Venture Coast — perusahaan aplikasi digital untuk operasional bisnis.</p>
@@ -507,6 +512,7 @@
     </div>
     <div class="company-grid">
       <div class="company-card">
+        <img class="vc-card-img" src="../assets/img/0" alt="company card" loading="lazy" />
         <h3>Venture Coast</h3>
         <p>Venture Coast adalah pemilik produk dari sekelompok aplikasi digital yang dirancang untuk mendukung operasional bisnis dalam berbagai industri, mulai dari konstruksi, F&B, manajemen karyawan, hingga konsolidasi keuangan OPEX-CAPEX.</p>
         <ul>
@@ -517,6 +523,7 @@
         </ul>
       </div>
       <div class="company-card">
+        <img class="vc-card-img" src="../assets/img/1" alt="company card" loading="lazy" />
         <h3>Ekosistem Aplikasi</h3>
         <p>Berikut adalah aplikasi-aplikasi yang dikelola oleh Venture Coast dan tersedia untuk diunduh:</p>
         <ul>
@@ -538,31 +545,37 @@
     </div>
     <div class="principles-grid">
       <div class="principle-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1000&q=80" alt="principle card" loading="lazy" />
         <div class="principle-number">1</div>
         <h4>Dokumentasi Sebelum Pengembangan</h4>
         <p>Setiap fitur dan konsep didokumentasikan sebelum kode ditulis, sehingga tidak ada pengembangan berdasarkan asumsi.</p>
       </div>
       <div class="principle-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=80" alt="principle card" loading="lazy" />
         <div class="principle-number">2</div>
         <h4>Bukti Sebelum Asumsi</h4>
         <p>Tidak mengarang konsep atau fitur. Semua klaim didukung dengan bukti aktual dari implementasi dan pengujian.</p>
       </div>
       <div class="principle-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80" alt="principle card" loading="lazy" />
         <div class="principle-number">3</div>
         <h4>Ruang Lingkup Sebelum Optimisasi</h4>
         <p>Scope didefinisikan terlebih dahulu sebelum melakukan optimisasi, sehingga tidak terjadi scope creep yang tidak terkontrol.</p>
       </div>
       <div class="principle-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80" alt="principle card" loading="lazy" />
         <div class="principle-number">4</div>
         <h4>Verifikasi Sebelum Menyatakan Sukses</h4>
         <p>Setiap fase selesai harus diverifikasi dengan evidence aktual sebelum dinyatakan berhasil.</p>
       </div>
       <div class="principle-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80" alt="principle card" loading="lazy" />
         <div class="principle-number">5</div>
         <h4>Tidak Ada Pengembangan Tanpa Persetujuan</h4>
         <p>Setiap perubahan atau penambahan fitur dilakukan setelah persetujuan dari pemilik produk atau manajemen.</p>
       </div>
       <div class="principle-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80" alt="principle card" loading="lazy" />
         <div class="principle-number">6</div>
         <h4>Melestarikan Pekerjaan Terverifikasi</h4>
         <p>Pekerjaan yang telah diverifikasi dan berhasil dilestarikan sebagai baseline untuk pengembangan selanjutnya.</p>
@@ -578,10 +591,12 @@
     </div>
     <div class="vision-grid">
       <div class="vision-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1535320903710-d993d3d77d29?auto=format&fit=crop&w=1000&q=80" alt="vision card" loading="lazy" />
         <h4>Visi</h4>
         <p>Menjadi penyedia ekosistem aplikasi digital terpadu yang membantu bisnis Indonesia mengelola operasional secara efisien, terukur, dan terintegrasi dari satu platform.</p>
       </div>
       <div class="vision-card">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1000&q=80" alt="vision card" loading="lazy" />
         <h4>Misi</h4>
         <p>Menyediakan aplikasi digital yang andal, mudah digunakan, dan terintegrasi untuk mendukung pertumbuhan bisnis melalui digitalisasi operasional, manajemen data yang terpusat, dan konsolidasi keuangan yang transparan.</p>
       </div>

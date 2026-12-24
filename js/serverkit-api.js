@@ -153,11 +153,31 @@
   // Google Identity Services resmi dengan Client ID publik yang diatur
   // CEO (window.DEVCONSOLE_GOOGLE_CLIENT_ID / GOOGLE_CLIENT_ID). Tanpa itu,
   // fungsi ini tidak pernah dipanggil dan tidak ada status berhasil palsu.
-  function googleLogin(idToken) {
+  // companyCode opsional: jika disertakan, dikirim ke backend untuk
+  // menentukan apakah perlu register-company atau select-company.
+  function googleLogin(idToken, companyCode) {
     if (!isConfigured()) return Promise.resolve({ state: "belum-terhubung" });
     if (!idToken) return Promise.resolve({ state: "error", status: 0, message: "Token Google tidak tersedia." });
-    return postJson("/api/v1/auth/google", { id_token: idToken })
-      .then(applyTokenPair)
+    var body = { id_token: idToken };
+    if (companyCode) body.company_code = companyCode;
+    return postJson("/api/v1/auth/google", body)
+      .then(function (result) {
+        var payload = unwrap(result.data);
+        var token = payload && (payload.access_token || payload.accessToken);
+        if (result.ok && token) {
+          setToken(token);
+          return { state: "authenticated", profile: null };
+        }
+        // Handle state machine responses from backend
+        if (result.ok && payload && payload.state) {
+          return { state: payload.state, message: payload.message, data: payload.data };
+        }
+        return {
+          state: "error",
+          status: result.status,
+          message: errorMessageFor(result.status),
+        };
+      })
       .catch(function () {
         return {
           state: "error",
@@ -166,6 +186,139 @@
             "Tidak dapat terhubung ke server. Periksa koneksi dan alamat ServerKit, lalu coba lagi.",
         };
       });
+  }
+
+  // Register company setelah Google Sign-In (NEEDS_COMPANY_REGISTRATION state)
+  // POST /api/v1/auth/google/register-company
+  function registerCompany(idToken, companyData) {
+    if (!isConfigured()) return Promise.resolve({ state: "belum-terhubung" });
+    if (!idToken) return Promise.resolve({ state: "error", status: 0, message: "Token Google tidak tersedia." });
+    var body = { id_token: idToken };
+    if (companyData) Object.assign(body, companyData);
+    return postJson("/api/v1/auth/google/register-company", body)
+      .then(function (result) {
+        var payload = unwrap(result.data);
+        var token = payload && (payload.access_token || payload.accessToken);
+        if (result.ok && token) {
+          setToken(token);
+          return { state: "authenticated", profile: null };
+        }
+        if (result.ok && payload && payload.state) {
+          return { state: payload.state, message: payload.message, data: payload.data };
+        }
+        return {
+          state: "error",
+          status: result.status,
+          message: errorMessageFor(result.status),
+        };
+      })
+      .catch(function () {
+        return {
+          state: "error",
+          status: 0,
+          message:
+            "Tidak dapat terhubung ke server. Periksa koneksi dan alamat ServerKit, lalu coba lagi.",
+        };
+      });
+  }
+
+  // Select company untuk user multi-company (SELECT_COMPANY state)
+  // POST /api/v1/auth/select-company
+  function selectCompany(companyId) {
+    if (!isConfigured()) return Promise.resolve({ state: "belum-terhubung" });
+    var token = getToken();
+    if (!token) return Promise.resolve({ state: "anonymous" });
+    return postJson("/api/v1/auth/select-company", { company_id: companyId }, token)
+      .then(function (result) {
+        var payload = unwrap(result.data);
+        var newToken = payload && (payload.access_token || payload.accessToken);
+        if (result.ok && newToken) {
+          setToken(newToken);
+          return { state: "authenticated", profile: null };
+        }
+        if (result.ok && payload && payload.state) {
+          return { state: payload.state, message: payload.message, data: payload.data };
+        }
+        return {
+          state: "error",
+          status: result.status,
+          message: errorMessageFor(result.status),
+        };
+      })
+      .catch(function () {
+        return {
+          state: "error",
+          status: 0,
+          message:
+            "Tidak dapat terhubung ke server. Periksa koneksi dan alamat ServerKit, lalu coba lagi.",
+        };
+      });
+  }
+
+  // Wrapper: GET /api/v1/integrations/companion-status
+  // Mengembalikan status masked (tanpa secret API key)
+  function getCompanionStatus() {
+    if (!isConfigured()) return Promise.resolve({ state: "belum-terhubung" });
+    var token = getToken();
+    if (!token) return Promise.resolve({ state: "anonymous" });
+    return fetch(CONFIG.apiBaseUrl + "/api/v1/integrations/companion-status", {
+      headers: { Authorization: "Bearer " + token },
+    })
+      .then(function (response) {
+        if (response.status === 401) {
+          clearToken();
+          return { state: "anonymous", unauthorized: true };
+        }
+        if (!response.ok) {
+          return { state: "error", status: response.status };
+        }
+        return response.json().then(function (data) {
+          var payload = unwrap(data);
+          if (!payload) return { state: "error", status: response.status };
+          return { state: "ok", data: payload };
+        });
+      })
+      .catch(function () {
+        return { state: "error", status: 0 };
+      });
+  }
+
+  // Wrapper: POST /api/v1/integrations/api-key-portal/challenge
+  function portalChallenge(purpose) {
+    if (!isConfigured()) return Promise.resolve({ state: "belum-terhubung" });
+    var token = getToken();
+    if (!token) return Promise.resolve({ state: "anonymous" });
+    return postJson("/api/v1/integrations/api-key-portal/challenge", { purpose: purpose }, token);
+  }
+
+  // Wrapper: POST /api/v1/integrations/api-key-portal/verify
+  function portalVerify(challengeId, code) {
+    if (!isConfigured()) return Promise.resolve({ state: "belum-terhubung" });
+    var token = getToken();
+    if (!token) return Promise.resolve({ state: "anonymous" });
+    return postJson("/api/v1/integrations/api-key-portal/verify", { challenge_id: challengeId, code: code }, token);
+  }
+
+  // Wrapper: POST /api/v1/integrations/api-key-portal/recovery/start
+  function portalRecoveryStart(companyCode, email, purpose, destination) {
+    if (!isConfigured()) return Promise.resolve({ state: "belum-terhubung" });
+    return postJson("/api/v1/integrations/api-key-portal/recovery/start", {
+      company_code: companyCode,
+      email: email,
+      purpose: purpose,
+      destination: destination,
+    });
+  }
+
+  // Wrapper: POST /api/v1/integrations/api-key-portal/recovery/verify
+  function portalRecoveryVerify(companyCode, email, purpose, code) {
+    if (!isConfigured()) return Promise.resolve({ state: "belum-terhubung" });
+    return postJson("/api/v1/integrations/api-key-portal/recovery/verify", {
+      company_code: companyCode,
+      email: email,
+      purpose: purpose,
+      code: code,
+    });
   }
 
   function fetchProfile() {
@@ -214,7 +367,14 @@
     displayNameOf: displayNameOf,
     login: login,
     googleLogin: googleLogin,
+    registerCompany: registerCompany,
+    selectCompany: selectCompany,
     fetchProfile: fetchProfile,
+    getCompanionStatus: getCompanionStatus,
+    portalChallenge: portalChallenge,
+    portalVerify: portalVerify,
+    portalRecoveryStart: portalRecoveryStart,
+    portalRecoveryVerify: portalRecoveryVerify,
     logout: logout,
   };
 })();

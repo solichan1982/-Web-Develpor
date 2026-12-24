@@ -361,6 +361,11 @@
       .section { padding: 48px 24px; }
       .cta-section { padding: 52px 24px; }
     }
+  
+    /* ===== Auto media enhancement ===== */
+    .vc-card-img{display:block;width:100%;height:160px;object-fit:cover;border-radius:14px;margin-bottom:18px}
+    .vc-visual-img{position:relative;padding:0!important;overflow:hidden}
+    .vc-visual-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   </style>
 </head>
 <body>
@@ -486,7 +491,7 @@
   </header>
 
   <!-- PAGE HERO -->
-  <section class="page-hero">
+  <section class="page-hero" style="background-image:linear-gradient(rgba(255,255,255,0.84),rgba(255,255,255,0.93)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center;background-repeat:no-repeat;">
     <div class="container">
       <h1>Solusi Industri</h1>
       <p>Aplikasi Venture Coast diradisain untuk berbagai sektor industri dengan modul yang dapat disesuaikan sesuai kebutuhan operasional Anda.</p>
@@ -508,6 +513,7 @@
     </div>
     <div class="industry-grid">
       <div class="industry-card" id="konstruksi">
+        <img class="vc-card-img" src="../assets/img/0" alt="industry card" loading="lazy" />
         <div class="industry-icon">🏗</div>
         <h3>Konstruksi &amp; Infrastruktur</h3>
         <p>Manajemen proyek multi-site, QC/HSE, material, tenaga kerja, progres, dan absensi pekerja lapangan.</p>
@@ -519,6 +525,7 @@
         </ul>
       </div>
       <div class="industry-card" id="fnb">
+        <img class="vc-card-img" src="../assets/img/2" alt="industry card" loading="lazy" />
         <div class="industry-icon">🍽</div>
         <h3>Retail &amp; F&amp;B</h3>
         <p>POS offline-first, manajemen persediaan, penjualan, pembelian, dan absensi outlet untuk ratusan gerai.</p>
@@ -530,6 +537,7 @@
         </ul>
       </div>
       <div class="industry-card" id="manufaktur">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1000&q=80" alt="industry card" loading="lazy" />
         <div class="industry-icon">🏭</div>
         <h3>Manufaktur &amp; Pabrik</h3>
         <p>Jadwal shift pabrik, integrasi mesin absensi biometrik, dan perhitungan lembur otomatis untuk ribuan karyawan.</p>
@@ -541,6 +549,7 @@
         </ul>
       </div>
       <div class="industry-card" id="pertambangan">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80" alt="industry card" loading="lazy" />
         <div class="industry-icon">⛏</div>
         <h3>Pertambangan &amp; Energi</h3>
         <p>Sinkronisasi roster kerja lapangan, pemantauan absensi offline-online di area terpencil, dan kontrol logistik alat berat.</p>
@@ -552,6 +561,7 @@
         </ul>
       </div>
       <div class="industry-card" id="healthcare">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="industry card" loading="lazy" />
         <div class="industry-icon">🏥</div>
         <h3>Healthcare &amp; Rumah Sakit</h3>
         <p>Jadwal jaga tenaga medis 24/7, kredensial staf, dan pengadaan farmasi dengan presisi tinggi.</p>
@@ -563,6 +573,7 @@
         </ul>
       </div>
       <div class="industry-card" id="logistik">
+        <img class="vc-card-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80" alt="industry card" loading="lazy" />
         <div class="industry-icon">🚚</div>
         <h3>Logistik &amp; Distribusi</h3>
         <p>Optimalkan rute pengiriman armada, pelacakan kurir real-time, dan manajemen gudang distribusi.</p>
